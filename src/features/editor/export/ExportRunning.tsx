@@ -74,8 +74,8 @@ export default function ExportRunning({
           <div className="sm:flex-1">
             <div
               ref={cajaVista}
-              className="grid w-full place-items-center overflow-hidden rounded-xl bg-black"
-              style={{ aspectRatio: `${ancho} / ${alto}`, maxHeight: '30vh' }}
+              className="mx-auto flex items-center justify-center overflow-hidden rounded-xl bg-black"
+              style={{ height: '30vh', minHeight: '9rem', aspectRatio: `${ancho} / ${alto}`, maxWidth: '100%' }}
             />
             {/* el título de abajo dice el PASO en curso (Leyendo el video, Decodificando…), no un
                 genérico "Exportando", y la barra avanza con el total; así se ve en todo momento

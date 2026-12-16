@@ -633,7 +633,12 @@ export function dibujarFotograma(
       // vertical en un lienzo cuadrado no deje dos franjas planas. cuando hay un impacto,
       // el relleno va a su propio lienzo (fondoCtx) para quedar fuera del transform del
       // golpe; si no, va directo al lienzo principal como siempre
-      if (fondo === 'desenfoque' && (dw < ancho - 1 || dh < alto - 1)) {
+      // el relleno también hace falta cuando hay recorte: el video entero puede cubrir el lienzo
+      // (por estar ampliado) y aun así la parte visible, ya recortada, dejar franjas vacías. el visor
+      // pinta este fondo siempre por detrás, así que aquí no se puede decidir solo por el tamaño
+      const rcFondo = clip.recorte
+      const recortado = !!rcFondo && (rcFondo.izq > 0 || rcFondo.der > 0 || rcFondo.arr > 0 || rcFondo.aba > 0 || rcFondo.forma === 'elipse' || rcFondo.forma === 'circulo')
+      if (fondo === 'desenfoque' && (dw < ancho - 1 || dh < alto - 1 || recortado)) {
         const fCtx = separarFondo && fondoCtx ? fondoCtx : ctx
         // al girar el fondo un cuarto de vuelta se amplía más para que siga cubriendo
         const cuarto = fondoGiro % 180 === 90

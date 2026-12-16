@@ -201,6 +201,9 @@ export default function ExportDialog() {
 
   function cerrarTodo() {
     controlRef.current?.cancelar()
+    // se suelta la referencia para que el iniciar() que sigue pendiente sepa que lo cancelaron él mismo
+    // y no vuelva a abrir la pantalla de error con "Exportación cancelada" al exportar de nuevo
+    controlRef.current = null
     if (vistaRafRef.current) cancelAnimationFrame(vistaRafRef.current)
     if (urlSalida) URL.revokeObjectURL(urlSalida)
     setFase('inicio')
@@ -307,17 +310,21 @@ export default function ExportDialog() {
       },
     }
 
+    let control: ControlExport | null = null
     try {
       // un solo motor: WebCodecs decodifica, el compositor pinta cada cuadro, WebCodecs codifica y el
       // resultado se escribe directo a disco. si algo falla se avisa con su motivo, sin reintentos
       // silenciosos con otro método (el de antes grababa a tiempo real y dejaba archivos dañados)
-      const control = exportarVideo(datos, (v, det) => {
+      const actual = exportarVideo(datos, (v, det) => {
         setProgreso(v)
         if (det !== undefined) setDetalle(det)
       })
-      controlRef.current = control
-      colgarLienzo(control)
-      let blob = await control.promesa
+      control = actual
+      controlRef.current = actual
+      colgarLienzo(actual)
+      let blob = await actual.promesa
+      // si el usuario cerró o canceló mientras terminaba, ese resultado ya no le interesa
+      if (controlRef.current !== actual) return
 
       // si el usuario pidió un formato exótico, el mp4 recién hecho se reempaqueta con ffmpeg.wasm, que
       // se carga solo en este momento (import dinámico). el remux de mov/avi/flv/3gp no recomprime; wmv sí
@@ -350,11 +357,15 @@ export default function ExportDialog() {
       a.download = `${limpiarNombre(useProjectStore.getState().titulo)}.${ext}`
       a.click()
     } catch (e) {
+      // una cancelación hecha por el usuario ya dejó el diálogo en su estado inicial; mostrarla como
+      // error la haría reaparecer al volver a exportar
+      if (control && controlRef.current !== control) return
       setError(e instanceof Error ? e.message : 'No se pudo exportar.')
       setFase('error')
     } finally {
-      // se corta el bucle que copiaba el lienzo de trabajo a la vista: ya no hace falta
-      if (vistaRafRef.current) cancelAnimationFrame(vistaRafRef.current)
+      // se corta el bucle que copiaba el lienzo de trabajo a la vista: ya no hace falta. si hay otra
+      // exportación en marcha, ese bucle es el suyo y no se toca
+      if (controlRef.current === control && vistaRafRef.current) cancelAnimationFrame(vistaRafRef.current)
     }
   }
 

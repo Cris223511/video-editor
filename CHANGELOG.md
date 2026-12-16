@@ -4,6 +4,12 @@ Este documento recoge los cambios importantes de Video Editor, de la versión m�
 
 El formato sigue la convención de [Keep a Changelog](https://keepachangelog.com/es/) y el versionado es [semántico](https://semver.org/lang/es/). El primer número marca los cambios mayores, el segundo las funciones nuevas y el tercero las correcciones.
 
+## 2.53.1 (2026-12-16)
+
+- **El contorno desenfocado sale también en el archivo exportado.** Cuando el video estaba recortado y ampliado, el video entero ya cubría el lienzo y la exportación daba por hecho que no hacían falta franjas de relleno, aunque la parte visible dejara huecos arriba y abajo. El visor sí las pintaba, y el archivo salía con bandas negras. Ahora el relleno se pinta siempre que hay recorte.
+- **Cancelar ya no deja una pantalla de error escondida.** Al cancelar una exportación y volver a abrir el diálogo aparecía "Exportación cancelada" en vez de los ajustes. La cancelación hecha por el usuario ahora se ignora al terminar de detener el proceso, y el diálogo vuelve limpio.
+- **Vista previa de la exportación completa.** En lienzos verticales la vista previa del diálogo se estiraba al ancho y solo se veía la parte de arriba. Ahora se muestra el cuadro entero, con su proporción.
+
 ## 2.53.0 (2026-12-16)
 
 - **Exportación con un solo motor.** Cada cuadro se decodifica con WebCodecs, se compone y se codifica con WebCodecs a través de Mediabunny. Se retira el motor de respaldo que grababa el lienzo en tiempo real y que entraba cuando el principal no avanzaba. Ese respaldo era el origen de los archivos dañados, con pausas y transiciones cortadas, y de que un video de una hora tardara una hora.
