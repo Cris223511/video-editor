@@ -56,8 +56,8 @@ import { TIPO_FIGURA } from './panels/FiguraPanel'
 import { TIPO_CENSURA } from './panels/CensuraPanel'
 
 // una disolución (técnica de opacidad) se centra en el corte y se pinta con la opacidad de
-// los propios elementos del DOM. las demás transiciones entre dos clips —geométricas
-// (barridos, puertas, empujes, escalas) y las de velo global (negro, flash, desenfoque)—
+// los propios elementos del DOM. las demás transiciones entre dos clips, tanto las geométricas
+// (barridos, puertas, empujes, escalas) como las de velo global (negro, flash, desenfoque),
 // también se centran, pero se pintan en el canvas con el motor compartido. y cualquier
 // transición real (no el corte) hace que corran los dos clips a la vez durante el cruce
 const esDisolucion = (tipo: string) => buscarTransicion(tipo).tecnica === 'opacidad'

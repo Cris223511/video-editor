@@ -471,8 +471,8 @@ export function Transiciones() {
 
   // "Al inicio" es cómo empieza este clip: su cruce con el clip anterior si están pegados, o
   // su aparición contra el fondo si es el primero. "Al final" es cómo termina: el cruce con el
-  // siguiente si están pegados —que por dentro se guarda como la entrada de ese siguiente, una
-  // sola transición para los dos— o su cierre contra el fondo si no hay nada pegado después.
+  // siguiente si están pegados (que por dentro se guarda como la entrada de ese siguiente, una
+  // sola transición para los dos) o su cierre contra el fondo si no hay nada pegado después.
   // así el usuario solo piensa en "inicio" o "final" y el editor la pone donde corresponde
   const ant = anterior(clip, clips)
   const antPegado = !!ant && Math.abs(clip.inicio - (ant.inicio + ant.duracion)) < 0.05

@@ -72,7 +72,7 @@ export function cruceCentradoEn(
     if (!sale) continue // sin plano anterior no es un cruce: abre contra el fondo
     // con los solapes ya resueltos (ver resolverSolapes), el clip que entra arranca ANTES del fin
     // del que sale: ese solape ES la ventana del cruce, [entra.inicio, sale.fin]. durante ella los
-    // DOS corren a la vez —el que sale reproduce su cola, el que entra su cabeza—, ninguno se
+    // DOS corren a la vez (el que sale reproduce su cola, el que entra su cabeza) y ninguno se
     // congela, y el que entra sube su opacidad por encima del que sale. como los dos son clips de
     // verdad tocando en ese tramo, el cabezal se calcula igual y no hay saltos
     const finSale = sale.inicio + sale.duracion

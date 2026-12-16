@@ -577,13 +577,13 @@ export default function ExportDialog() {
   // aproximación (el ritmo no es constante), así que se marca con "~". se usa la barra suavizada
   const transcurrido = fase === 'exportando' ? (performance.now() - inicioRef.current) / 1000 : 0
   const eta = barra > 0.03 && barra < 1 ? Math.max(0, Math.round((transcurrido * (1 - barra)) / barra)) : null
-  const restante = eta === null ? '—' : eta >= 60 ? `~${Math.round(eta / 60)} min` : `~${eta} s`
+  const restante = eta === null ? '-' : eta >= 60 ? `~${Math.round(eta / 60)} min` : `~${eta} s`
   // tamaño aproximado que se lleva escrito, sobre la estimación total del archivo
-  const pesoParcial = bytesEstimados > 0 ? formatearBytes(bytesEstimados * Math.min(1, barra)) : '—'
+  const pesoParcial = bytesEstimados > 0 ? formatearBytes(bytesEstimados * Math.min(1, barra)) : '-'
 
   // anima la barra suavizada mientras dura la exportación: se acerca al progreso real un poquito
-  // por fotograma (movimiento continuo, sin saltos), y si el real está casi parado —la lectura del
-  // video— trepa asintóticamente hasta un tope discreto para que no se vea colgada en 0
+  // por fotograma (movimiento continuo, sin saltos), y si el real está casi parado (la lectura del
+  // video) trepa asintóticamente hasta un tope discreto para que no se vea colgada en 0
   useEffect(() => {
     if (fase !== 'exportando') {
       setBarra(0)
@@ -744,7 +744,7 @@ export default function ExportDialog() {
                   <FilaInfo etiqueta="Tasa de bits" valor={formatearTasa(bitrateObjetivo)} />
                   <FilaInfo
                     etiqueta="Peso estimado"
-                    valor={bytesEstimados > 0 ? `≈ ${formatearBytes(bytesEstimados)}` : '—'}
+                    valor={bytesEstimados > 0 ? `≈ ${formatearBytes(bytesEstimados)}` : '-'}
                   />
                 </div>
                 <p className="mt-2.5 text-[11.5px] leading-relaxed text-(--muted)">
