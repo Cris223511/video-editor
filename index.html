@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo-circle.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Video Editor · Edita tus videos en el navegador</title>
@@ -14,9 +14,8 @@
     <meta name="theme-color" content="#1861ff" />
     <link rel="canonical" href="https://video-editor-plus.vercel.app/" />
 
-    <!-- tarjeta para cuando alguien comparte el enlace en redes o mensajería.
-         la imagen es el propio logo, cuadrado, así que la tarjeta va en formato
-         resumen en lugar del panorámico, que lo recortaría por los lados -->
+    <!-- tarjeta para cuando alguien comparte el enlace en redes o mensajería, con una imagen
+         panorámica de 1200 por 630 que lleva el logo y el nombre -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Video Editor" />
     <meta property="og:locale" content="es_ES" />
@@ -26,18 +25,36 @@
       property="og:description"
       content="Monta la línea de tiempo, corrige el color, censura lo que se mueve y exporta el resultado. Todo en el navegador, sin instalar nada y sin subir tus videos a ningún servidor."
     />
-    <meta property="og:image" content="https://video-editor-plus.vercel.app/logo.png" />
-    <meta property="og:image:width" content="749" />
-    <meta property="og:image:height" content="743" />
+    <meta property="og:image" content="https://video-editor-plus.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Logo de Video Editor" />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Video Editor · Edita tus videos en el navegador" />
     <meta
       name="twitter:description"
       content="Monta la línea de tiempo, corrige el color, censura lo que se mueve y exporta el resultado. Todo en el navegador, sin instalar nada y sin subir tus videos a ningún servidor."
     />
-    <meta name="twitter:image" content="https://video-editor-plus.vercel.app/logo.png" />
+    <meta name="twitter:image" content="https://video-editor-plus.vercel.app/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Video Editor",
+        "url": "https://video-editor-plus.vercel.app/",
+        "description": "Editor de video que funciona por completo en el navegador, con línea de tiempo, corrección de color, censura en movimiento y exportación, sin subir los archivos a ningún servidor.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "browserRequirements": "Requiere un navegador actual como Chrome o Edge",
+        "inLanguage": "es",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "image": "https://video-editor-plus.vercel.app/og-image.png",
+        "author": { "@type": "Person", "name": "Cris223511", "url": "https://github.com/Cris223511" },
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    </script>
     <script>
       // el tema se aplica antes de pintar para evitar el parpadeo del cambio
       // claro/oscuro al recargar. por defecto arranca en claro

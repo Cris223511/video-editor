@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/logo.png" alt="logo de Video Editor" width="120">
+  <img src="assets/logo/logo.png" alt="logo de Video Editor" width="120">
 </p>
 
 <h1 align="center">Video Editor</h1>
