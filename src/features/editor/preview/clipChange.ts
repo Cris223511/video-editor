@@ -8,6 +8,16 @@ import { useEditorStore } from '../../../store/useEditorStore'
 import { Clip } from '../../../types/timeline'
 import { posterior } from '../../../lib/transitions/paint'
 
+// reproducir un <video> que está justo en su último instante lo manda al principio, y de ahí salía el
+// cabezal saltando a 0:00 cuando un clip terminaba debajo de una transición. por eso todo seek que
+// va seguido de un play pasa por aquí: se queda unas centésimas antes del final, que es lo bastante
+// cerca para que el último fotograma se vea igual, y el video termina por sí solo
+export function instanteSeguro(v: HTMLVideoElement, t: number): number {
+  const d = v.duration
+  const tope = Number.isFinite(d) && d > 0 ? Math.max(0, d - 0.05) : Infinity
+  return Math.max(0, Math.min(t, tope))
+}
+
 // recoloca el video del clip activo en el instante que toca. devuelve si lo tuvo que recolocar,
 // porque el bucle decide con eso si el cabezal espera o avanza con el reloj
 export function sincronizarVideoActivo(v: HTMLVideoElement, act: Clip, ph: number, salto: boolean): boolean {
@@ -23,7 +33,7 @@ export function sincronizarVideoActivo(v: HTMLVideoElement, act: Clip, ph: numbe
   const recolocado = v.paused || salto
   if (recolocado) {
     try {
-      v.currentTime = act.recorteInicio + (ph - act.inicio) * act.velocidad
+      v.currentTime = instanteSeguro(v, act.recorteInicio + (ph - act.inicio) * act.velocidad)
     } catch {
       // sin metadatos todavía
     }

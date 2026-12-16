@@ -8,7 +8,7 @@ import { gananciaEn, fundidoAudioEn } from '../../../lib/audio/gain'
 import { Clip } from '../../../types/timeline'
 import { cruceCentradoEn, fundidoTransicionAudio } from '../../../lib/transitions/paint'
 import { esTransicionReal } from './transitionKinds'
-import { sincronizarVideoActivo, seguirFondoBorroso, precargarSiguiente } from './clipChange'
+import { sincronizarVideoActivo, seguirFondoBorroso, precargarSiguiente, instanteSeguro } from './clipChange'
 import { AudioGraph } from './useAudioGraph'
 
 export function usePlaybackLoop({
@@ -208,7 +208,7 @@ export function usePlaybackLoop({
           const objetivo = companero.recorteInicio + (ph - companero.inicio) * companero.velocidad
           if (cv.paused || Math.abs(cv.currentTime - objetivo) > 0.4) {
             try {
-              cv.currentTime = Math.max(0, objetivo)
+              cv.currentTime = instanteSeguro(cv, objetivo)
             } catch {
               // sin metadatos todavía
             }
@@ -270,7 +270,7 @@ export function usePlaybackLoop({
         // para que reenganche en cuanto tenga datos
         nuevo = phRef.current + dt * act.velocidad
         try {
-          v.currentTime = act.recorteInicio + (nuevo - act.inicio) * act.velocidad
+          v.currentTime = instanteSeguro(v, act.recorteInicio + (nuevo - act.inicio) * act.velocidad)
         } catch {
           // sin metadatos todavía
         }

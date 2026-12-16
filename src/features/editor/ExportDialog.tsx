@@ -7,10 +7,10 @@ import { useProjectStore } from '../../store/useProjectStore'
 import { duracionProyecto, resolverSolapes } from '../../lib/timeline/clips'
 import { formatearDuracion } from '../../lib/format/duracion'
 import { formatearBytes } from '../../lib/format/bytes'
-import { exportarProyecto, ControlExport, bitrateSegunMedios, DatosExport, OnProgreso } from '../../lib/export/exportProject'
-import { exportarRapido } from '../../lib/export/exportFast'
-import { haiWebCodecs } from '../../lib/export/decode'
-import { soportaH265, type Contenedor, type CodecVideo } from '../../lib/export/mediaMuxer'
+import type { ControlExport, DatosExport } from '../../lib/export/types'
+import { bitrateSegunMedios } from '../../lib/export/bitrate'
+import { exportarVideo } from '../../lib/export/exportVideo'
+import { soportaH265, type Contenedor, type CodecVideo } from '../../lib/export/videoWriter'
 import { FORMATOS_EXOTICOS, RECOMPRIME, esExotico, type FormatoExotico } from '../../lib/export/formats'
 import { sinExtensionMedia } from '../../lib/project/name'
 import AyudaExport from './ExportHelp'
@@ -29,17 +29,15 @@ const BITRATE_AUDIO = 128_000
 // marcando cuál está en curso, para que el usuario entienda qué hace (leer, codificar, audio, cerrar)
 const PASOS_EXPORT = [
   { id: 'leer', etiqueta: 'Leyendo el video' },
-  { id: 'codificar', etiqueta: 'Procesando el video' },
-  { id: 'audio', etiqueta: 'Añadiendo el audio' },
+  { id: 'codificar', etiqueta: 'Procesando el video y el audio' },
   { id: 'empaquetar', etiqueta: 'Empaquetando el archivo' },
 ] as const
 
 // deduce en qué paso va la exportación a partir de la nota de avance en curso
 function pasoDeExport(detalle: string, progreso: number): number {
   if (progreso >= 1) return PASOS_EXPORT.length
-  if (/empaquet/i.test(detalle)) return 3
-  if (/audio/i.test(detalle)) return 2
-  if (/codificando|grabando/i.test(detalle)) return 1
+  if (/empaquet/i.test(detalle)) return 2
+  if (/codificando|audio/i.test(detalle)) return 1
   return 0 // leyendo / preparando
 }
 
@@ -456,80 +454,17 @@ export default function ExportDialog() {
       },
     }
 
-    // lanza una exportación con el motor que se le pase y espera su resultado
-    const correr = async (motor: (d: DatosExport, p: OnProgreso) => ControlExport) => {
-      const control = motor(datos, (v, det) => {
+    try {
+      // un solo motor: WebCodecs decodifica, el compositor pinta cada cuadro, WebCodecs codifica y el
+      // resultado se escribe directo a disco. si algo falla se avisa con su motivo, sin reintentos
+      // silenciosos con otro método (el de antes grababa a tiempo real y dejaba archivos dañados)
+      const control = exportarVideo(datos, (v, det) => {
         setProgreso(v)
         if (det !== undefined) setDetalle(det)
       })
       controlRef.current = control
       colgarLienzo(control)
-      return control.promesa
-    }
-
-    // como correr, pero vigilando que el progreso AVANCE. la ruta rápida (WebCodecs) puede
-    // quedarse clavada esperando un cuadro que su decodificador no logra arrancar con ciertos
-    // archivos: ni resuelve ni lanza error, así que la exportación se quedaba en 0% para siempre
-    // sin llegar nunca a probar la ruta clásica. si no avanza nada en un buen rato, se cancela y
-    // se rechaza para poder caer al motor clásico
-    const correrVigilado = (
-      motor: (d: DatosExport, p: OnProgreso) => ControlExport,
-      topeSinAvance = 25000,
-    ) =>
-      new Promise<Blob>((resolve, reject) => {
-        let ultimo = -1
-        let marca = performance.now()
-        const control = motor(datos, (v, det) => {
-          if (v > ultimo + 0.0005) {
-            ultimo = v
-            marca = performance.now()
-          }
-          setProgreso(v)
-          if (det !== undefined) setDetalle(det)
-        })
-        controlRef.current = control
-        colgarLienzo(control)
-        const iv = window.setInterval(() => {
-          if (performance.now() - marca > topeSinAvance) {
-            window.clearInterval(iv)
-            control.cancelar()
-            reject(new Error('sin-avance'))
-          }
-        }, 2000)
-        control.promesa.then(
-          (b) => {
-            window.clearInterval(iv)
-            resolve(b)
-          },
-          (err) => {
-            window.clearInterval(iv)
-            reject(err)
-          },
-        )
-      })
-
-    try {
-      // ruta rápida con WebCodecs cuando el navegador la trae: decodifica y codifica sin
-      // pasar por <video> a tiempo real, así que exporta varias veces más rápido. si algo
-      // no encaja (un códec que no soporta) o se cuelga sin avanzar, se cae a la ruta clásica
-      // sin molestar al usuario
-      let blob: Blob | null = null
-      if (haiWebCodecs()) {
-        try {
-          // se va DIRECTO por software. la decodificación por hardware se cuelga en algunos equipos
-          // (solo dejan un decodificador y una transición necesita dos, así que el segundo se traba):
-          // antes se intentaba hardware, se procesaba casi todo, se clavaba cerca del final y volvía a
-          // empezar de cero por software, y el usuario veía "Procesando el video" dos veces. yendo por
-          // software desde el arranque la exportación es de corrido, sin ese doble procesado. sigue
-          // siendo WebCodecs (mucho más rápido que la ruta clásica a tiempo real)
-          blob = await correrVigilado((d, p) => exportarRapido(d, p, { preferirSoftware: true }))
-        } catch (e) {
-          if (e instanceof Error && e.message.includes('cancelada')) throw e
-          // si aun así falla (un códec que WebCodecs no soporta), cae a la ruta clásica
-          setProgreso(0)
-        }
-      }
-      if (!blob) blob = await correr(exportarProyecto)
+      let blob = await control.promesa
 
       // si el usuario pidió un formato exótico, el mp4 recién hecho se reempaqueta con ffmpeg.wasm, que
       // se carga solo en este momento (import dinámico). el remux de mov/avi/flv/3gp no recomprime; wmv sí
