@@ -17,7 +17,7 @@ import { posicionCapa } from '../../lib/layers/motion'
 import { CapaCensura, CapaFigura } from '../../types/layers'
 import { Clip, Encuadre } from '../../types/timeline'
 import { usaMatriz, usaNitidez, hayEfectoFiltro } from '../../lib/color/tono'
-import { anterior, posterior, pintarTransicion, progreso, progresoSalida, esTransicionGlobal, efectoGlobalTrans, cruceCentradoEn, fundidoTransicionAudio } from '../../lib/transiciones/pintar'
+import { anterior, posterior, pintarTransicion, progreso, progresoSalida, cruceCentradoEn, fundidoTransicionAudio } from '../../lib/transiciones/pintar'
 import { cssEfectos } from '../../lib/efectos/catalogo'
 import { paramsNB } from '../../lib/efectos/nitidezBrillo'
 import { paramsGoPro } from '../../lib/efectos/goPro'
@@ -28,10 +28,10 @@ import { estadoImpactosEn } from '../../lib/impactos/catalogo'
 import { dibujarContorno, dibujarLineas3d, dibujarRayos, crearLienzosContorno, LienzosContorno } from '../../lib/impactos/contorno'
 import { dibujarManchas } from '../../lib/impactos/manchas'
 import { mezclarTono, mezclarEfectos, mixEntradaEfecto } from '../../lib/color/mezcla'
-import { buscarTransicion } from '../../lib/transiciones/catalogo'
 import { aplicarTransformCanvas } from '../../lib/layers/transform'
 import { TIPO_FIGURA } from './panels/FiguraPanel'
 import { TIPO_CENSURA } from './panels/CensuraPanel'
+import { esDisolucion, esGeometrica, esTransicionReal } from './preview/transitionKinds'
 import ViewerControls from './preview/ViewerControls'
 import BlurBackdrop from './preview/BlurBackdrop'
 import ClipVideos from './preview/ClipVideos'
@@ -39,18 +39,10 @@ import LayerCanvases from './preview/LayerCanvases'
 import ClipFilterDefs from './preview/ClipFilterDefs'
 import ViewerVeils from './preview/ViewerVeils'
 import ImportedAudioElements from './preview/ImportedAudioElements'
-
-// una disolución (técnica de opacidad) se centra en el corte y se pinta con la opacidad de
-// los propios elementos del DOM. las demás transiciones entre dos clips, tanto las geométricas
-// (barridos, puertas, empujes, escalas) como las de velo global (negro, flash, desenfoque),
-// también se centran, pero se pintan en el canvas con el motor compartido. y cualquier
-// transición real (no el corte) hace que corran los dos clips a la vez durante el cruce
-const esDisolucion = (tipo: string) => buscarTransicion(tipo).tecnica === 'opacidad'
-const esGeometrica = (tipo: string) => {
-  const t = buscarTransicion(tipo).tecnica
-  return t !== 'corte' && t !== 'opacidad'
-}
-const esTransicionReal = (tipo: string) => tipo !== 'ninguna' && tipo !== 'corte'
+import { opacidadDe } from './preview/clipOpacity'
+import { estadoTransicion, velosTransicion, estadoImpacto } from './preview/viewerState'
+import { useRetainedClip } from './preview/useRetainedClip'
+import { useRenderFlags } from './preview/useRenderFlags'
 
 // deja listo un lienzo auxiliar del tamaño pedido (lo crea la primera vez y lo redimensiona
 // si hace falta). lo usan las pasadas de graduación del plano durante una transición
@@ -84,24 +76,7 @@ export default function Preview() {
   const seleccionarCapa = useEditorStore((s) => s.seleccionarCapa)
   const agregarFigura = useEditorStore((s) => s.agregarFigura)
   const agregarCensura = useEditorStore((s) => s.agregarCensura)
-  const hayCapas = useEditorStore((s) => s.capas.length > 0)
-  const hayCensura = useEditorStore((s) => s.capas.some((c) => c.tipo === 'censura'))
-  const hayContorno = useEditorStore((s) =>
-    s.impactos.some((i) => i.tipo === 'contorno' || i.tipo === 'lineas3d' || i.tipo === 'rayosObjeto'),
-  )
-  // hay algún impacto de manchas, para encender su lienzo de inversión por diferencia
-  const hayManchas = useEditorStore((s) => s.impactos.some((i) => i.tipo === 'manchas'))
-  // hay alguna textura animada en algún clip, para encender su lienzo de dibujo por cuadro
-  const hayAnimado = useEditorStore((s) =>
-    s.pista.clips.some((c) => (c.efectos ?? []).some((e) => e.tipo === 'animado' && e.intensidad > 0)),
-  )
-  // el desenfoque radial también se pinta en el lienzo que va sobre el video, así que enciende
-  // el mismo bucle por cuadro que las texturas animadas. lo encienden tanto el efecto de clip
-  // como el impacto "Zoom veloz", que comparten el mismo dibujo
-  const hayZoomBlur = useEditorStore((s) =>
-    s.pista.clips.some((c) => (c.efectos ?? []).some((e) => e.tipo === 'zoomblur' && e.intensidad > 0)),
-  )
-  const hayImpactoZoom = useEditorStore((s) => s.impactos.some((i) => i.tipo === 'zoomblur'))
+  const { hayCapas, hayCensura, hayContorno, hayManchas, hayAnimado, hayZoomBlur, hayImpactoZoom } = useRenderFlags()
   const resolucion = useEditorStore((s) => s.resolucion)
   const colorFondo = useEditorStore((s) => s.colorFondo)
   const fondo = useEditorStore((s) => s.fondo)
@@ -1325,163 +1300,11 @@ export default function Preview() {
   // se pinta en el canvas, no con la opacidad del DOM
   const cruceGeom = cruceCentradoEn(clipsOrdenados, phVista, esGeometrica)
 
-  // id del clip cuyo video ya tiene un fotograma decodificado y se puede mostrar sin riesgo
-  // de negro. al pausar en la junta o al arrastrar el cabezal a otro punto, el video del clip
-  // nuevo hace un seek a su recorte; mientras decodifica, algunos navegadores (chrome con
-  // decodificación por hardware) pintan ese cuadro en NEGRO en vez de conservar el último. para
-  // evitar ese parpadeo se mantiene visible el clip anterior hasta que el nuevo confirma cuadro.
-  // OJO: esto SOLO se hace en pausa. durante la reproducción manda la fluidez: retener el cuadro
-  // anterior mientras el nuevo hace un seek lento congelaba la imagen un momento en la junta, y
-  // ahí el clip que entra ya viene pre-posicionado por el bucle de reproducción, así que aparece
-  // a tiempo sin necesidad de retención
-  const [clipListoId, setClipListoId] = useState<string | null>(null)
-  useEffect(() => {
-    // reproduciendo o sin clip: no se retiene nada, el activo se muestra de una vez
-    if (!activo || reproduciendo) {
-      setClipListoId(activo ? activo.id : null)
-      return
-    }
-    // en un cruce, sus opacidades las maneja el cruce, pero OJO con qué clip se marca como "listo":
-    // con el solape, el clip ACTIVO es el que SALE (queda debajo) y el que se ve por encima es el que
-    // ENTRA. si se marcara el activo (el que sale), al pasar el final del cruce el visor lo retendría
-    // un instante mientras el que entra confirma su cuadro, y aparecía un mini-fragmento del primer
-    // clip. se marca el que ENTRA, que es el que se ve arriba y quedará activo al cerrar el cruce
-    if (cruce) {
-      setClipListoId(cruce.entra.id)
-      return
-    }
-    const v = videosRef.current.get(activo.id)
-    // sin elemento todavía, o con un cuadro ya listo y sin seek en curso, se muestra de una vez
-    if (!v || (v.readyState >= 2 && !v.seeking)) {
-      setClipListoId(activo.id)
-      return
-    }
-    // aún decodificando: se avanza al clip nuevo recién cuando su video tiene cuadro
-    const marcar = () => {
-      if (v.readyState >= 2 && !v.seeking) setClipListoId(activo.id)
-    }
-    v.addEventListener('seeked', marcar)
-    v.addEventListener('loadeddata', marcar)
-    v.addEventListener('canplay', marcar)
-    return () => {
-      v.removeEventListener('seeked', marcar)
-      v.removeEventListener('loadeddata', marcar)
-      v.removeEventListener('canplay', marcar)
-    }
-  }, [activo?.id, phVista, cruce, reproduciendo])
+  const idMostrado = useRetainedClip({ activo, phVista, cruce, reproduciendo, videosRef, clipsOrdenados })
 
-  // clip que de verdad se pinta opaco en un corte seco: normalmente el activo, pero si estando
-  // en pausa su video todavía no tiene cuadro se sigue enseñando el anterior (clipListoId) para
-  // no dejar un negro. solo fuera de un cruce, en pausa, y con el clip retenido aún existente
-  const idMostrado =
-    !cruce &&
-    !reproduciendo &&
-    activo &&
-    clipListoId &&
-    clipListoId !== activo.id &&
-    clipsOrdenados.some((c) => c.id === clipListoId)
-      ? clipListoId
-      : activo?.id ?? null
-
-  // opacidad de cada video teniendo en cuenta las transiciones: el clip activo
-  // entra con su transición (fundido a negro o desvanecido con el anterior), y
-  // el clip anterior se mantiene visible mientras dura un desvanecido
-  function opacidadDe(clip: Clip): number {
-    // en un cruce centrado, el que entra se funde por encima (0 a 1) y el que sale se
-    // mantiene entero por debajo; así el resultado es p·entra + (1−p)·sale, sin bajón
-    if (cruce) {
-      if (clip.id === cruce.entra.id) return cruce.p
-      if (clip.id === cruce.sale.id) return 1
-    }
-    // el video del clip nuevo aún no tiene cuadro: se mantiene opaco el anterior retenido y el
-    // activo se deja invisible hasta que confirme, para que el corte no pase por un negro
-    if (idMostrado && activo && idMostrado !== activo.id) {
-      if (clip.id === idMostrado) return 1
-      if (clip.id === activo.id) return 0
-    }
-    if (activo && clip.id === activo.id) {
-      let op = 1
-      const t = clip.transicion
-      // una disolución entre dos clips ya la resuelve el cruce centrado de arriba dentro de
-      // su ventana; fuera de ella el clip va entero, así que aquí no se le vuelve a aplicar
-      // el fundido de entrada (si no, se sumaba un segundo fundido y quedaba a medias)
-      const esCruceCentrado = esDisolucion(t.tipo) && !!anterior(clip, clipsOrdenados)
-      // solo el fundido por opacidad rebaja el propio video; las transiciones que se
-      // pintan encima de toda la composición (negro, desenfoque, flash...) dejan el
-      // video como está y su velo o desenfoque se aplica aparte, sobre todo el lienzo
-      if (t.tipo !== 'ninguna' && buscarTransicion(t.tipo).tecnica === 'opacidad' && !esCruceCentrado) {
-        const entrado = phVista - clip.inicio
-        if (entrado < t.duracion) op = Math.min(op, Math.max(0, entrado / t.duracion))
-      }
-      // NOTA: se quitó un resto viejo que, cuando el clip SIGUIENTE tenía un fundido a negro,
-      // bajaba la opacidad de este clip (el que sale) desde corte − duración. eso oscurecía el
-      // plano ANTES de que empezara la ventana centrada del cruce (el canvas aún no está, así que
-      // el video semitransparente dejaba ver el negro de fondo), y luego, al entrar la ventana, el
-      // canvas lo volvía a pintar opaco y se "aclaraba". ahora el fundido a negro entre dos clips
-      // lo lleva ENTERO el cruce centrado, así que aquí el video del que sale se queda opaco
-      return op
-    }
-    // el fundido del plano anterior también lo maneja ya el cruce centrado (lo deja entero
-    // dentro de la ventana y en cero fuera), así que este camino viejo solo queda para un
-    // 'desvanecer' que abra contra el fondo, sin plano anterior pegado
-    if (activo && activo.transicion.tipo === 'desvanecer' && !anterior(activo, clipsOrdenados)) {
-      const idxAct = clipsOrdenados.findIndex((c) => c.id === activo.id)
-      const anterior = idxAct > 0 ? clipsOrdenados[idxAct - 1] : null
-      if (anterior && anterior.id === clip.id) {
-        const entrado = phVista - activo.inicio
-        if (entrado < activo.transicion.duracion) {
-          return Math.max(0, 1 - entrado / activo.transicion.duracion)
-        }
-      }
-    }
-    return 0
-  }
-
-  // las transiciones de mezcla y el corte los resuelve el propio elemento de
-  // video con su opacidad, que es más fluido. las que mueven o recortan la
-  // imagen necesitan lienzo, así que solo ahí se enciende
-  const pTrans = activo ? progreso(activo, phVista) : 1
-  const tecnicaActual = activo ? buscarTransicion(activo.transicion.tipo).tecnica : 'corte'
-
-  // transición que abre o cierra un solo clip contra el fondo (sin otro clip pegado):
-  // su velo o su desenfoque se aplican sobre TODA la composición, no solo sobre el
-  // video, para que también tapen la censura, el texto y las figuras que van por encima.
-  // entre dos clips la transición sigue por el canvas, donde conviven los dos planos
-  const anteriorAct = activo ? anterior(activo, clipsOrdenados) : null
-  const posteriorAct = activo ? posterior(activo, clipsOrdenados) : null
-  const tecSal =
-    activo?.transicionSalida && activo.transicionSalida.tipo !== 'ninguna'
-      ? buscarTransicion(activo.transicionSalida.tipo).tecnica
-      : 'corte'
-  const qTrans = activo ? progresoSalida(activo, phVista) : 1
-
-  // el canvas de la transición se enciende tanto para la de ENTRADA como para la de
-  // SALIDA. antes solo miraba la de entrada, así que una transición de salida con forma
-  // (redondeado, barridos, puertas) no se animaba: el video se veía entero durante toda
-  // su ventana y solo cortaba de golpe al final, dando la sensación de que "iba rápido"
-  // y de que no respetaba el largo estirado. las globales de un plano aislado (negro,
-  // desenfoque, flash) no usan el canvas: su velo se pinta encima de todo, aparte
-  // cuando el clip tiene un plano ANTERIOR, su transición de entrada es en realidad un cruce
-  // CENTRADO en el corte, y de eso ya se encarga cruceGeom dentro de su ventana [corte−medio,
-  // corte+medio]. fuera de esa ventana el clip va entero y NO se le vuelve a aplicar la entrada:
-  // si no, al pasar el corte la lógica de entrada no centrada seguía corriendo hasta corte+dur y
-  // repetía el velo (un fundido a blanco daba un parpadeo blanco justo al terminar el cruce). por
-  // eso la entrada por lienzo solo se enciende cuando el clip abre contra el fondo, sin anterior
-  const conLienzoEntrada =
-    !anteriorAct &&
-    pTrans < 1 &&
-    tecnicaActual !== 'corte' &&
-    tecnicaActual !== 'opacidad' &&
-    !esTransicionGlobal(tecnicaActual)
-  const conLienzoSalida =
-    qTrans < 1 &&
-    tecSal !== 'corte' &&
-    tecSal !== 'opacidad' &&
-    !(esTransicionGlobal(tecSal) && !posteriorAct)
-  // además, un cruce centrado geométrico entre dos clips también se pinta en el canvas,
-  // aunque el cabezal aún esté en el primer clip (antes del corte): por eso se enciende con
-  // cruceGeom, no solo con la transición del clip activo
-  const conLienzo = conLienzoEntrada || conLienzoSalida || !!cruceGeom
+  // transición del clip activo y si pide el lienzo de dibujo (las que mueven o recortan la imagen)
+  const transicion = estadoTransicion(activo, clipsOrdenados, phVista, cruceGeom)
+  const { conLienzo } = transicion
 
   // dibuja la transición fotograma a fotograma mientras dura. se apoya en el
   // mismo motor que la exportación, así que lo que se ve aquí es lo que saldrá
@@ -1645,39 +1468,15 @@ export default function Preview() {
   // velo y desenfoque de una transición que abre o cierra un clip aislado, ya calculado
   // en píxeles del lienzo. se aplican sobre toda la composición (video y capas), no solo
   // sobre el video. entre dos clips la transición sigue por el canvas
-  const ladoMenor = Math.min(lienzoRect.w, lienzoRect.h)
-  const entGlobal =
-    activo && !anteriorAct && pTrans < 1 && esTransicionGlobal(tecnicaActual)
-      ? efectoGlobalTrans(tecnicaActual, pTrans, true, ladoMenor, activo.transicion?.intensidad)
-      : null
-  const salGlobal =
-    activo && !posteriorAct && qTrans < 1 && esTransicionGlobal(tecSal)
-      ? efectoGlobalTrans(tecSal, qTrans, false, ladoMenor, activo.transicionSalida?.intensidad)
-      : null
-  const veloEnt = entGlobal?.veloOpacidad ?? 0
-  const veloSal = salGlobal?.veloOpacidad ?? 0
-  const veloTransOpacidad = Math.max(veloEnt, veloSal)
-  const veloTransColor = veloEnt >= veloSal ? entGlobal?.veloColor ?? '#000' : salGlobal?.veloColor ?? '#000'
-  const blurTrans = (entGlobal?.blur ?? 0) + (salGlobal?.blur ?? 0)
+  const { veloTransOpacidad, veloTransColor, blurTrans } = velosTransicion(activo, transicion, lienzoRect)
 
   // efecto combinado de los impactos activos en este instante: deforma el cuadro
-  // entero (clip y lo que tenga delante) y puede echarle un velo. va en tiempo
-  // real, sin suavizado, para que el golpe se sienta seco
-  const imp = estadoImpactosEn(impactos, phVista)
-  // desenfoque direccional (barrido) del impacto de Movimiento, en píxeles del lienzo. si lo hay,
-  // el filtro pasa a ser un feGaussianBlur SOLO en ese eje (estela), no el blur redondo de siempre
-  const impBlurX = imp.desenfoqueX * lienzoRect.h
-  const impBlurY = imp.desenfoqueY * lienzoRect.h
-  const impDireccional = impBlurX > 0.1 || impBlurY > 0.1
-  const impactoActivo = imp.escala !== 1 || imp.desenfoque > 0 || impDireccional || imp.x !== 0 || imp.y !== 0
-  const impactoTransform = impactoActivo
-    ? `scale(${imp.escala}) translate(${imp.x * lienzoRect.h}px, ${imp.y * lienzoRect.h}px)`
-    : ''
-  const impactoFiltro = impDireccional
-    ? 'url(#ve-imp-mov)'
-    : imp.desenfoque > 0
-      ? `blur(${(imp.desenfoque * lienzoRect.h).toFixed(2)}px)`
-      : undefined
+  // entero (clip y lo que tenga delante) y puede echarle un velo
+  const { imp, impBlurX, impBlurY, impDireccional, impactoActivo, impactoTransform, impactoFiltro } = estadoImpacto(
+    impactos,
+    phVista,
+    lienzoRect,
+  )
 
   return (
     // el fondo oscuro solo tiene sentido cuando hay video: rodear la imagen de
@@ -1823,7 +1622,7 @@ export default function Preview() {
                 phVista={phVista}
                 activo={activo}
                 conLienzo={conLienzo}
-                opacidadDe={opacidadDe}
+                opacidadDe={(c) => opacidadDe(c, { cruce, idMostrado, activo, clipsOrdenados, phVista })}
                 resolucion={resolucion}
                 recortando={recortando}
                 clipSeleccionado={clipSeleccionado}
