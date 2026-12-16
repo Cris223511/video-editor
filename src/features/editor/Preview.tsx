@@ -1,59 +1,44 @@
-import { createElement, Fragment, ReactElement, MouseEvent as ReactMouseEvent, useEffect, useMemo, useRef, useState } from 'react'
+import { MouseEvent as ReactMouseEvent, useEffect, useMemo, useRef, useState } from 'react'
 import Icon from '../../components/ui/Icon'
+import Vacio from '../../components/ui/Vacio'
 import CapasOverlay from './overlays/CapasOverlay'
 import ClipOverlay from './overlays/ClipOverlay'
 import RecorteOverlay from './overlays/RecorteOverlay'
 import CuentaRegresiva from './overlays/CuentaRegresiva'
-import Vacio from '../../components/ui/Vacio'
 import MarcoOverlay from './overlays/MarcoOverlay'
 import { useEditorStore } from '../../store/useEditorStore'
 import { useProjectStore } from '../../store/useProjectStore'
 import { MediaAsset } from '../../types/media'
 import { clipEnTiempo, duracionProyecto, resolverSolapes } from '../../lib/timeline/clips'
-import { encuadreDe, encuadreNeutro, rectClip, factorLlenado } from '../../lib/timeline/encuadre'
+import { encuadreDe, rectClip } from '../../lib/timeline/encuadre'
 import { gananciaEn, fundidoAudioEn } from '../../lib/audio/ganancia'
 import { rectContenido } from '../../lib/layers/rect'
 import { posicionCapa } from '../../lib/layers/motion'
 import { CapaCensura, CapaFigura } from '../../types/layers'
 import { Clip, Encuadre } from '../../types/timeline'
-import {
-  esTonoNeutro,
-  filtroCss,
-  matrizTono,
-  usaMatriz,
-  usaNitidez,
-  nodosNitidez,
-  tablasColor,
-  hayEfectoFiltro,
-  stdDeviationsDesenfoque,
-} from '../../lib/color/tono'
+import { usaMatriz, usaNitidez, hayEfectoFiltro } from '../../lib/color/tono'
 import { anterior, posterior, pintarTransicion, progreso, progresoSalida, esTransicionGlobal, efectoGlobalTrans, cruceCentradoEn, fundidoTransicionAudio } from '../../lib/transiciones/pintar'
 import { cssEfectos } from '../../lib/efectos/catalogo'
-import { paramsNB, nodosFiltroNB, NodoFiltro } from '../../lib/efectos/nitidezBrillo'
-import { paramsGoPro, nodosFiltroGoPro } from '../../lib/efectos/goPro'
-import { paramsCromatico, nodosFiltroCromatico } from '../../lib/efectos/cromatico'
+import { paramsNB } from '../../lib/efectos/nitidezBrillo'
+import { paramsGoPro } from '../../lib/efectos/goPro'
+import { paramsCromatico } from '../../lib/efectos/cromatico'
 import { efectoAnimado, pintarAnimado } from '../../lib/efectos/animados'
 import { pintarZoomBlur } from '../../lib/efectos/zoomBlur'
 import { estadoImpactosEn } from '../../lib/impactos/catalogo'
 import { dibujarContorno, dibujarLineas3d, dibujarRayos, crearLienzosContorno, LienzosContorno } from '../../lib/impactos/contorno'
 import { dibujarManchas } from '../../lib/impactos/manchas'
-
-// pinta un nodo del filtro de nitidez y brillo (y sus hijos) como elemento svg.
-// la receta viene en datos desde el helper, la misma que usa la exportación, así
-// que el visor y el archivo salen idénticos
-function pintarNodoNB(n: NodoFiltro, clave: number): ReactElement {
-  return createElement(
-    n.tag,
-    { key: clave, ...n.attrs },
-    n.children?.map((h, i) => pintarNodoNB(h, i)),
-  )
-}
 import { mezclarTono, mezclarEfectos, mixEntradaEfecto } from '../../lib/color/mezcla'
-import { estiloRecorte, cajaContain } from '../../lib/layers/recorteMascara'
 import { buscarTransicion } from '../../lib/transiciones/catalogo'
-import { sufijoTransformCss, aplicarTransformCanvas } from '../../lib/layers/transform'
+import { aplicarTransformCanvas } from '../../lib/layers/transform'
 import { TIPO_FIGURA } from './panels/FiguraPanel'
 import { TIPO_CENSURA } from './panels/CensuraPanel'
+import ViewerControls from './preview/ViewerControls'
+import BlurBackdrop from './preview/BlurBackdrop'
+import ClipVideos from './preview/ClipVideos'
+import LayerCanvases from './preview/LayerCanvases'
+import ClipFilterDefs from './preview/ClipFilterDefs'
+import ViewerVeils from './preview/ViewerVeils'
+import ImportedAudioElements from './preview/ImportedAudioElements'
 
 // una disolución (técnica de opacidad) se centra en el corte y se pinta con la opacidad de
 // los propios elementos del DOM. las demás transiciones entre dos clips, tanto las geométricas
@@ -473,8 +458,8 @@ export default function Preview() {
   // mientras se edita el recorte de un clip se deja ver el video ENTERO aunque se salga del lienzo,
   // para saber qué se descarta y hasta dónde se puede estirar el recuadro. lo de fuera lo oscurece
   // el propio recuadro de recorte. al cerrar la herramienta el lienzo vuelve a cortar como siempre
-  const verCompletoRecortando =
-    (herramienta === 'recortar' || categoriaClip === 'recortar' || recorteRapido) && !!clipSeleccionado
+  const recortando = herramienta === 'recortar' || categoriaClip === 'recortar' || recorteRapido
+  const verCompletoRecortando = recortando && !!clipSeleccionado
 
   // en pausa, el cabezal manda: phRef lo sigue para arrancar donde toca
   useEffect(() => {
@@ -1651,28 +1636,7 @@ export default function Preview() {
     return () => cancelAnimationFrame(raf)
   }, [conLienzo, activo, clipsOrdenados, resolucion, colorFondo])
 
-  // clips que necesitan el filtro svg: los que corrigen color y también los que
-  // llevan algún efecto de desenfoque, aunque no toquen el color
-  // un clip lleva def de filtro svg si su color usa matriz o tiene un efecto de
-  // filtro. con la aparición progresiva se evalúa sobre el tono ya mezclado en el
-  // instante actual, así la def está lista justo cuando empieza a hacer falta
-  const filtrosClip = clipsOrdenados
-    .map((c) => {
-      const mix = mixEntradaEfecto(c.inicio, c.transicionEfecto, phVista)
-      return { clip: c, tono: mezclarTono(c.tono, mix), efectos: mezclarEfectos(c.efectos ?? [], mix) }
-    })
-    .filter(
-      (x) =>
-        usaMatriz(x.tono) ||
-        usaNitidez(x.tono) ||
-        hayEfectoFiltro(x.efectos) ||
-        paramsNB(x.efectos) ||
-        paramsGoPro(x.efectos) ||
-        paramsCromatico(x.efectos),
-    )
-
   const hayContenido = clipsOrdenados.length > 0 || hayCapas
-
 
   // el lienzo mantiene la proporción del proyecto dentro del área disponible;
   // su fondo se ve en las bandas cuando el video no lo cubre
@@ -1752,79 +1716,15 @@ export default function Preview() {
         if (e.touches.length < 2) pellizco.current = null
       }}
     >
-      {/* recuadro azul de selección múltiple */}
-      {marquee && marquee.w > 2 && marquee.h > 2 && (
-        <div
-          className="pointer-events-none absolute z-50 rounded-[2px] border border-brand"
-          style={{
-            left: marquee.x,
-            top: marquee.y,
-            width: marquee.w,
-            height: marquee.h,
-            background: 'rgb(24 97 255 / 0.14)',
-          }}
-        />
-      )}
-
-      {/* con el visor acercado, esta capa se pone por encima de todo y se queda con el arrastre para
-          PANEAR el encuadre (mover el zoom a donde se quiera), desactivando cualquier otra acción de
-          arrastre (mover un texto, un recuadro de selección...). la rueda y el pellizco siguen
-          funcionando porque burbujean al contenedor; la lupa va por encima de esta capa */}
-      {hayContenido && zoomVisor.z > 1.01 && modoVisor === 'mover' && (
-        <div
-          className="absolute inset-0 z-40"
-          style={{ cursor: 'grab' }}
-          onMouseDown={iniciarMarquee}
-          // doble clic sobre el visor acercado vuelve al tamaño que encaja, la misma salida que la lupa.
-          // esta capa solo existe con zoom en modo mover, así que en modo editar los overlays reciben
-          // los clics y se puede seleccionar y mover como sin zoom
-          onDoubleClick={() => setZoomVisor({ z: 1, x: 0, y: 0 })}
-        />
-      )}
-
-      {/* con el visor acercado, un par de botones arriba a la izquierda alternan entre mover el
-          encuadre y editar los elementos. la tecla V hace lo mismo. en modo editar la capa de paneo
-          de arriba no se monta, así que los overlays vuelven a recibir los clics */}
-      {hayContenido && zoomVisor.z > 1.01 && (
-        <div className="absolute left-3 top-3 z-50 flex overflow-hidden rounded-full bg-black/55 p-0.5 backdrop-blur">
-          <button
-            type="button"
-            onClick={() => setModoVisor('editar')}
-            title="Editar los elementos (tecla V)"
-            className={[
-              'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors',
-              modoVisor === 'editar' ? 'bg-brand text-white' : 'text-white/80 hover:text-white',
-            ].join(' ')}
-          >
-            <Icon name="transformar" size={12} /> Editar
-          </button>
-          <button
-            type="button"
-            onClick={() => setModoVisor('mover')}
-            title="Mover el encuadre (tecla V)"
-            className={[
-              'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors',
-              modoVisor === 'mover' ? 'bg-brand text-white' : 'text-white/80 hover:text-white',
-            ].join(' ')}
-          >
-            <Icon name="transformar" size={12} /> Mover
-          </button>
-        </div>
-      )}
-
-      {/* lupa del visor: cuando hay acercamiento, muestra el nivel y, al pulsarla, vuelve al encaje
-          (100%). así se sabe que se está con zoom y hay una salida a un clic. el acercar es con la
-          rueda o el pellizco de dos dedos */}
-      {hayContenido && zoomVisor.z > 1.01 && (
-        <button
-          type="button"
-          onClick={() => setZoomVisor({ z: 1, x: 0, y: 0 })}
-          title="Volver al tamaño que encaja"
-          className="absolute right-3 top-3 z-50 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur transition-colors hover:bg-black/75"
-        >
-          <Icon name="zoomMas" size={13} /> {Math.round(zoomVisor.z * 100)}%
-        </button>
-      )}
+      <ViewerControls
+        marquee={marquee}
+        hayContenido={hayContenido}
+        zoomVisor={zoomVisor}
+        modoVisor={modoVisor}
+        setModoVisor={setModoVisor}
+        setZoomVisor={setZoomVisor}
+        iniciarMarquee={iniciarMarquee}
+      />
       {!hayContenido ? (
         <div className="w-full max-w-sm">
           <Vacio compacto icono={<Icon name="video" size={24} />} titulo="Aún no hay nada en el lienzo">
@@ -1883,51 +1783,17 @@ export default function Preview() {
               else agregarFigura(figura, x, y)
             }}
           >
-            {/* capa del relleno borroso de las bandas, aparte del resto. queda fuera del
-                envoltorio del impacto para que un golpe no la sacuda ni la difumine. el
-                overflow oculto recorta su ampliación, igual que hace la exportación */}
-            <div className="absolute inset-0 overflow-hidden">
-              {/* relleno de las bandas con el propio video, ampliado y borroso,
-                  para que un video apaisado en un lienzo vertical no deje dos
-                  franjas planas. va el primero, así queda por debajo del video
-                  real que se pinta encima; no lleva z negativo porque eso lo
-                  hundía por detrás del fondo del lienzo y no se veía. no suena,
-                  que el sonido lo lleva el video de delante */}
-              {fondo === 'desenfoque' &&
-                clipsOrdenados.map((c) => {
-                  const asset = assetPorId.get(c.assetId)
-                  if (!asset || asset.faltante) return null
-                  // se ve solo el fondo del clip activo; los demás quedan cargados y a
-                  // opacidad cero, de modo que al pasar al siguiente ya tiene su fotograma
-                  // listo y no aparece el negro del lienzo entre un clip y otro
-                  const esActivo = !!activo && activo.id === c.id
-                  return (
-                    <video
-                      key={`fondo-${c.id}`}
-                      ref={(el) => {
-                        if (el) fondosRef.current.set(c.id, el)
-                        else fondosRef.current.delete(c.id)
-                      }}
-                      src={asset.url}
-                      muted
-                      playsInline
-                      preload="auto"
-                      aria-hidden
-                      className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-                      style={{
-                        filter: `blur(${Math.round(desenfoqueFondo * 0.6)}px) brightness(0.72)`,
-                        // giro del fondo en pasos de 90°. al girar un cuarto de vuelta hay
-                        // que ampliar más para que el relleno siga cubriendo todo el lienzo
-                        transform: `scale(${(1.12 * (fondoGiro % 180 === 90 ? Math.max(resolucion.ancho / resolucion.alto, resolucion.alto / resolucion.ancho) : 1)).toFixed(3)})${fondoGiro ? ` rotate(${fondoGiro}deg)` : ''}`,
-                        // durante un cruce centrado, el fondo del que entra se funde igual
-                        // que su video y el del que sale se queda entero, para que las
-                        // bandas crucen a la par que la imagen
-                        opacity: cruce && cruce.entra.id === c.id ? cruce.p : cruce && cruce.sale.id === c.id ? 1 : esActivo ? 1 : 0,
-                      }}
-                    />
-                  )
-                })}
-            </div>
+            <BlurBackdrop
+              fondo={fondo}
+              clipsOrdenados={clipsOrdenados}
+              assetPorId={assetPorId}
+              activo={activo}
+              cruce={cruce}
+              fondosRef={fondosRef}
+              desenfoqueFondo={desenfoqueFondo}
+              fondoGiro={fondoGiro}
+              resolucion={resolucion}
+            />
             {/* filtro de barrido del impacto de Movimiento: un desenfoque gaussiano SOLO en el eje
                 elegido, que deja estelas en el sentido del movimiento (no un blur redondo). la
                 desviación se calcula por fotograma y se aplica al envoltorio de abajo por su id */}
@@ -1951,239 +1817,31 @@ export default function Preview() {
               }}
             >
             <div className={`absolute inset-0 ${verCompletoRecortando ? 'overflow-visible' : 'overflow-hidden'}`}>
-              {clipsOrdenados.map((c) => {
-                const asset = assetPorId.get(c.assetId)
-                // aparición progresiva del color y los efectos, si el clip la lleva
-                const mixEf = mixEntradaEfecto(c.inicio, c.transicionEfecto, phVista)
-                const mezclaEfecto = {
-                  tono: mezclarTono(c.tono, mixEf),
-                  efectos: mezclarEfectos(c.efectos ?? [], mixEf),
-                  animando: !!c.transicionEfecto && mixEf < 1,
-                }
-                if (!asset || asset.faltante) return null
-                // el encuadre se aplica como transformación del elemento: se
-                // escala respecto al centro y luego se lleva a su posición, en
-                // fracción del lienzo. coincide con lo que dibuja el compositor
-                const enc = encuadreDe(c)
-                // el reencuadre da el translate y la escala; el espejo se anexa
-                // aparte, porque un clip solo volteado (sin mover ni escalar) tiene
-                // el encuadre "neutro" y aun así debe voltearse
-                const base = encuadreNeutro(enc)
-                  ? ''
-                  : `translate(${(enc.x - 0.5) * 100}%, ${(enc.y - 0.5) * 100}%) scale(${enc.escala})`
-                const giro = sufijoTransformCss({
-                  rotacion: enc.rotacion,
-                  espejoH: enc.espejoH,
-                  espejoV: enc.espejoV,
-                })
-                // el video del visor se coloca con object-contain, que encaja sin
-                // saber del giro. al girar el clip se le suma el mismo factor de llenado
-                // que usa el compositor, para que ya girado cubra el lienzo sin esquinas
-                // vacías. así el visor y la exportación muestran lo mismo
-                const factorGiro = factorLlenado(asset.ancho, asset.alto, resolucion.ancho, resolucion.alto, enc.rotacion)
-                const escalaGiro = factorGiro !== 1 ? ` scale(${factorGiro.toFixed(4)})` : ''
-                const transform = `${base} ${giro}${escalaGiro}`.trim() || undefined
-                // el recorte se aplica al propio elemento: el rectángulo con un
-                // clip-path duro y el óvalo con una máscara radial que, difuminada,
-                // deja el borde suave y transparente. la viñeta blanca opcional va
-                // en una capa aparte encima, recortada por la misma silueta
-                // mientras la herramienta de recortar está abierta sobre este clip,
-                // el recorte duro no se aplica al video: se ve entero y la parte de
-                // fuera la oscurece la sombra del overlay, para poder cuadrar viendo
-                // lo que se descarta. pero si el recorte lleva borde difuminado o
-                // viñeta, sí se aplica la máscara mientras se edita, porque solo así
-                // se ve en vivo cómo va quedando ese difuminado al mover sus mandos
-                const recorteSuave = !!(c.recorte && (c.recorte.difuminado ?? 0) > 0)
-                const editandoRecorte =
-                  (herramienta === 'recortar' || categoriaClip === 'recortar' || recorteRapido) &&
-                  clipSeleccionado === c.id &&
-                  !recorteSuave
-                // el video se pinta con object-contain, así que si su proporción no
-                // coincide con la del lienzo queda encajado con bandas. la máscara del
-                // recorte tiene que caer sobre esa caja real del video (no sobre todo
-                // el elemento), o el óvalo se deforma y asoma el borde duro como un corte
-                const cajaVideo = cajaContain(asset.ancho, asset.alto, resolucion.ancho, resolucion.alto)
-                const recEstilo = editandoRecorte
-                  ? { clipPath: undefined, maskImage: undefined, WebkitMaskImage: undefined }
-                  : estiloRecorte(c.recorte, cajaVideo)
-                const clipPath = recEstilo.clipPath
-                return (
-                  <Fragment key={c.id}>
-                  <video
-                    data-clip-id={c.id}
-                    ref={(el) => {
-                      if (el) videosRef.current.set(c.id, el)
-                      else videosRef.current.delete(c.id)
-                    }}
-                    src={asset.url}
-                    playsInline
-                    preload="auto"
-                    // si el cargador de preparación seguía encendido, se apaga en
-                    // cuanto el primer video tiene datos listos para mostrarse
-                    onLoadedData={() => {
-                      if (useProjectStore.getState().preparando)
-                        useProjectStore.setState({ preparando: false })
-                    }}
-                    // el blob del medio dejó de cargar (se revocó, o el navegador perdió
-                    // su copia del archivo). se comprueba si el archivo aún se puede leer:
-                    // si sí, se rehace la dirección una vez y el video se recupera solo; si
-                    // no, se marca faltante para mostrar "no encontrado" y que nada vuelva a
-                    // pedir ese blob roto en cada autoguardado, que es lo que llenaba la
-                    // consola de errores de red
-                    onError={() => {
-                      const pr = useProjectStore.getState()
-                      const a = pr.medios.find((m) => m.id === c.assetId)
-                      if (!a || a.faltante) return
-                      a.file
-                        .slice(0, 1)
-                        .arrayBuffer()
-                        .then(() => {
-                          if (urlRehecha.current.has(a.id)) {
-                            pr.marcarFaltante(a.id)
-                            return
-                          }
-                          urlRehecha.current.add(a.id)
-                          pr.refrescarUrl(a.id)
-                        })
-                        .catch(() => pr.marcarFaltante(a.id))
-                    }}
-                    className="absolute inset-0 h-full w-full object-contain"
-                    style={{
-                      // durante la transición por canvas se ocultan los videos del DOM y pinta
-                      // el lienzo; pero el clip activo se deja visible por DEBAJO para tapar el
-                      // instante en que el canvas todavía no dibujó su primer cuadro (si no, se
-                      // veía un parpadeo negro justo al empezar la transición)
-                      opacity: conLienzo ? (activo?.id === c.id ? 1 : 0) : opacidadDe(c),
-                      transform,
-                      transformOrigin: 'center',
-                      clipPath,
-                      maskImage: recEstilo.maskImage,
-                      WebkitMaskImage: recEstilo.WebkitMaskImage,
-                      // el filtro de color nunca se suaviza: al arrastrar un
-                      // deslizador de tono (exposición, contraste, temperatura...) o
-                      // regular un efecto, el cambio tiene que verse pegado al cursor,
-                      // no arrastrarse un tercio de segundo por detrás. el único
-                      // suavizado que queda es el del transform, y solo durante la
-                      // aparición progresiva del clip, que es una animación automática
-                      // suya. cuando el usuario mueve, gira o escala el elemento a mano
-                      // (desde el visor o desde un deslizador) responde uno a uno
-                      transition: mezclaEfecto.animando
-                        ? 'transform 320ms cubic-bezier(0.34, 1.2, 0.64, 1)'
-                        : undefined,
-                      filter: (() => {
-                        const partes: string[] = []
-                        // color y desenfoque de movimiento van juntos en el filtro
-                        // svg del clip; sin ellos no hace falta esa parte
-                        if (!esTonoNeutro(mezclaEfecto.tono) || hayEfectoFiltro(mezclaEfecto.efectos)) {
-                          partes.push(filtroCss(mezclaEfecto.tono, `tono-${c.id}`, mezclaEfecto.efectos))
-                        }
-                        const css = cssEfectos(mezclaEfecto.efectos)
-                        if (css) partes.push(css)
-                        // la nitidez y el brillo se enganchan al final, en su propio
-                        // filtro, para que afilen y hagan resplandecer lo ya corregido
-                        if (paramsNB(mezclaEfecto.efectos)) partes.push(`url(#nb-${c.id})`)
-                        // la curvatura de lente va la última: dobla el resultado ya
-                        // corregido y afilado, como haría el cristal de la cámara
-                        if (paramsGoPro(mezclaEfecto.efectos)) partes.push(`url(#gopro-${c.id})`)
-                        // la aberración cromática cierra la cadena: corre los canales de color
-                        // sobre lo que ya salió de todo lo anterior
-                        if (paramsCromatico(mezclaEfecto.efectos)) partes.push(`url(#cromatico-${c.id})`)
-                        return partes.join(' ') || undefined
-                      })(),
-                    }}
-                  />
-                  </Fragment>
-                )
-              })}
+              <ClipVideos
+                clipsOrdenados={clipsOrdenados}
+                assetPorId={assetPorId}
+                phVista={phVista}
+                activo={activo}
+                conLienzo={conLienzo}
+                opacidadDe={opacidadDe}
+                resolucion={resolucion}
+                recortando={recortando}
+                clipSeleccionado={clipSeleccionado}
+                videosRef={videosRef}
+                urlRehecha={urlRehecha}
+              />
 
-              {conLienzo && (
-                <canvas
-                  ref={transRef}
-                  className="pointer-events-none absolute inset-0 h-full w-full"
-                />
-              )}
-              <canvas
-                ref={censuraCanvasRef}
-                className="pointer-events-none absolute inset-0 h-full w-full"
-              />
-              {/* texturas animadas del clip (grano, cine viejo, vhs, destellos), encima
-                  del video */}
-              <canvas
-                ref={animCanvasRef}
-                className="pointer-events-none absolute inset-0 h-full w-full"
-              />
-              {/* líneas de neón del impacto de contorno, por encima de todo lo demás */}
-              <canvas
-                ref={contornoCanvasRef}
-                className="pointer-events-none absolute inset-0 h-full w-full"
-              />
-              {/* manchas del impacto de inversión: el modo diferencia hace que sus blobs
-                  inviertan el color de todo lo que tienen debajo */}
-              <canvas
-                ref={manchasCanvasRef}
-                className="pointer-events-none absolute inset-0 h-full w-full"
-                style={{ mixBlendMode: 'difference' }}
+              <LayerCanvases
+                conLienzo={conLienzo}
+                transRef={transRef}
+                censuraCanvasRef={censuraCanvasRef}
+                animCanvasRef={animCanvasRef}
+                contornoCanvasRef={contornoCanvasRef}
+                manchasCanvasRef={manchasCanvasRef}
               />
             </div>
 
-            {filtrosClip.length > 0 && (
-              <svg className="absolute h-0 w-0">
-                <defs>
-                  {filtrosClip.map(({ clip: c, tono, efectos }) => {
-                    const tablas = tablasColor(tono)
-                    const desenfoques = stdDeviationsDesenfoque(efectos)
-                    const nb = paramsNB(efectos)
-                    const gopro = paramsGoPro(efectos)
-                    const cromatico = paramsCromatico(efectos)
-                    return (
-                      <Fragment key={c.id}>
-                      {nb && (
-                        <filter id={`nb-${c.id}`} colorInterpolationFilters="sRGB">
-                          {nodosFiltroNB(nb).map((n, i) => pintarNodoNB(n, i))}
-                        </filter>
-                      )}
-                      {gopro && (
-                        // primitiveUnits en fracción del elemento: la curvatura se ve
-                        // igual en el visor pequeño y en el archivo a resolución completa
-                        <filter id={`gopro-${c.id}`} primitiveUnits="objectBoundingBox">
-                          {nodosFiltroGoPro(gopro).map((n, i) => pintarNodoNB(n, i))}
-                        </filter>
-                      )}
-                      {cromatico && (
-                        // el corrimiento de canales va en fracción del elemento, como la curvatura,
-                        // para verse igual en el visor y en el archivo
-                        <filter id={`cromatico-${c.id}`} primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
-                          {nodosFiltroCromatico(cromatico).map((n, i) => pintarNodoNB(n, i))}
-                        </filter>
-                      )}
-                      <filter id={`tono-${c.id}`} colorInterpolationFilters="sRGB">
-                        {usaMatriz(tono) && (
-                          <feColorMatrix type="matrix" values={matrizTono(tono)} />
-                        )}
-                        {/* las ruedas se aplican como curva por canal: cada zona
-                            tonal empuja su tramo y deja el resto en su sitio */}
-                        {tablas && (
-                          <feComponentTransfer>
-                            <feFuncR type="table" tableValues={tablas[0]} />
-                            <feFuncG type="table" tableValues={tablas[1]} />
-                            <feFuncB type="table" tableValues={tablas[2]} />
-                          </feComponentTransfer>
-                        )}
-                        {/* el desenfoque de movimiento va después del color y con
-                            stdDeviation en dos ejes queda direccional. cada efecto
-                            encadenado se apoya en el resultado del anterior */}
-                        {desenfoques.map((sd, i) => (
-                          <feGaussianBlur key={i} stdDeviation={sd} edgeMode="duplicate" />
-                        ))}
-                        {/* la nitidez del tono cierra la cadena: afila o ablanda lo ya corregido */}
-                        {usaNitidez(tono) && nodosNitidez(tono).map((n, i) => pintarNodoNB(n, i))}
-                      </filter>
-                      </Fragment>
-                    )
-                  })}
-                </defs>
-              </svg>
-            )}
+            <ClipFilterDefs clipsOrdenados={clipsOrdenados} phVista={phVista} />
             {/* los overlays quedan por encima del recorte: así se puede agarrar un
                 tirador aunque el clip esté medio fuera del lienzo */}
             <ClipOverlay />
@@ -2192,58 +1850,14 @@ export default function Preview() {
             <MarcoOverlay alturaLienzo={lienzoRect.h} />
             <CuentaRegresiva />
 
-            {/* el video del clip visible ya no está en el equipo: en lugar de dejar el
-                lienzo en negro (y llenar la consola de errores intentando cargarlo), se
-                avisa claro de que hay que volver a importarlo */}
-            {activoFaltante && (
-              <div
-                className="pointer-events-none absolute inset-0 z-40 flex flex-col items-center justify-center gap-2 px-6 text-center"
-                style={{ background: 'rgb(9 14 24 / 0.82)' }}
-              >
-                <Icon name="alerta" size={30} className="text-amber-400" />
-                <p className="text-sm font-semibold text-white">Video no encontrado</p>
-                <p className="max-w-xs text-[12px] leading-relaxed text-white/70">
-                  El archivo se borró de tu equipo. Vuelve a importarlo desde el panel de medios para verlo.
-                </p>
-              </div>
-            )}
+            <ViewerVeils
+              activoFaltante={activoFaltante}
+              imp={imp}
+              veloTransOpacidad={veloTransOpacidad}
+              veloTransColor={veloTransColor}
+            />
 
-            {/* velo del impacto (flash a negro, a blanco o de color) por encima de
-                todo lo que se ve, incluidas las imágenes y textos de delante */}
-            {imp.veloOpacidad > 0 && (
-              <div
-                className="pointer-events-none absolute inset-0 z-40"
-                style={{ background: imp.veloColor, opacity: imp.veloOpacidad }}
-              />
-            )}
-
-            {/* velo de una transición que abre o cierra un clip contra el fondo (fundido
-                a negro o a blanco, flash): va por encima de TODO, así que tapa también la
-                censura, el texto y las figuras, no solo el video */}
-            {veloTransOpacidad > 0 && (
-              <div
-                className="pointer-events-none absolute inset-0 z-40"
-                style={{ background: veloTransColor, opacity: veloTransOpacidad }}
-              />
-            )}
-
-            {/* elementos de sonido de los audios importados. no se ven; solo
-                suenan, sincronizados con el cabezal por el efecto de arriba */}
-            {audios.map((a) => {
-              const asset = assetPorId.get(a.assetId)
-              if (!asset || asset.faltante) return null
-              return (
-                <audio
-                  key={a.id}
-                  ref={(el) => {
-                    if (el) audiosRef.current.set(a.id, el)
-                    else audiosRef.current.delete(a.id)
-                  }}
-                  src={asset.url}
-                  preload="auto"
-                />
-              )
-            })}
+            <ImportedAudioElements audios={audios} assetPorId={assetPorId} audiosRef={audiosRef} />
             </div>
           </div>
         </div>
