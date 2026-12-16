@@ -47,7 +47,7 @@ function DireccionBarrido({
   if (buscarTransicion(tipo).tecnica !== 'barrido-movimiento') return null
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-xs font-medium text-[color:var(--muted)]">Dirección del barrido</span>
+      <span className="text-xs font-medium text-(--muted)">Dirección del barrido</span>
       <Segmentado<Dir>
         valor={direccion ?? 'izq'}
         opciones={[
@@ -199,7 +199,7 @@ function TransicionCapa() {
             onClick={() => setLado(s)}
             className={[
               'flex-1 rounded-lg py-1.5 text-[12px] font-medium transition-colors duration-100',
-              lado === s ? 'bg-brand text-white shadow-sm' : 'text-[color:var(--muted)] hover:text-[color:var(--text)]',
+              lado === s ? 'bg-brand text-white shadow-sm' : 'text-(--muted) hover:text-(--text)',
             ].join(' ')}
           >
             {s === 'inicio' ? 'Al inicio' : 'Al final'}
@@ -207,11 +207,11 @@ function TransicionCapa() {
         ))}
       </div>
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[13px] leading-relaxed text-[color:var(--muted)]">{activo.ayuda}</p>
+        <p className="text-[13px] leading-relaxed text-(--muted)">{activo.ayuda}</p>
         {activo.trans.tipo !== 'ninguna' && activo.trans.tipo !== 'corte' && (
           <button
             onClick={() => activo.poner({ tipo: 'ninguna' })}
-            className="interactivo inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium text-[color:var(--muted)] transition-colors hover:text-rose-500"
+            className="interactivo inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium text-(--muted) transition-colors hover:text-rose-500"
           >
             <Icon name="papelera" size={13} /> Quitar
           </button>
@@ -254,7 +254,7 @@ function FilaDur({
 }) {
   return (
     <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-      <span className="w-14 shrink-0 text-[11px] text-[color:var(--muted)]">
+      <span className="w-14 shrink-0 text-[11px] text-(--muted)">
         {etiqueta ?? `${dur.toFixed(1)} s`}
       </span>
       <Deslizador
@@ -264,7 +264,7 @@ function FilaDur({
         onChange={(v) => onChange(v / 10)}
       />
       {etiqueta && (
-        <span className="w-9 shrink-0 text-right text-[11px] tabular-nums text-[color:var(--muted)]">
+        <span className="w-9 shrink-0 text-right text-[11px] tabular-nums text-(--muted)">
           {dur.toFixed(1)}s
         </span>
       )}
@@ -368,7 +368,7 @@ function ResumenTransicionesClip({
     <div className="flex flex-col gap-2">
       <span className="text-sm font-medium">Transiciones del clip</span>
       {items.length === 0 ? (
-        <p className="text-[13px] italic leading-relaxed text-[color:var(--muted)]">
+        <p className="text-[13px] italic leading-relaxed text-(--muted)">
           Este clip todavía no tiene transiciones. Elige una abajo o arrástrala a la línea de tiempo.
         </p>
       ) : (
@@ -389,7 +389,7 @@ function ResumenTransicionesClip({
                 <div className="flex items-center gap-2">
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[13px] font-medium">{it.nombre}</p>
-                    <p className="truncate text-[11px] text-[color:var(--muted)]">{it.etiqueta}</p>
+                    <p className="truncate text-[11px] text-(--muted)">{it.etiqueta}</p>
                   </div>
                   <Tooltip texto="Quitar esta transición" lado="arriba">
                     <button
@@ -398,7 +398,7 @@ function ResumenTransicionesClip({
                         it.quitar()
                       }}
                       aria-label="Quitar la transición"
-                      className="interactivo grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[color:var(--muted)] transition-colors hover:text-rose-500"
+                      className="interactivo grid h-7 w-7 shrink-0 place-items-center rounded-lg text-(--muted) transition-colors hover:text-rose-500"
                     >
                       <Icon name="papelera" size={15} />
                     </button>
@@ -518,14 +518,14 @@ export function Transiciones() {
               onClick={() => setLado(s)}
               className={[
                 'flex-1 rounded-lg py-1.5 text-[12px] font-medium transition-colors duration-100',
-                lado === s ? 'bg-brand text-white shadow-sm' : 'text-[color:var(--muted)] hover:text-[color:var(--text)]',
+                lado === s ? 'bg-brand text-white shadow-sm' : 'text-(--muted) hover:text-(--text)',
               ].join(' ')}
             >
               {s === 'inicio' ? 'Al inicio' : 'Al final'}
             </button>
           ))}
         </div>
-        <p className="text-[13px] leading-relaxed text-[color:var(--muted)]">{activo.ayuda}</p>
+        <p className="text-[13px] leading-relaxed text-(--muted)">{activo.ayuda}</p>
         <GaleriaTransiciones actual={activo.trans.tipo} onElegir={(t) => activo.poner({ tipo: t })} />
       </div>
     </div>
@@ -546,7 +546,7 @@ export default function OptionsPanel({
   // que el texto no se aplaste: el contenido conserva su ancho y se recorta
   const { ref, estiloAncho } = useCongelarAncho(plegando)
 
-  const paneles: Record<Herramienta, JSX.Element> = {
+  const paneles: Record<Herramienta, React.JSX.Element> = {
     proyecto: <ProyectoPanel />,
     transiciones: <Transiciones />,
     lienzo: <LienzoPanel />,
@@ -590,7 +590,7 @@ export default function OptionsPanel({
               <button
                 onClick={onOcultar}
                 aria-label="Ocultar el panel"
-                className="interactivo -mr-1 ml-auto grid h-7 w-7 place-items-center rounded-lg text-[color:var(--muted)]"
+                className="interactivo -mr-1 ml-auto grid h-7 w-7 place-items-center rounded-lg text-(--muted)"
               >
                 <Icon name="atras" size={14} />
               </button>

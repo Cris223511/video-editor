@@ -16,7 +16,7 @@ export function Tarjeta({
     <div
       className={[
         'rounded-2xl p-5 transition-all duration-300',
-        hover ? 'hover:-translate-y-1 hover:shadow-[0_10px_28px_rgb(21_52_102_/_0.12)]' : '',
+        hover ? 'hover:-translate-y-1 hover:shadow-[0_10px_28px_rgb(21_52_102/0.12)]' : '',
         className,
       ].join(' ')}
       style={{
@@ -52,7 +52,7 @@ export function Aviso({ titulo, children }: { titulo: string; children: ReactNod
       </span>
       <div className="min-w-0">
         <p className="font-display text-sm font-bold">{titulo}</p>
-        <p className="mt-1.5 text-sm leading-relaxed text-[color:var(--muted)]">{children}</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-(--muted)">{children}</p>
       </div>
     </div>
   )

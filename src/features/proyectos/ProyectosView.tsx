@@ -214,7 +214,7 @@ export default function ProyectosView() {
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-titulo-lg">Mis proyectos</h1>
-          <p className="mt-2.5 text-sm text-[color:var(--muted)]">
+          <p className="mt-2.5 text-sm text-(--muted)">
             Retoma cualquiera donde lo dejaste, duplícalo para probar otra versión o descárgalo
             para llevártelo a otro equipo.
           </p>
@@ -222,7 +222,7 @@ export default function ProyectosView() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => entrada.current?.click()}
-            className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-[color:var(--muted)] transition-all duration-200 hover:-translate-y-0.5 hover:text-brand hover:shadow-md"
+            className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-(--muted) transition-all duration-200 hover:-translate-y-0.5 hover:text-brand hover:shadow-md"
             style={{ border: '1px dashed rgb(var(--border) / 0.3)' }}
           >
             <Upload size={16} /> Importar
@@ -252,7 +252,7 @@ export default function ProyectosView() {
           <div className="relative flex-1">
             <Search
               size={15}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--muted)]"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-(--muted)"
             />
             <input
               value={busqueda}
@@ -271,7 +271,7 @@ export default function ProyectosView() {
             />
           </div>
           <div className="flex items-center gap-2 sm:w-64">
-            <SlidersHorizontal size={15} className="shrink-0 text-[color:var(--muted)]" />
+            <SlidersHorizontal size={15} className="shrink-0 text-(--muted)" />
             <div className="flex-1">
               <Selector
                 valor={orden}
@@ -294,7 +294,7 @@ export default function ProyectosView() {
       )}
 
       {lista === null && (
-        <p className="text-sm text-[color:var(--muted)]">Cargando tus proyectos...</p>
+        <p className="text-sm text-(--muted)">Cargando tus proyectos...</p>
       )}
 
       {lista?.length === 0 && (
@@ -326,7 +326,7 @@ export default function ProyectosView() {
         {visibles.map((p) => (
           <article
             key={p.id}
-            className="group flex flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgb(21_52_102_/_0.14)]"
+            className="group flex flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgb(21_52_102/0.14)]"
             style={{
               background: 'rgb(var(--surface))',
               border: '1px solid rgb(var(--border) / 0.1)',
@@ -363,7 +363,7 @@ export default function ProyectosView() {
                       backgroundSize: '14px 14px',
                     }}
                   />
-                  <div className="relative flex flex-col items-center gap-1.5 text-[color:var(--muted)]">
+                  <div className="relative flex flex-col items-center gap-1.5 text-(--muted)">
                     <span className="grid h-11 w-11 place-items-center rounded-full bg-brand/12 text-brand ring-1 ring-brand/20">
                       <Icon name="pelicula" size={20} />
                     </span>
@@ -397,16 +397,16 @@ export default function ProyectosView() {
             <div className="flex flex-1 flex-col gap-1 p-3.5">
               {/* el título usa todo el ancho de la tarjeta y no pasa de dos líneas: si el nombre
                   es largo y no trae espacios, parte de palabra (break-words) para llenar las dos
-                  líneas y recién ahí corta con puntos suspensivos. sin el break-words un token
+                  líneas y recién ahí corta con puntos suspensivos. sin el wrap-break-word un token
                   largo se salía y se cortaba en la primera línea sin aprovechar el ancho */}
-              <h2 className="line-clamp-2 break-words font-display text-[18px] font-bold leading-snug">
+              <h2 className="line-clamp-2 wrap-break-word font-display text-[18px] font-bold leading-snug">
                 {p.titulo}
               </h2>
 
               {/* la nota de quien montó, recortada a dos líneas. si no hay ninguna
                   no se deja el hueco vacío */}
               {p.descripcion && (
-                <p className="line-clamp-2 text-[13px] leading-relaxed text-[color:var(--muted)]">
+                <p className="line-clamp-2 text-[13px] leading-relaxed text-(--muted)">
                   {p.descripcion}
                 </p>
               )}
@@ -415,13 +415,13 @@ export default function ProyectosView() {
                   última vez que se tocó: es lo que uno busca al reconocerlo entre
                   varios. la de creación y la de apertura viven en la ficha */}
               <div className="mt-2 flex flex-col gap-1">
-                <p className="flex items-center gap-1.5 text-[13px] text-[color:var(--muted)]">
+                <p className="flex items-center gap-1.5 text-[13px] text-(--muted)">
                   <Clock size={13} className="shrink-0 text-brand" />
                   <span className="truncate">
                     Última vez abierto el {fechaLarga(p.abierto ?? p.modificado)}
                   </span>
                 </p>
-                <p className="flex items-center gap-1.5 text-[13px] text-[color:var(--muted)]">
+                <p className="flex items-center gap-1.5 text-[13px] text-(--muted)">
                   <Film size={13} className="shrink-0 text-brand" />
                   <span className="truncate">
                     {p.numMedios} {p.numMedios === 1 ? 'medio' : 'medios'}
@@ -437,7 +437,7 @@ export default function ProyectosView() {
                   <button
                     onClick={() => setDetalle(p)}
                     aria-label="Ver más información"
-                    className="grid h-8 w-8 place-items-center rounded-lg text-[color:var(--muted)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand/10 hover:text-brand"
+                    className="grid h-8 w-8 place-items-center rounded-lg text-(--muted) transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand/10 hover:text-brand"
                   >
                     <Info size={14} />
                   </button>
@@ -446,7 +446,7 @@ export default function ProyectosView() {
                   <button
                     onClick={() => setRenombrando({ id: p.id, nombre: p.titulo, descripcion: p.descripcion })}
                     aria-label="Cambiar el nombre"
-                    className="grid h-8 w-8 place-items-center rounded-lg text-[color:var(--muted)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand/10 hover:text-brand"
+                    className="grid h-8 w-8 place-items-center rounded-lg text-(--muted) transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand/10 hover:text-brand"
                   >
                     <PencilLine size={14} />
                   </button>
@@ -455,7 +455,7 @@ export default function ProyectosView() {
                   <button
                     onClick={() => setDuplicando({ id: p.id, nombre: `Copia de ${p.titulo}` })}
                     aria-label="Duplicar"
-                    className="grid h-8 w-8 place-items-center rounded-lg text-[color:var(--muted)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand/10 hover:text-brand"
+                    className="grid h-8 w-8 place-items-center rounded-lg text-(--muted) transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand/10 hover:text-brand"
                   >
                     <Copy size={14} />
                   </button>
@@ -464,7 +464,7 @@ export default function ProyectosView() {
                   <button
                     onClick={() => exportar(p.id, p.titulo)}
                     aria-label="Descargar"
-                    className="grid h-8 w-8 place-items-center rounded-lg text-[color:var(--muted)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand/10 hover:text-brand"
+                    className="grid h-8 w-8 place-items-center rounded-lg text-(--muted) transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand/10 hover:text-brand"
                   >
                     <Download size={14} />
                   </button>
@@ -473,7 +473,7 @@ export default function ProyectosView() {
                   <button
                     onClick={() => setConfirmar(p.id)}
                     aria-label="Eliminar"
-                    className="grid h-8 w-8 place-items-center rounded-lg text-[color:var(--muted)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-rose-500/10 hover:text-rose-500"
+                    className="grid h-8 w-8 place-items-center rounded-lg text-(--muted) transition-all duration-200 hover:-translate-y-0.5 hover:bg-rose-500/10 hover:text-rose-500"
                   >
                     <Trash2 size={14} />
                   </button>
@@ -494,9 +494,9 @@ export default function ProyectosView() {
         // donde pudiera acumularse el material de nadie más
         // sin ancho máximo, el aviso ocupa todo el ancho y cabe en una línea en
         // lugar de partirse. la cifra de espacio va resaltada, que es el dato
-        <p className="mt-8 text-[13px] leading-relaxed text-[color:var(--muted)]">
+        <p className="mt-8 text-[13px] leading-relaxed text-(--muted)">
           Tus proyectos ocupan{' '}
-          <b className="font-semibold text-[color:var(--text)]">
+          <b className="font-semibold text-(--text)">
             {formatearBytes(uso.usado)} de los {formatearBytes(uso.total)}
           </b>{' '}
           que tu navegador reserva en este equipo. Es un espacio tuyo y de nadie más, ya que cada
@@ -543,7 +543,7 @@ export default function ProyectosView() {
         {detalle && (
           <div className="flex flex-col gap-4">
             {detalle.descripcion && (
-              <p className="text-[13px] leading-relaxed text-[color:var(--muted)]">
+              <p className="text-[13px] leading-relaxed text-(--muted)">
                 {detalle.descripcion}
               </p>
             )}
@@ -613,7 +613,7 @@ function FilaDato({
       className="flex items-baseline justify-between gap-4 py-2"
       style={ultima ? undefined : { borderBottom: '1px solid rgb(var(--border) / 0.1)' }}
     >
-      <dt className="flex shrink-0 items-center gap-2 text-[13px] text-[color:var(--muted)]">
+      <dt className="flex shrink-0 items-center gap-2 text-[13px] text-(--muted)">
         <span className="text-brand">{icono}</span>
         {nombre}
       </dt>
@@ -674,7 +674,7 @@ function ModalNombre({
 
   return (
     <Modal titulo={titulo} abierto={abierto} onCerrar={onCancelar} ancho="max-w-lg">
-      <label className="mb-2 block text-[13px] font-medium text-[color:var(--muted)]">
+      <label className="mb-2 block text-[13px] font-medium text-(--muted)">
         {etiqueta}:
         <span className="ml-0.5 font-semibold" style={{ color: 'rgb(var(--alerta))' }} title="Obligatorio">
           *
@@ -703,7 +703,7 @@ function ModalNombre({
           un vistazo cuando el título por sí solo no dice bastante */}
       {conNota && (
         <>
-          <label className="mb-2 mt-5 block text-[13px] font-medium text-[color:var(--muted)]">
+          <label className="mb-2 mt-5 block text-[13px] font-medium text-(--muted)">
             Descripción:
           </label>
           <textarea
@@ -724,7 +724,7 @@ function ModalNombre({
       <div className="mt-5 flex justify-end gap-2">
         <button
           onClick={onCancelar}
-          className="rounded-lg px-4 py-2 text-[13px] font-medium text-[color:var(--muted)] transition-colors duration-200 hover:text-[color:var(--text)]"
+          className="rounded-lg px-4 py-2 text-[13px] font-medium text-(--muted) transition-colors duration-200 hover:text-(--text)"
           style={{ border: '1px solid rgb(var(--border) / 0.16)' }}
         >
           Cancelar

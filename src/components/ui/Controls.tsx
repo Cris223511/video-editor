@@ -143,7 +143,7 @@ export function Campo({
   return (
     <label className="flex flex-col gap-2">
       <span className="flex items-center gap-1.5">
-        <span className="text-xs font-medium text-[color:var(--muted)]">
+        <span className="text-xs font-medium text-(--muted)">
           {rotulo}
           {obligatorio && (
             <span className="ml-0.5 font-semibold" style={{ color: 'rgb(var(--alerta))' }} title="Obligatorio">
@@ -153,7 +153,7 @@ export function Campo({
         </span>
         {ayuda && <Ayuda texto={ayuda} />}
         {valor !== undefined && (
-          <span className="ml-auto text-xs font-semibold tabular-nums text-[color:var(--text)]">
+          <span className="ml-auto text-xs font-semibold tabular-nums text-(--text)">
             {valor}
           </span>
         )}
@@ -385,7 +385,7 @@ export function ColorCampo({ valor, onChange }: { valor: string; onChange: (v: s
                     onClick={() => setTab(t)}
                     className={[
                       'flex-1 rounded-md py-1 text-[11px] font-medium transition-colors',
-                      tab === t ? 'bg-brand text-white' : 'text-[color:var(--muted)] hover:text-[color:var(--text)]',
+                      tab === t ? 'bg-brand text-white' : 'text-(--muted) hover:text-(--text)',
                     ].join(' ')}
                   >
                     {t}
@@ -542,7 +542,7 @@ export function Segmentado<T extends string>({
               : // solo el botón activo lleva relleno. el hover NO pinta ninguna caja,
                 // únicamente aclara el texto: así nunca se ven dos botones marcados a la
                 // vez (el activo y el que se está señalando), que confundía al elegir
-                'text-[color:var(--muted)] hover:text-[color:var(--text)] cursor-pointer',
+                'text-(--muted) hover:text-(--text) cursor-pointer',
           ].join(' ')}
         >
           {o.etiqueta}

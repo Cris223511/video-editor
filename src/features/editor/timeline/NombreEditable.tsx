@@ -65,7 +65,7 @@ export default function NombreEditable({
       onClick={abrir}
       onMouseDown={(e) => e.stopPropagation()}
       title="Haz clic para cambiar el nombre"
-      className={`min-w-0 flex-1 truncate rounded-md border border-transparent px-1.5 py-0.5 text-left text-[12px] font-medium text-[color:var(--muted)] transition-colors hover:border-[rgb(var(--border)/0.25)] hover:bg-[rgb(var(--border)/0.08)] ${className}`}
+      className={`min-w-0 flex-1 truncate rounded-md border border-transparent px-1.5 py-0.5 text-left text-[12px] font-medium text-(--muted) transition-colors hover:border-[rgb(var(--border)/0.25)] hover:bg-[rgb(var(--border)/0.08)] ${className}`}
     >
       {valor}
     </button>

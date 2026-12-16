@@ -63,7 +63,7 @@ export default function MarcoPanel() {
             onClick={() => setCategoria(c.id)}
             className={[
               'shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors',
-              c.id === categoria ? 'bg-brand text-white' : 'text-[color:var(--muted)] hover:text-brand',
+              c.id === categoria ? 'bg-brand text-white' : 'text-(--muted) hover:text-brand',
             ].join(' ')}
             style={c.id === categoria ? undefined : { background: 'rgb(var(--border) / 0.1)' }}
           >
@@ -72,7 +72,7 @@ export default function MarcoPanel() {
         ))}
       </div>
 
-      <div className="grid gap-2 [grid-template-columns:repeat(auto-fill,minmax(96px,1fr))]">
+      <div className="grid gap-2 grid-cols-[repeat(auto-fill,minmax(96px,1fr))]">
         {actual.tipos.map((t) => {
           const elegido = marco.tipo === t.tipo
           return (
@@ -103,7 +103,7 @@ export default function MarcoPanel() {
               <span
                 className={[
                   'truncate text-[10px] leading-tight transition-colors',
-                  elegido ? 'font-medium text-brand' : 'text-[color:var(--muted)]',
+                  elegido ? 'font-medium text-brand' : 'text-(--muted)',
                 ].join(' ')}
               >
                 {t.nombre}

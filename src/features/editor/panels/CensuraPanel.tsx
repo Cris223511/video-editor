@@ -29,7 +29,7 @@ function MuestraForma({ forma }: { forma: CapaCensura['forma'] }) {
 function Tecla({ children }: { children: ReactNode }) {
   return (
     <kbd
-      className="grid min-w-[1.4rem] place-items-center rounded-md px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--text)]"
+      className="grid min-w-[1.4rem] place-items-center rounded-md px-1.5 py-0.5 text-[10px] font-semibold text-(--text)"
       style={{ background: 'rgb(var(--border) / 0.12)', border: '1px solid rgb(var(--border) / 0.16)' }}
     >
       {children}
@@ -63,8 +63,8 @@ export default function CensuraPanel({ ocultarAgregar = false }: { ocultarAgrega
           aparece justo donde se suelta, como las figuras. el clic no hace nada a propósito */}
       {!ocultarAgregar && (
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-medium text-[color:var(--muted)]">Formas de censura</span>
-          <p className="text-[12px] leading-relaxed text-[color:var(--muted)]">
+          <span className="text-xs font-medium text-(--muted)">Formas de censura</span>
+          <p className="text-[12px] leading-relaxed text-(--muted)">
             Arrastra una forma sobre el video para taparlo. Después ajustas su tamaño, el efecto y el
             recorrido. Con el pincel se pinta la zona a mano.
           </p>
@@ -78,7 +78,7 @@ export default function CensuraPanel({ ocultarAgregar = false }: { ocultarAgrega
                   e.dataTransfer.effectAllowed = 'copy'
                 }}
                 title={`Arrastra "${f.etiqueta}" al video`}
-                className="flex cursor-grab flex-col items-center gap-1.5 rounded-lg border border-black/10 py-3 text-[color:var(--muted)] transition-colors hover:border-brand hover:text-brand active:cursor-grabbing dark:border-white/10"
+                className="flex cursor-grab flex-col items-center gap-1.5 rounded-lg border border-black/10 py-3 text-(--muted) transition-colors hover:border-brand hover:text-brand active:cursor-grabbing dark:border-white/10"
               >
                 <span className="grid h-7 place-items-center">
                   <MuestraForma forma={f.valor} />
@@ -163,8 +163,8 @@ export default function CensuraPanel({ ocultarAgregar = false }: { ocultarAgrega
 
           {/* recordatorio de los atajos de teclado con la censura seleccionada,
               los mismos que se anuncian en la demostración del sitio */}
-          <div className="flex flex-col gap-1.5 rounded-xl border border-black/10 p-3 text-[11px] text-[color:var(--muted)] dark:border-white/10">
-            <p className="font-semibold text-[color:var(--text)]">Atajos de teclado</p>
+          <div className="flex flex-col gap-1.5 rounded-xl border border-black/10 p-3 text-[11px] text-(--muted) dark:border-white/10">
+            <p className="font-semibold text-(--text)">Atajos de teclado</p>
             <p className="flex items-center justify-between">
               <span>Mover</span>
               <Tecla>Flechas</Tecla>

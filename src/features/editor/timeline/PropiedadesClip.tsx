@@ -79,7 +79,7 @@ export default function PropiedadesClip({
         <Fila icono={<Film size={15} />} etiqueta="Medio">
           {/* el nombre puede ser larguísimo: se parte en varias líneas en lugar de
               estirar el modal y sacar una barra horizontal */}
-          <span className="block break-words" title={nombreMedio}>
+          <span className="block wrap-break-word" title={nombreMedio}>
             {nombreMedio}
           </span>
         </Fila>
@@ -108,7 +108,7 @@ export default function PropiedadesClip({
 
         <Fila icono={<Palette size={15} />} etiqueta="Corrección de color">
           {colorNeutro ? (
-            <span className="text-[color:var(--muted)]">Sin corrección de color</span>
+            <span className="text-(--muted)">Sin corrección de color</span>
           ) : (
             <span title={tocado}>Color corregido{tocado ? ` · ${tocado}` : ''}</span>
           )}
@@ -116,7 +116,7 @@ export default function PropiedadesClip({
 
         <Fila icono={<Sparkles size={15} />} etiqueta="Efectos">
           {efectos.length === 0 ? (
-            <span className="text-[color:var(--muted)]">Sin efectos</span>
+            <span className="text-(--muted)">Sin efectos</span>
           ) : (
             <span className="flex flex-col items-end gap-0.5">
               {efectos.map((e, i) => (
@@ -160,8 +160,8 @@ function Fila({
       className="flex items-start justify-between gap-4 py-2.5"
       style={ultima ? undefined : { borderBottom: '1px solid rgb(var(--border) / 0.08)' }}
     >
-      <dt className="flex shrink-0 items-center gap-2 text-[13px] text-[color:var(--muted)]">
-        <span className="text-[color:var(--muted)]">{icono}</span>
+      <dt className="flex shrink-0 items-center gap-2 text-[13px] text-(--muted)">
+        <span className="text-(--muted)">{icono}</span>
         {etiqueta}
       </dt>
       <dd className="min-w-0 text-right text-[13px] font-medium">{children}</dd>

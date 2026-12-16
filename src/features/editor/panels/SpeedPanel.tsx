@@ -42,7 +42,7 @@ export default function SpeedPanel() {
               'rounded-lg border py-2 text-sm font-medium transition-colors',
               Math.abs(clip.velocidad - p) < 0.001
                 ? 'border-brand bg-brand/10 text-brand'
-                : 'border-black/10 text-[color:var(--muted)] hover:text-[color:var(--text)] dark:border-white/10',
+                : 'border-black/10 text-(--muted) hover:text-(--text) dark:border-white/10',
             ].join(' ')}
           >
             {p}x
@@ -51,7 +51,7 @@ export default function SpeedPanel() {
       </div>
 
       <div className="flex justify-between border-t border-black/10 pt-3 text-sm dark:border-white/10">
-        <span className="text-[color:var(--muted)]">Duración resultante</span>
+        <span className="text-(--muted)">Duración resultante</span>
         <span>{formatearDuracion(clip.duracion)}</span>
       </div>
     </div>

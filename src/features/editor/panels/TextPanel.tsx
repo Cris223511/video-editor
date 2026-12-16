@@ -67,7 +67,7 @@ function BotonEstilo({
         'flex h-8 flex-1 items-center justify-center rounded-lg border text-sm transition-colors',
         activo
           ? 'border-brand bg-brand/10 text-brand'
-          : 'border-black/10 text-[color:var(--muted)] hover:text-[color:var(--text)] dark:border-white/10',
+          : 'border-black/10 text-(--muted) hover:text-(--text) dark:border-white/10',
       ].join(' ')}
     >
       {children}
@@ -106,7 +106,7 @@ export default function TextPanel({ ocultarAgregar = false }: { ocultarAgregar?:
           {/* el contenido se escribe con doble clic sobre el propio texto en el
               visor, que es más directo que ir al panel. el campo que había aquí
               duplicaba esa misma edición y solo ocupaba sitio */}
-          <p className="text-[11px] leading-relaxed text-[color:var(--muted)]">
+          <p className="text-[11px] leading-relaxed text-(--muted)">
             Haz doble clic sobre el texto en el visor para escribirlo.
           </p>
 
@@ -128,13 +128,13 @@ export default function TextPanel({ ocultarAgregar = false }: { ocultarAgregar?:
               por encima una lista de valores con nombre para elegir de un vistazo */}
           <div>
             <div className="mb-1 flex items-center justify-between">
-              <span className="text-[11px] text-[color:var(--muted)]">
+              <span className="text-[11px] text-(--muted)">
                 Interlineado: <b className="text-brand">{(capa.interlineado ?? 1.2).toFixed(2)}</b>
               </span>
               <div className="group/il relative">
                 <button
                   type="button"
-                  className="rounded-md px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--muted)] transition-colors hover:text-brand"
+                  className="rounded-md px-1.5 py-0.5 text-[11px] font-medium text-(--muted) transition-colors hover:text-brand"
                   style={{ border: '1px solid rgb(var(--border) / 0.16)' }}
                 >
                   Más opciones
@@ -143,7 +143,7 @@ export default function TextPanel({ ocultarAgregar = false }: { ocultarAgregar?:
                   className="invisible absolute bottom-full right-0 z-30 mb-2 w-44 translate-y-1 rounded-xl p-1.5 opacity-0 shadow-xl transition-all duration-200 group-hover/il:visible group-hover/il:translate-y-0 group-hover/il:opacity-100"
                   style={cristal(0.85, 0.14)}
                 >
-                  <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[color:var(--muted)]">
+                  <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-(--muted)">
                     Separación entre líneas
                   </p>
                   {PRESETS_INTERLINEADO.map((p) => (
@@ -154,7 +154,7 @@ export default function TextPanel({ ocultarAgregar = false }: { ocultarAgregar?:
                       className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-[13px] transition-colors hover:bg-brand/10 hover:text-brand"
                     >
                       <span>{p.nombre}</span>
-                      <span className="text-[11px] text-[color:var(--muted)]">{p.valor.toFixed(2)}</span>
+                      <span className="text-[11px] text-(--muted)">{p.valor.toFixed(2)}</span>
                     </button>
                   ))}
                 </div>

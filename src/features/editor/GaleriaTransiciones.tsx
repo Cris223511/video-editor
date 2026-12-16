@@ -182,7 +182,7 @@ export default function GaleriaTransiciones({
       <div className="relative">
         <Search
           size={15}
-          className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[color:var(--muted)]"
+          className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-(--muted)"
         />
         <input
           value={busqueda}
@@ -199,17 +199,17 @@ export default function GaleriaTransiciones({
       </div>
 
       {resultados.length === 0 && (
-        <p className="py-6 text-center text-xs text-[color:var(--muted)]">
+        <p className="py-6 text-center text-xs text-(--muted)">
           Ninguna transición coincide con <b>{busqueda}</b>.
         </p>
       )}
 
       {grupos.map(([grupo, lista]) => (
         <div key={grupo}>
-          <p className="mb-2 text-xs font-semibold text-[color:var(--muted)]">
+          <p className="mb-2 text-xs font-semibold text-(--muted)">
             {NOMBRES_GRUPO[grupo]}
           </p>
-          <div className="grid gap-2 [grid-template-columns:repeat(auto-fill,minmax(120px,1fr))]">
+          <div className="grid gap-2 grid-cols-[repeat(auto-fill,minmax(120px,1fr))]">
             {lista.map((t) => {
               const elegida = t.id === actual
               return (
@@ -267,7 +267,7 @@ export default function GaleriaTransiciones({
         </div>
       ))}
 
-      <p className="text-[13px] text-[color:var(--muted)]">
+      <p className="text-[13px] text-(--muted)">
         {/* el catálogo incluye el "Corte" (id 'ninguna'), que no es una transición elegible aquí:
             se descuenta para que el número coincida con las tarjetas que se ven */}
         {CATALOGO.length - 1} transiciones disponibles. Pasa el cursor por una muestra para verla en

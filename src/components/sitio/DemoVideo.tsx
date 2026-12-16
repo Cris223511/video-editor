@@ -67,7 +67,7 @@ export default function DemoVideo() {
   const chip = (activo: boolean) =>
     [
       'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium transition-all duration-200 hover:-translate-y-0.5',
-      activo ? 'text-white shadow-sm' : 'text-[color:var(--muted)]',
+      activo ? 'text-white shadow-sm' : 'text-(--muted)',
     ].join(' ')
   const estiloChip = (activo: boolean) =>
     activo
@@ -101,7 +101,7 @@ export default function DemoVideo() {
         </div>
 
         <div className="flex items-center gap-1.5">
-          <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--muted)]">
+          <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-(--muted)">
             Velocidad:
           </span>
           {VELOCIDADES.map((v) => (
@@ -206,7 +206,7 @@ export default function DemoVideo() {
         </div>
       </div>
 
-      <p className="mt-3 text-[11px] leading-relaxed text-[color:var(--muted)]">
+      <p className="mt-3 text-[11px] leading-relaxed text-(--muted)">
         La <b>cámara lenta</b> te da tiempo de reacción cuando grabas el recorrido de una censura.
         Al seguir con el cursor una cara que se mueve rápido, el trazo sale pegado al movimiento
         real y luego quedan muchos menos puntos que corregir a mano.

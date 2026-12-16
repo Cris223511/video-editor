@@ -218,7 +218,7 @@ export default function DemoMontaje() {
       }}
     >
       <div
-        className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl sm:aspect-[16/9]"
+        className="relative aspect-16/10 w-full overflow-hidden rounded-2xl sm:aspect-[16/9]"
         style={{ background: 'rgb(var(--border) / 0.05)' }}
       >
         {/* todo el montaje vive dentro de esta capa, que es la que se funde al
@@ -497,7 +497,7 @@ export default function DemoMontaje() {
               className="pointer-events-none absolute inset-y-0 w-px bg-brand"
               style={{ left: `${avance * 99 + 0.5}%`, opacity: reproduciendo ? 1 : 0.25 }}
             >
-              <span className="absolute -left-[5px] -top-[2px] h-2 w-3 rounded-sm bg-brand" />
+              <span className="absolute left-[-5px] top-[-2px] h-2 w-3 rounded-sm bg-brand" />
             </span>
           </div>
         </div>
@@ -557,7 +557,7 @@ export default function DemoMontaje() {
             />
           ))}
         </span>
-        <p className="text-sm font-medium text-[color:var(--muted)]">{pasoActual.texto}</p>
+        <p className="text-sm font-medium text-(--muted)">{pasoActual.texto}</p>
       </div>
     </div>
   )

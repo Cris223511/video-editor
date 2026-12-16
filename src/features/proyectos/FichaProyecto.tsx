@@ -55,7 +55,7 @@ function Dato({ nombre, valor }: { nombre: string; valor: string }) {
       className="flex items-baseline justify-between gap-4 py-1.5"
       style={{ borderBottom: '1px solid rgb(var(--border) / 0.08)' }}
     >
-      <dt className="shrink-0 text-[13px] text-[color:var(--muted)]">{nombre}</dt>
+      <dt className="shrink-0 text-[13px] text-(--muted)">{nombre}</dt>
       <dd className="min-w-0 truncate text-right text-[13px] font-medium">{valor}</dd>
     </div>
   )
@@ -139,7 +139,7 @@ function FilaArchivo({ m }: { m: MedioGuardado }) {
           <span className="block truncate text-[13px] font-semibold" title={m.nombre}>
             {m.nombre}
           </span>
-          <span className="mt-0.5 block text-[12px] text-[color:var(--muted)]">
+          <span className="mt-0.5 block text-[12px] text-(--muted)">
             {formatearDuracion(m.duracion)} · {formatearBytes(m.tamano)}
           </span>
         </span>
@@ -196,7 +196,7 @@ export default function FichaProyecto({
       ) : (
         <div className="flex max-h-[65vh] flex-col gap-8 overflow-y-auto pr-1">
           <section>
-            <h3 className="mb-3 text-[14px] font-semibold uppercase tracking-wider text-[color:var(--muted)]">
+            <h3 className="mb-3 text-[14px] font-semibold uppercase tracking-wider text-(--muted)">
               Proyecto
             </h3>
             {/* las dos fechas van juntas y con su icono, separadas del resto de
@@ -204,12 +204,12 @@ export default function FichaProyecto({
             <div className="mb-5 flex flex-col gap-2">
               <p className="flex items-center gap-2 text-[13px]">
                 <CalendarPlus size={15} className="shrink-0 text-brand" />
-                <span className="text-[color:var(--muted)]">Creado el</span>
+                <span className="text-(--muted)">Creado el</span>
                 <span className="font-medium">{fecha(proyecto.creado)}</span>
               </p>
               <p className="flex items-center gap-2 text-[13px]">
                 <PencilLine size={15} className="shrink-0 text-brand" />
-                <span className="text-[color:var(--muted)]">Última vez editado el</span>
+                <span className="text-(--muted)">Última vez editado el</span>
                 <span className="font-medium">{fecha(proyecto.modificado)}</span>
               </p>
             </div>
@@ -232,7 +232,7 @@ export default function FichaProyecto({
           </section>
 
           <section>
-            <h3 className="mb-3 text-[14px] font-semibold uppercase tracking-wider text-[color:var(--muted)]">
+            <h3 className="mb-3 text-[14px] font-semibold uppercase tracking-wider text-(--muted)">
               Archivos ({proyecto.medios.length})
             </h3>
             {/* cada archivo abre su ficha completa al pulsarlo, por encima de este modal */}

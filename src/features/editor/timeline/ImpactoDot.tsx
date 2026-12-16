@@ -99,7 +99,7 @@ export default function ImpactoDot({ impacto, clip, pxPorSegundo }: Props) {
       />
       {/* la bolita */}
       <span
-        className="pointer-events-auto absolute top-[1px] h-3 w-3 -translate-x-1/2 cursor-grab rounded-full ring-2 transition-transform duration-150 hover:scale-125 active:cursor-grabbing"
+        className="pointer-events-auto absolute top-px h-3 w-3 -translate-x-1/2 cursor-grab rounded-full ring-2 transition-transform duration-150 hover:scale-125 active:cursor-grabbing"
         style={{
           background: impacto.color,
           borderColor: '#fff',

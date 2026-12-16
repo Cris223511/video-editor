@@ -35,7 +35,7 @@ export default function EditorView() {
   // separador una transición haría que el panel persiguiera al cursor con
   // retraso en lugar de seguirlo
   const [plegando, setPlegando] = useState(false)
-  const temporizador = useRef<number>()
+  const temporizador = useRef<number | undefined>(undefined)
 
   // cargador que viene encendido desde la pantalla de importar mientras se
   // prepara el proyecto. se apaga cuando el editor ya está montado y pintado; si
@@ -112,7 +112,7 @@ export default function EditorView() {
   // dejaba de dibujar y react-resizable-panels perdía la correspondencia entre
   // separadores y paneles al volver: el separador quedaba asociado al panel de
   // al lado y arrastrarlo movía el ancho al revés
-  function alternar(ref: React.RefObject<ImperativePanelHandle>, visible: boolean) {
+  function alternar(ref: React.RefObject<ImperativePanelHandle | null>, visible: boolean) {
     const panel = ref.current
     if (!panel) return
     window.clearTimeout(temporizador.current)
@@ -194,7 +194,7 @@ export default function EditorView() {
                     <div
                       className={
                         visorCompleto
-                          ? 'fixed inset-0 z-[70] flex flex-col overflow-hidden p-6 backdrop-blur-2xl [&>*:first-child]:overflow-hidden [&>*:first-child]:rounded-2xl'
+                          ? 'fixed inset-0 z-70 flex flex-col overflow-hidden p-6 backdrop-blur-2xl [&>*:first-child]:overflow-hidden [&>*:first-child]:rounded-2xl'
                           : 'panel flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl'
                       }
                       // el fondo va en el estilo y no en una clase para que no dependa
@@ -302,7 +302,7 @@ function BarraReabrir({ titulo, onClick }: { titulo: string; onClick: () => void
         type="button"
         onClick={onClick}
         aria-label={titulo}
-        className="panel group grid w-6 shrink-0 cursor-pointer place-items-center rounded-xl text-[color:var(--muted)] transition-colors hover:bg-brand/10 hover:text-brand"
+        className="panel group grid w-6 shrink-0 cursor-pointer place-items-center rounded-xl text-(--muted) transition-colors hover:bg-brand/10 hover:text-brand"
       >
         <Icon
           name="desplegar"

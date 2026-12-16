@@ -42,7 +42,7 @@ function FilaMedio({ medio, onQuitar }: { medio: MediaAsset; onQuitar: () => voi
         type="button"
         onPointerDown={(e) => controles.start(e)}
         title="Arrastra para reordenar"
-        className="grid h-7 w-6 shrink-0 cursor-grab place-items-center text-[color:var(--muted)] active:cursor-grabbing"
+        className="grid h-7 w-6 shrink-0 cursor-grab place-items-center text-(--muted) active:cursor-grabbing"
       >
         <GripVertical size={16} />
       </button>
@@ -58,7 +58,7 @@ function FilaMedio({ medio, onQuitar }: { medio: MediaAsset; onQuitar: () => voi
         type="button"
         onClick={onQuitar}
         aria-label="Quitar este medio"
-        className="interactivo grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[color:var(--muted)] transition-colors hover:text-rose-500"
+        className="interactivo grid h-7 w-7 shrink-0 place-items-center rounded-lg text-(--muted) transition-colors hover:text-rose-500"
       >
         <Trash2 size={15} />
       </button>
@@ -136,7 +136,7 @@ export default function ModalNuevoProyecto({
 
   return (
     <Modal titulo="Tu nuevo proyecto" abierto={abierto} onCerrar={pedirCerrar} ancho="max-w-lg">
-      <label className="mb-2 block text-[13px] font-medium text-[color:var(--muted)]">
+      <label className="mb-2 block text-[13px] font-medium text-(--muted)">
         Nombre del proyecto:
         <span className="ml-0.5 font-semibold" style={{ color: 'rgb(var(--alerta))' }} title="Obligatorio">
           *
@@ -161,7 +161,7 @@ export default function ModalNuevoProyecto({
         style={{ background: 'rgb(var(--surface))', border: '1px solid rgb(var(--border) / 0.16)' }}
       />
 
-      <label className="mb-2 mt-5 block text-[13px] font-medium text-[color:var(--muted)]">Descripción:</label>
+      <label className="mb-2 mt-5 block text-[13px] font-medium text-(--muted)">Descripción:</label>
       <textarea
         value={descripcion}
         onChange={(e) => setDescripcion(e.target.value)}
@@ -173,10 +173,10 @@ export default function ModalNuevoProyecto({
       />
 
       <div className="mb-2 mt-5 flex items-center justify-between">
-        <span className="text-[13px] font-medium text-[color:var(--muted)]">
+        <span className="text-[13px] font-medium text-(--muted)">
           Medios ({medios.length})
         </span>
-        <span className="text-[11px] text-[color:var(--muted)]">El primer video da el nombre.</span>
+        <span className="text-[11px] text-(--muted)">El primer video da el nombre.</span>
       </div>
       {/* lista reordenable: arrastrando el asa se cambia el orden con animación suave. quitar uno lo
           saca del proyecto; agregar abre el selector para sumar más */}
@@ -200,7 +200,7 @@ export default function ModalNuevoProyecto({
       <button
         type="button"
         onClick={() => inputArchivos.current?.click()}
-        className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-[13px] font-medium text-[color:var(--muted)] transition-colors hover:text-brand"
+        className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-[13px] font-medium text-(--muted) transition-colors hover:text-brand"
         style={{ border: '1px dashed rgb(var(--border) / 0.35)' }}
       >
         <Plus size={16} /> Agregar más medios

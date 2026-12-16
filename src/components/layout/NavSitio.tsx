@@ -105,7 +105,7 @@ export default function NavSitio() {
               to={e.a}
               className={[
                 'rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200',
-                activo(e.a) ? 'text-brand' : 'text-[color:var(--muted)] hover:text-[color:var(--text)]',
+                activo(e.a) ? 'text-brand' : 'text-(--muted) hover:text-(--text)',
               ].join(' ')}
             >
               {e.texto}
@@ -118,7 +118,7 @@ export default function NavSitio() {
           <button
             onClick={alternar}
             aria-label={tema === 'dark' ? 'Pasar a modo claro' : 'Pasar a modo oscuro'}
-            className="interactivo grid h-9 w-9 place-items-center rounded-full text-[color:var(--muted)]"
+            className="interactivo grid h-9 w-9 place-items-center rounded-full text-(--muted)"
           >
             {tema === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
           </button>
@@ -133,7 +133,7 @@ export default function NavSitio() {
           <button
             onClick={() => setAbierto((v) => !v)}
             aria-label="Menú"
-            className="interactivo grid h-9 w-9 place-items-center rounded-full text-[color:var(--muted)] lg:hidden"
+            className="interactivo grid h-9 w-9 place-items-center rounded-full text-(--muted) lg:hidden"
           >
             {abierto ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -178,7 +178,7 @@ export default function NavSitio() {
                       // mismo resaltado al pasar el cursor que el resto de opciones
                       // de menú de la aplicación, para que reaccionen igual
                       'rounded-full px-4 py-2.5 text-sm font-medium transition-colors duration-100 hover:bg-brand/10 hover:text-brand',
-                      activo(e.a) ? 'text-brand' : 'text-[color:var(--muted)]',
+                      activo(e.a) ? 'text-brand' : 'text-(--muted)',
                     ].join(' ')}
                   >
                     {e.texto}

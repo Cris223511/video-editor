@@ -85,7 +85,7 @@ export default function MotionControls({ capa }: { capa: CapaBase }) {
     <div className="flex flex-col gap-3 border-t border-black/10 pt-3 dark:border-white/10">
       <div className="flex items-center justify-between">
         <span className="text-sm font-medium">Movimiento</span>
-        <span className="text-xs text-[color:var(--muted)]">
+        <span className="text-xs text-(--muted)">
           {puntos === 0 ? 'fija' : `${puntos} punto${puntos === 1 ? '' : 's'}`}
         </span>
       </div>
@@ -111,7 +111,7 @@ export default function MotionControls({ capa }: { capa: CapaBase }) {
             {grabando ? 'Pausar (barra espaciadora)' : 'Seguir grabando'}
           </button>
 
-          <p className="text-xs leading-relaxed text-[color:var(--muted)]">
+          <p className="text-xs leading-relaxed text-(--muted)">
             Arrastra el elemento en el visor para trazar su recorrido. Al soltar, la toma se pausa: puedes
             moverlo, cambiar su tamaño y luego seguir, o guardar lo grabado.
           </p>
@@ -146,7 +146,7 @@ export default function MotionControls({ capa }: { capa: CapaBase }) {
       {!esLaGrabando && (
         <>
           <div className="flex items-center justify-between gap-2">
-            <label className="flex items-center gap-2 text-xs text-[color:var(--muted)]">
+            <label className="flex items-center gap-2 text-xs text-(--muted)">
               <input
                 type="checkbox"
                 checked={cuentaActiva}
@@ -174,13 +174,13 @@ export default function MotionControls({ capa }: { capa: CapaBase }) {
                   }}
                   className="w-12 rounded-md border border-black/10 bg-transparent px-1.5 py-0.5 text-xs dark:border-white/10"
                 />
-                <span className="text-xs text-[color:var(--muted)]">s</span>
+                <span className="text-xs text-(--muted)">s</span>
               </div>
             )}
           </div>
 
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs text-[color:var(--muted)]">Velocidad al grabar</span>
+            <span className="text-xs text-(--muted)">Velocidad al grabar</span>
             <div className="flex gap-1">
               {[1, 0.5, 0.25].map((v) => (
                 <button
@@ -188,7 +188,7 @@ export default function MotionControls({ capa }: { capa: CapaBase }) {
                   onClick={() => setVelocidadGrabacion(v)}
                   className={[
                     'rounded-md px-2 py-1 text-[13px] font-medium transition-colors duration-200',
-                    velocidadGrabacion === v ? 'bg-brand text-white' : 'interactivo text-[color:var(--muted)]',
+                    velocidadGrabacion === v ? 'bg-brand text-white' : 'interactivo text-(--muted)',
                   ].join(' ')}
                 >
                   {v === 1 ? 'Normal' : `${v}x`}
@@ -221,7 +221,7 @@ export default function MotionControls({ capa }: { capa: CapaBase }) {
             {editandoNodos ? 'Editando nodos: pulsa la línea o un nodo' : 'Editar nodos con el pincel'}
           </button>
 
-          <p className="text-xs leading-relaxed text-[color:var(--muted)]">
+          <p className="text-xs leading-relaxed text-(--muted)">
             Con el pincel, pulsa sobre la línea para añadir un nodo y sobre un nodo para quitarlo. Arrastra
             cualquiera para corregir el trazo, o usa sus tiradores para curvarlo.
           </p>

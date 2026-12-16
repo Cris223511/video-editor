@@ -127,7 +127,7 @@ export function MaquetaLineaTiempo() {
           style={{ left: `${x}%` }}
         >
           <span className="absolute inset-y-0 w-px bg-brand" />
-          <span className="absolute -left-[5px] -top-1 h-2.5 w-2.5 rounded-sm bg-brand shadow" />
+          <span className="absolute left-[-5px] -top-1 h-2.5 w-2.5 rounded-sm bg-brand shadow" />
         </div>
       </div>
     </div>
@@ -150,7 +150,7 @@ export function MaquetaColor() {
         border: '1px solid rgb(var(--border) / 0.1)',
       }}
     >
-      <p className="mb-3 text-xs font-semibold text-[color:var(--muted)]">Ruedas de color</p>
+      <p className="mb-3 text-xs font-semibold text-(--muted)">Ruedas de color</p>
       <div className="flex justify-between gap-3">
         {ZONAS.map((z) => (
           <div key={z.nombre} className="flex flex-1 flex-col items-center gap-1.5">
@@ -171,13 +171,13 @@ export function MaquetaColor() {
                 }}
               />
             </div>
-            <span className="text-[10px] font-medium text-[color:var(--muted)]">{z.nombre}</span>
+            <span className="text-[10px] font-medium text-(--muted)">{z.nombre}</span>
           </div>
         ))}
       </div>
 
       {/* curva maestra, con su punto de control */}
-      <p className="mb-2 mt-4 text-xs font-semibold text-[color:var(--muted)]">Curva</p>
+      <p className="mb-2 mt-4 text-xs font-semibold text-(--muted)">Curva</p>
       <svg viewBox="0 0 100 100" className="w-full rounded-lg" style={{ background: 'rgb(var(--border) / 0.07)' }}>
         {[33, 66].map((v) => (
           <g key={v} stroke="rgb(var(--border) / 0.18)" strokeWidth={0.6}>

@@ -47,7 +47,7 @@ export default function Vacio({
           {titulo}
         </p>
         {children && (
-          <p className="max-w-md text-sm leading-relaxed text-[color:var(--muted)]">{children}</p>
+          <p className="max-w-md text-sm leading-relaxed text-(--muted)">{children}</p>
         )}
         {accion && <div className="mt-2">{accion}</div>}
       </div>

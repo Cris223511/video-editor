@@ -49,7 +49,7 @@ export default function Paginador({
         onClick={() => onCambiar(actual - 1)}
         disabled={actual === 1}
         aria-label="Página anterior"
-        className={`${boton} text-[color:var(--muted)] hover:bg-brand/10 hover:text-brand hover:shadow-sm`}
+        className={`${boton} text-(--muted) hover:bg-brand/10 hover:text-brand hover:shadow-sm`}
         style={{ border: '1px solid rgb(var(--border) / 0.1)' }}
       >
         <ChevronLeft size={16} />
@@ -59,7 +59,7 @@ export default function Paginador({
         p === '...' ? (
           <span
             key={`s-${i}`}
-            className="grid h-9 w-7 place-items-center text-sm text-[color:var(--muted)]"
+            className="grid h-9 w-7 place-items-center text-sm text-(--muted)"
           >
             ...
           </span>
@@ -72,7 +72,7 @@ export default function Paginador({
               boton,
               p === actual
                 ? 'text-white shadow-sm'
-                : 'text-[color:var(--muted)] hover:bg-brand/10 hover:text-brand hover:shadow-sm',
+                : 'text-(--muted) hover:bg-brand/10 hover:text-brand hover:shadow-sm',
             ].join(' ')}
             style={
               p === actual
@@ -89,7 +89,7 @@ export default function Paginador({
         onClick={() => onCambiar(actual + 1)}
         disabled={actual === total}
         aria-label="Página siguiente"
-        className={`${boton} text-[color:var(--muted)] hover:bg-brand/10 hover:text-brand hover:shadow-sm`}
+        className={`${boton} text-(--muted) hover:bg-brand/10 hover:text-brand hover:shadow-sm`}
         style={{ border: '1px solid rgb(var(--border) / 0.1)' }}
       >
         <ChevronRight size={16} />

@@ -22,7 +22,7 @@ export default function SinSeleccion({
         <Icon name={icono} size={20} />
       </span>
       <p className="font-display text-sm font-bold">{titulo}</p>
-      <p className="text-xs leading-relaxed text-[color:var(--muted)]">{children}</p>
+      <p className="text-xs leading-relaxed text-(--muted)">{children}</p>
     </div>
   )
 }

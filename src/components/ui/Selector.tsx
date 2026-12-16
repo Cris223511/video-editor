@@ -57,7 +57,7 @@ export default function Selector({
         }}
       >
         {actual?.icono && (
-          <span className="grid shrink-0 place-items-center text-[color:var(--muted)]">
+          <span className="grid shrink-0 place-items-center text-(--muted)">
             {actual.icono}
           </span>
         )}
@@ -66,7 +66,7 @@ export default function Selector({
         </span>
         <ChevronDown
           size={14}
-          className="shrink-0 text-[color:var(--muted)] transition-transform duration-300"
+          className="shrink-0 text-(--muted) transition-transform duration-300"
           style={{ transform: abierto ? 'rotate(180deg)' : 'none' }}
         />
       </button>
@@ -107,7 +107,7 @@ export default function Selector({
               }}
               className={[
                 'flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm hover:bg-brand/10 hover:text-brand',
-                o.valor === valor ? 'text-brand' : 'text-[color:var(--muted)]',
+                o.valor === valor ? 'text-brand' : 'text-(--muted)',
                 abierto ? 'translate-x-0 opacity-100' : '-translate-x-1 opacity-0',
               ].join(' ')}
             >

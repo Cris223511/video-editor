@@ -92,7 +92,7 @@ export default function DemoColor() {
           // otro dominio se descarta si no se pide en modo anónimo. sin este
           // atributo el marco se quedaría en negro, igual que pasaba en MedioHover
           crossOrigin="anonymous"
-          className="aspect-[5/4] w-full object-cover"
+          className="aspect-5/4 w-full object-cover"
           style={{
             filter: tocada ? `url(#demo-color) ${filtroNumerico}` : undefined,
           }}
@@ -113,7 +113,7 @@ export default function DemoColor() {
 
       <div className="flex flex-col gap-5">
         <div>
-          <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--muted)]">
+          <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-(--muted)">
             Ruedas:
           </p>
           <div className="flex items-end gap-5">
@@ -128,13 +128,13 @@ export default function DemoColor() {
             ))}
           </div>
 
-          <p className="mb-2.5 mt-5 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--muted)]">
+          <p className="mb-2.5 mt-5 text-[11px] font-semibold uppercase tracking-wider text-(--muted)">
             Ajustes:
           </p>
           <div className="grid grid-cols-2 gap-x-4 gap-y-3">
             {TONOS.map((t) => (
               <div key={t.campo}>
-                <p className="mb-1 text-[11px] text-[color:var(--muted)]">
+                <p className="mb-1 text-[11px] text-(--muted)">
                   {t.etiqueta}: <b className="text-brand">{tono[t.campo]}</b>
                 </p>
                 <Deslizador
@@ -157,7 +157,7 @@ export default function DemoColor() {
               setRuedas(RUEDAS_NEUTRAS)
               setTono({ exposicion: 0, contraste: 0, saturacion: 0, temperatura: 0 })
             }}
-            className="interactivo inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-[color:var(--muted)]"
+            className="interactivo inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-(--muted)"
           >
             <RotateCcw size={12} /> Restablecer
           </button>

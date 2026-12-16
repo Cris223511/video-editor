@@ -114,7 +114,7 @@ export default function CarrilHeader({
       {onRenombrar ? (
         <NombreEditable valor={titulo} onGuardar={onRenombrar} />
       ) : (
-        <span className="truncate text-[12px] font-medium text-[color:var(--muted)]">{titulo}</span>
+        <span className="truncate text-[12px] font-medium text-(--muted)">{titulo}</span>
       )}
       {/* reordenar la sección completa. el video no lleva flechas propias, pero al
           mover estas dos por encima o por debajo de él se llega a cualquier orden */}
@@ -124,7 +124,7 @@ export default function CarrilHeader({
           disabled={!onSubir}
           aria-label={`Subir la sección de ${titulo}`}
           title={`Subir la sección de ${titulo}`}
-          className="interactivo grid h-5 w-5 place-items-center rounded text-[color:var(--muted)] disabled:pointer-events-none disabled:opacity-25"
+          className="interactivo grid h-5 w-5 place-items-center rounded text-(--muted) disabled:pointer-events-none disabled:opacity-25"
         >
           <ChevronUp size={13} />
         </button>
@@ -133,7 +133,7 @@ export default function CarrilHeader({
           disabled={!onBajar}
           aria-label={`Bajar la sección de ${titulo}`}
           title={`Bajar la sección de ${titulo}`}
-          className="interactivo grid h-5 w-5 place-items-center rounded text-[color:var(--muted)] disabled:pointer-events-none disabled:opacity-25"
+          className="interactivo grid h-5 w-5 place-items-center rounded text-(--muted) disabled:pointer-events-none disabled:opacity-25"
         >
           <ChevronDown size={13} />
         </button>
@@ -154,7 +154,7 @@ export default function CarrilHeader({
             disabled={!puedeAgregar}
             data-no-reordenar
             aria-label="Añadir una fila a este carril"
-            className="interactivo grid h-6 w-6 shrink-0 place-items-center rounded-md text-[color:var(--muted)] disabled:pointer-events-none disabled:opacity-40"
+            className="interactivo grid h-6 w-6 shrink-0 place-items-center rounded-md text-(--muted) disabled:pointer-events-none disabled:opacity-40"
           >
             <Icon name="mas" size={15} />
           </button>

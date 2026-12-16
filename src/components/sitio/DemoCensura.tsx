@@ -19,12 +19,12 @@ const ALTO = 400
 type Efecto = 'pixelar' | 'difuminar'
 type Forma = 'rectangulo' | 'circulo'
 
-const EFECTOS: { id: Efecto; nombre: string; icono: JSX.Element }[] = [
+const EFECTOS: { id: Efecto; nombre: string; icono: React.JSX.Element }[] = [
   { id: 'pixelar', nombre: 'Pixelar', icono: <Grid2x2 size={13} /> },
   { id: 'difuminar', nombre: 'Difuminar', icono: <Droplet size={13} /> },
 ]
 
-const FORMAS: { id: Forma; nombre: string; icono: JSX.Element }[] = [
+const FORMAS: { id: Forma; nombre: string; icono: React.JSX.Element }[] = [
   { id: 'rectangulo', nombre: 'Rectángulo', icono: <Square size={13} /> },
   { id: 'circulo', nombre: 'Círculo', icono: <Circle size={13} /> },
 ]
@@ -281,7 +281,7 @@ export default function DemoCensura() {
   const chip = (activo: boolean) =>
     [
       'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium transition-all duration-200 hover:-translate-y-0.5',
-      activo ? 'text-white shadow-sm' : 'text-[color:var(--muted)]',
+      activo ? 'text-white shadow-sm' : 'text-(--muted)',
     ].join(' ')
   const estiloChip = (activo: boolean) =>
     activo
@@ -329,7 +329,7 @@ export default function DemoCensura() {
         </div>
 
         <div className="flex min-w-[12rem] flex-1 items-center gap-3">
-            <span className="shrink-0 text-xs font-semibold text-[color:var(--muted)]">
+            <span className="shrink-0 text-xs font-semibold text-(--muted)">
               Intensidad
             </span>
             <div className="flex-1">
@@ -406,7 +406,7 @@ export default function DemoCensura() {
         </span>
       </div>
 
-      <p className="mt-3 text-[11px] leading-relaxed text-[color:var(--muted)]">
+      <p className="mt-3 text-[11px] leading-relaxed text-(--muted)">
         La zona tapada sigue al clip fotograma a fotograma. En el editor admite además{' '}
         <b>pincel libre</b> y puedes{' '}
         <b>grabar el recorrido</b> de la zona censurada siguiendo con el cursor lo que se mueve,

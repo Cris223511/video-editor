@@ -116,14 +116,14 @@ export default function Modal({
                       {/* el título ocupa TODO el ancho disponible (flex-1) hasta el botón de
                           cerrar y no pasa de dos líneas. se parte con break-all (no break-words)
                           a propósito: los nombres autogenerados son cadenas largas sin espacios y
-                          con guiones, y con break-words rompían en el guion dejando la segunda
+                          con guiones, y con wrap-break-word rompían en el guion dejando la segunda
                           línea a mitad de ancho; break-all rellena cada línea hasta el borde y
                           recién ahí pone los puntos suspensivos */}
-                      <Dialog.Title className="line-clamp-2 [word-break:break-all] font-display text-[17px] font-bold leading-snug">
+                      <Dialog.Title className="line-clamp-2 break-all font-display text-[17px] font-bold leading-snug">
                         {titulo}
                       </Dialog.Title>
                       {descripcion && (
-                        <Dialog.Description className="mt-1 text-[13px] text-[color:var(--muted)]">
+                        <Dialog.Description className="mt-1 text-[13px] text-(--muted)">
                           {descripcion}
                         </Dialog.Description>
                       )}
@@ -134,7 +134,7 @@ export default function Modal({
                     <Dialog.Close asChild>
                       <button
                         aria-label="Cerrar"
-                        className="-mr-1 -mt-1 grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-lg text-[color:var(--muted)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[color:var(--text)] active:translate-y-0"
+                        className="-mr-1 -mt-1 grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-lg text-(--muted) transition-all duration-200 hover:-translate-y-0.5 hover:text-(--text) active:translate-y-0"
                       >
                         <Icon name="cerrar" size={16} />
                       </button>
@@ -143,10 +143,10 @@ export default function Modal({
                   {/* el cuerpo se lleva el scroll propio con una barra fina y
                       redondeada. el padding derecho deja aire entre el contenido y
                       esa barra para que no queden pegados al desplazar */}
-                  {/* break-words vale para todo el contenido: ningún texto largo
+                  {/* wrap-break-word vale para todo el contenido: ningún texto largo
                       puede estirar el modal ni sacar barra horizontal, pase lo que
                       pase dentro. así ningún modal de la aplicación se descuadra */}
-                  <div className="scroll-modal min-h-0 flex-1 overflow-y-auto overflow-x-hidden break-words px-5 pb-5">
+                  <div className="scroll-modal min-h-0 flex-1 overflow-y-auto overflow-x-hidden wrap-break-word px-5 pb-5">
                     {children}
                   </div>
                 </motion.div>

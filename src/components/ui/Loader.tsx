@@ -4,7 +4,7 @@
 export default function Loader({ texto }: { texto?: string }) {
   return (
     <div
-      className="animate-fundido-in fixed inset-0 z-[100] grid place-items-center"
+      className="animate-fundido-in fixed inset-0 z-100 grid place-items-center"
       style={{
         background: 'rgb(var(--surface) / 0.55)',
         backdropFilter: 'blur(8px)',
@@ -14,7 +14,7 @@ export default function Loader({ texto }: { texto?: string }) {
       <div className="flex flex-col items-center gap-4">
         <Barras />
         {texto && (
-          <p className="text-sm font-medium text-[color:var(--muted)]">{texto}</p>
+          <p className="text-sm font-medium text-(--muted)">{texto}</p>
         )}
       </div>
     </div>

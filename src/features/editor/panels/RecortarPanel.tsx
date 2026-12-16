@@ -67,7 +67,7 @@ export default function RecortarPanel() {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm leading-relaxed text-[color:var(--muted)]">
+      <p className="text-sm leading-relaxed text-(--muted)">
         Arrastra los agarres del recuadro sobre el video para recortar su imagen. Lo que queda fuera
         no se ve ni sale al exportar.
       </p>
@@ -99,7 +99,7 @@ export default function RecortarPanel() {
         </>
       )}
 
-      <p className="text-[11px] leading-relaxed text-[color:var(--muted)]">
+      <p className="text-[11px] leading-relaxed text-(--muted)">
         {esOvalo ? (
           <>
             El círculo y el difuminado nacen redondos. Estirando un lado se vuelven un óvalo, y con{' '}
@@ -118,7 +118,7 @@ export default function RecortarPanel() {
       {hayRecorte(rec) && (
         <button
           onClick={() => resetRecorteClipImagen(clip.id)}
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-black/10 py-2 text-sm font-medium text-[color:var(--muted)] transition-colors hover:border-brand hover:text-brand dark:border-white/10"
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-black/10 py-2 text-sm font-medium text-(--muted) transition-colors hover:border-brand hover:text-brand dark:border-white/10"
         >
           <Icon name="restablecer" size={15} /> Quitar recorte
         </button>

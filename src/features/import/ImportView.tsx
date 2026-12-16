@@ -68,7 +68,7 @@ export default function ImportView() {
     <div className={`mx-auto w-full ${ANCHO_CONTENIDO} ${RELLENO} py-10 sm:py-14`}>
       <div className="mb-8">
         <h1 className="font-display text-titulo-lg">Empieza tu proyecto</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[color:var(--muted)]">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-(--muted)">
           Trae los videos, las imágenes y los audios con los que vas a trabajar. Puedes soltar
           varios de una vez y añadir más cuando quieras, ya con el proyecto empezado.
         </p>
@@ -89,7 +89,7 @@ export default function ImportView() {
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Link
           to={RUTAS.proyectos}
-          className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-[color:var(--muted)] transition-all duration-200 hover:-translate-y-0.5 hover:text-brand hover:shadow-md"
+          className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-(--muted) transition-all duration-200 hover:-translate-y-0.5 hover:text-brand hover:shadow-md"
           style={{ border: '1px dashed rgb(var(--border) / 0.3)' }}
         >
           <FolderOpen size={16} /> Ver mis proyectos
@@ -99,7 +99,7 @@ export default function ImportView() {
       {/* formatos y aviso, como en la referencia */}
       <div className="mt-8 flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-[color:var(--muted)]">Formatos admitidos:</span>
+          <span className="text-xs font-medium text-(--muted)">Formatos admitidos:</span>
           {/* salen de la lista real que valida la aplicación, no escritos a
               mano: así no pueden quedar desfasados */}
           {VIDEO_EXTENSIONS.map((f) => (

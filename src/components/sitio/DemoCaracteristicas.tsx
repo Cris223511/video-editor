@@ -219,7 +219,7 @@ function Nodos() {
   ]
   return (
     <span
-      className="absolute -inset-[6px]"
+      className="absolute inset-[-6px]"
       style={{ outline: '1px solid rgb(var(--accent))', outlineOffset: '-1px' }}
     >
       {P.map(([px, py]) => (
@@ -433,7 +433,7 @@ function EscenaRecorte({ t }: { t: number }) {
         className="absolute top-[24%] h-[56%] w-[2px] rounded-full bg-brand"
         style={{ left: `${cabezal}%` }}
       >
-        <span className="absolute -left-[5px] -top-1 h-2.5 w-3 rounded-sm bg-brand" />
+        <span className="absolute left-[-5px] -top-1 h-2.5 w-3 rounded-sm bg-brand" />
       </span>
 
       <Cursor t={t} x={cursorX} y={cursor.y} pulsando={pulsando} etiqueta={etiqueta} />
@@ -881,7 +881,7 @@ function EscenaVelocidad({ t }: { t: number }) {
         <span className="absolute inset-y-0 left-0 rounded-full bg-brand" style={{ width: `${f * 100}%` }} />
       </div>
       <span
-        className="absolute top-[70%] h-3.5 w-3.5 -translate-x-1/2 -translate-y-[25%] rounded-full border-2 border-white bg-brand shadow"
+        className="absolute top-[70%] h-3.5 w-3.5 -translate-x-1/2 translate-y-[-25%] rounded-full border-2 border-white bg-brand shadow"
         style={{ left: `${mando}%` }}
       />
       <div className="absolute inset-x-[12%] top-[76%] flex justify-between text-[9px] font-medium" style={{ color: 'var(--muted)' }}>
@@ -1082,7 +1082,7 @@ function EscenaAudio({ t }: { t: number }) {
         className="absolute top-[19%] h-[40%] w-[2px] rounded-full bg-brand"
         style={{ left: `${3 + avance * 94}%`, opacity: opacidadCursor(t) }}
       >
-        <span className="absolute -left-[5px] -top-1 h-2.5 w-3 rounded-sm bg-brand" />
+        <span className="absolute left-[-5px] -top-1 h-2.5 w-3 rounded-sm bg-brand" />
       </span>
 
       {/* mando de volumen, que es lo que el cursor está moviendo */}
@@ -1362,7 +1362,7 @@ export default function DemoCaracteristicas({ items }: { items: Caracteristica[]
                       {/* el texto va pegado a su título. con más aire en medio, la
                           descripción parecía de otra herramienta y no de la de
                           arriba */}
-                      <span className="mt-0.5 block pl-12 text-sm leading-relaxed text-[color:var(--muted)]">
+                      <span className="mt-0.5 block pl-12 text-sm leading-relaxed text-(--muted)">
                         {it.texto}
                       </span>
                     </motion.span>
@@ -1377,7 +1377,7 @@ export default function DemoCaracteristicas({ items }: { items: Caracteristica[]
             columnas terminando a la misma altura */}
         <div className="flex flex-col lg:h-full">
           <div
-            className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl p-3 shadow-lg sm:aspect-[16/9] sm:p-4 lg:aspect-auto lg:min-h-[22rem] lg:flex-1"
+            className="relative aspect-16/10 w-full overflow-hidden rounded-2xl p-3 shadow-lg sm:aspect-[16/9] sm:p-4 lg:aspect-auto lg:min-h-[22rem] lg:flex-1"
             style={{
               background: 'rgb(var(--surface))',
               border: '1px solid rgb(var(--border) / 0.1)',
@@ -1401,7 +1401,7 @@ export default function DemoCaracteristicas({ items }: { items: Caracteristica[]
           </div>
 
           {/* en móvil el texto no cabe en la lista, así que se lee bajo la escena */}
-          <p className="mt-3 text-sm leading-relaxed text-[color:var(--muted)] lg:hidden">
+          <p className="mt-3 text-sm leading-relaxed text-(--muted) lg:hidden">
             {actual.texto}
           </p>
 

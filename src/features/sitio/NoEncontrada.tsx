@@ -11,7 +11,7 @@ export default function NoEncontrada() {
     >
       <p className="font-display text-titulo-xl text-brand">404</p>
       <h1 className="mt-2 font-display text-titulo-lg">Esta página no existe</h1>
-      <p className="mt-3 max-w-md text-sm leading-relaxed text-[color:var(--muted)]">
+      <p className="mt-3 max-w-md text-sm leading-relaxed text-(--muted)">
         Puede que el enlace esté mal escrito o que la dirección ya no exista. Elige a dónde
         quieres ir.
       </p>

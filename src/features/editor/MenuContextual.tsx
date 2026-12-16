@@ -291,7 +291,7 @@ export default function MenuContextual() {
       ref={caja}
       // mientras no se ha medido se dibuja donde se pulsó pero invisible, para no
       // enseñar un salto de posición al colocarse
-      className="fixed z-[80] min-w-[13rem] rounded-xl py-1.5 shadow-xl"
+      className="fixed z-80 min-w-[13rem] rounded-xl py-1.5 shadow-xl"
       style={{
         left: pos ? pos.x : menu.x,
         top: pos ? pos.y : menu.y,
@@ -318,13 +318,13 @@ export default function MenuContextual() {
                 ? 'cursor-default opacity-40'
                 : o.peligro
                   ? 'text-red-500 hover:bg-red-500/10'
-                  : 'text-[color:var(--text)] hover:bg-brand/10 hover:text-brand',
+                  : 'text-(--text) hover:bg-brand/10 hover:text-brand',
             ].join(' ')}
           >
             <span className="shrink-0">{o.icono}</span>
             <span className="flex-1 truncate">{o.etiqueta}</span>
             {o.atajo && (
-              <span className="shrink-0 text-[10px] tabular-nums text-[color:var(--muted)]">
+              <span className="shrink-0 text-[10px] tabular-nums text-(--muted)">
                 {o.atajo}
               </span>
             )}

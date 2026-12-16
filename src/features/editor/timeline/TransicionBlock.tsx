@@ -176,9 +176,9 @@ export default function TransicionBlock({
                   [esSalida ? 'left' : 'right']: 0,
                 }}
               >
-                <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-[color:var(--muted)]">
+                <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-(--muted)">
                   <span>Grosor del borde</span>
-                  <span className="tabular-nums text-[color:var(--text)]">{grosorPct}%</span>
+                  <span className="tabular-nums text-(--text)">{grosorPct}%</span>
                 </div>
                 {/* de cero (corte duro) a un borde ancho y degradado. cae sobre esta
                     transición del clip, así cada corte puede llevar su propio grosor */}

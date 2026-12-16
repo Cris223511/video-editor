@@ -18,7 +18,7 @@ function ControlVolumen({ oscuro = false }: { oscuro?: boolean }) {
   // temporizador de cierre: al salir el cursor no se cierra en el acto, se espera un
   // instante. así hay tiempo de cruzar el hueco entre la bocina y el deslizador sin
   // que el panel desaparezca a mitad de camino
-  const cierre = useRef<number>()
+  const cierre = useRef<number | undefined>(undefined)
   // nivel al que volver al quitar el silencio: se recuerda el volumen que había antes de mutear,
   // para que un clic de vuelta lo restaure en vez de dejarlo en un valor cualquiera
   const volumenPrevio = useRef(1)
@@ -61,7 +61,7 @@ function ControlVolumen({ oscuro = false }: { oscuro?: boolean }) {
   const Bocina = volumen === 0 ? VolumeX : volumen < 0.5 ? Volume1 : Volume2
   const colorBoton = oscuro
     ? 'text-white/80 hover:text-white'
-    : 'text-[color:var(--muted)] hover:text-[color:var(--text)]'
+    : 'text-(--muted) hover:text-(--text)'
 
   return (
     <div ref={cajaRef} className="relative" onMouseEnter={abrir} onMouseLeave={cerrarConRetraso}>
@@ -76,7 +76,7 @@ function ControlVolumen({ oscuro = false }: { oscuro?: boolean }) {
       </button>
       {abierto && (
         <div
-          className="absolute bottom-full left-1/2 z-[70] flex -translate-x-1/2 flex-col items-center gap-2 rounded-xl px-3 pb-3 pt-3 shadow-xl before:absolute before:left-0 before:top-full before:h-2 before:w-full before:content-['']"
+          className="absolute bottom-full left-1/2 z-70 flex -translate-x-1/2 flex-col items-center gap-2 rounded-xl px-3 pb-3 pt-3 shadow-xl before:absolute before:left-0 before:top-full before:h-2 before:w-full before:content-['']"
           style={{
             background: 'rgb(var(--surface))',
             border: '1px solid rgb(var(--border) / 0.16)',
@@ -84,7 +84,7 @@ function ControlVolumen({ oscuro = false }: { oscuro?: boolean }) {
             marginBottom: 8,
           }}
         >
-          <span className="text-[11px] font-semibold tabular-nums text-[color:var(--text)]">{pct}</span>
+          <span className="text-[11px] font-semibold tabular-nums text-(--text)">{pct}</span>
           {/* deslizador de pie (girado un cuarto de vuelta) con el mismo estilo que el
               Deslizador de la app: track redondeado con relleno de color de acento hasta
               el valor y el pulgar en color de marca, en vez del control nativo del navegador */}
@@ -154,7 +154,7 @@ export default function PlaybackControls({
           onClick={() => irA(0)}
           aria-label="Ir al inicio"
           disabled={vacio}
-          className="grid h-9 w-9 place-items-center rounded-lg text-[color:var(--muted)] transition-colors hover:text-[color:var(--text)] disabled:opacity-40"
+          className="grid h-9 w-9 place-items-center rounded-lg text-(--muted) transition-colors hover:text-(--text) disabled:opacity-40"
         >
           <Icon name="inicio" size={18} />
         </button>
@@ -164,7 +164,7 @@ export default function PlaybackControls({
           onClick={() => irA(Math.max(0, playhead - SALTO))}
           aria-label="Retroceder 5 segundos"
           disabled={!puedeAtras}
-          className="relative grid h-9 w-9 place-items-center rounded-lg text-[color:var(--muted)] transition-colors hover:text-[color:var(--text)] disabled:pointer-events-none disabled:opacity-40"
+          className="relative grid h-9 w-9 place-items-center rounded-lg text-(--muted) transition-colors hover:text-(--text) disabled:pointer-events-none disabled:opacity-40"
         >
           <RotateCcw size={19} />
           <span className="absolute text-[8px] font-bold leading-none">5</span>
@@ -185,13 +185,13 @@ export default function PlaybackControls({
           onClick={() => irA(Math.min(total, playhead + SALTO))}
           aria-label="Avanzar 5 segundos"
           disabled={!puedeAdelante}
-          className="relative grid h-9 w-9 place-items-center rounded-lg text-[color:var(--muted)] transition-colors hover:text-[color:var(--text)] disabled:pointer-events-none disabled:opacity-40"
+          className="relative grid h-9 w-9 place-items-center rounded-lg text-(--muted) transition-colors hover:text-(--text) disabled:pointer-events-none disabled:opacity-40"
         >
           <RotateCw size={19} />
           <span className="absolute text-[8px] font-bold leading-none">5</span>
         </button>
       </Tooltip>
-      <div className="min-w-[104px] text-center font-mono text-sm tabular-nums text-[color:var(--muted)]">
+      <div className="min-w-[104px] text-center font-mono text-sm tabular-nums text-(--muted)">
         {formatearDuracion(playhead)} / {formatearDuracion(total)}
       </div>
       <ControlVolumen oscuro={visorCompleto} />
@@ -207,7 +207,7 @@ export default function PlaybackControls({
               'grid h-9 w-9 place-items-center rounded-lg transition-colors',
               visorCompleto
                 ? 'text-white/80 hover:text-white'
-                : 'text-[color:var(--muted)] hover:text-[color:var(--text)]',
+                : 'text-(--muted) hover:text-(--text)',
             ].join(' ')}
           >
             {visorCompleto ? <Minimize2 size={17} /> : <Maximize2 size={17} />}

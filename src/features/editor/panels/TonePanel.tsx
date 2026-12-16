@@ -193,11 +193,11 @@ export default function TonePanel() {
       {/* 1) Tinte rápido: el baño de color de un clic va primero, que es lo más usado */}
       <div>
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-xs font-medium text-[color:var(--muted)]">Tinte rápido</span>
+          <span className="text-xs font-medium text-(--muted)">Tinte rápido</span>
           {tintePuesto && (
             <button
               onClick={() => aplicar({ tinteColor: undefined, tinteFuerza: 0 })}
-              className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium text-[color:var(--muted)] transition-colors hover:text-brand"
+              className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium text-(--muted) transition-colors hover:text-brand"
             >
               <Icon name="restablecer" size={14} /> Quitar
             </button>
@@ -222,7 +222,7 @@ export default function TonePanel() {
                 className={[
                   'h-7 w-7 rounded-full border transition-all',
                   activo
-                    ? 'border-white ring-2 ring-brand ring-offset-1 ring-offset-[color:var(--panel)]'
+                    ? 'border-white ring-2 ring-brand ring-offset-1 ring-offset-(--panel)'
                     : 'border-black/15 hover:scale-110 dark:border-white/15',
                 ].join(' ')}
                 style={{ background: sw.color }}
@@ -251,7 +251,7 @@ export default function TonePanel() {
       {/* 2) Estilos de color (presets) */}
       <div>
         <div className="mb-2 flex items-start justify-between gap-2">
-          <span className="text-xs font-medium text-[color:var(--muted)]">Estilos de color</span>
+          <span className="text-xs font-medium text-(--muted)">Estilos de color</span>
         </div>
         {/* un preset solo rellena los ajustes de abajo, así que después se puede
             seguir afinando a mano sin perder nada */}
@@ -263,10 +263,10 @@ export default function TonePanel() {
       {/* 3) Ruedas de color */}
       <div>
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-xs font-medium text-[color:var(--muted)]">Ruedas de color</span>
+          <span className="text-xs font-medium text-(--muted)">Ruedas de color</span>
           <button
             onClick={restablecerRuedas}
-            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium text-[color:var(--muted)] transition-colors hover:text-brand"
+            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium text-(--muted) transition-colors hover:text-brand"
           >
             <Icon name="restablecer" size={14} /> Restablecer ruedas
           </button>
@@ -285,7 +285,7 @@ export default function TonePanel() {
             />
           ))}
         </div>
-        <p className="mt-2 text-[13px] italic leading-relaxed text-[color:var(--muted)]">
+        <p className="mt-2 text-[13px] italic leading-relaxed text-(--muted)">
           Arrastra hacia el color que quieras dar a cada zona. Con <b>Shift</b> el movimiento se
           afina, y con <b>doble clic</b> la rueda vuelve al centro.
         </p>
@@ -314,10 +314,10 @@ export default function TonePanel() {
       {/* 5) las curvas, al final */}
       <div>
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-xs font-medium text-[color:var(--muted)]">Curvas</span>
+          <span className="text-xs font-medium text-(--muted)">Curvas</span>
           <button
             onClick={restablecerCurvas}
-            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium text-[color:var(--muted)] transition-colors hover:text-brand"
+            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium text-(--muted) transition-colors hover:text-brand"
           >
             <Icon name="restablecer" size={14} /> Restablecer curvas
           </button>
@@ -334,7 +334,7 @@ export default function TonePanel() {
                 onClick={() => setCurvaActiva(c.campo)}
                 className={[
                   'flex flex-1 items-center justify-center gap-1.5 rounded-md px-1.5 py-1.5 text-[11px] font-medium transition-colors',
-                  sel ? 'bg-brand text-white' : 'text-[color:var(--muted)] hover:text-brand',
+                  sel ? 'bg-brand text-white' : 'text-(--muted) hover:text-brand',
                 ].join(' ')}
                 style={sel ? undefined : { background: 'rgb(var(--border) / 0.1)' }}
               >
@@ -349,7 +349,7 @@ export default function TonePanel() {
           color={canalActivo.color}
           onChange={(p) => cambiarCurva(curvaActiva, p)}
         />
-        <p className="mt-2 text-[13px] italic leading-relaxed text-[color:var(--muted)]">
+        <p className="mt-2 text-[13px] italic leading-relaxed text-(--muted)">
           Haz clic para añadir un punto, arrástralo para doblar la curva y dale{' '}
           <b>doble clic</b> para quitarlo.
         </p>

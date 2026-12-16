@@ -92,23 +92,23 @@ export default function CombinacionesPanel() {
 
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-medium text-[color:var(--muted)]">Combinaciones</span>
+          <span className="text-xs font-medium text-(--muted)">Combinaciones</span>
           {activa && (
             <button
               onClick={quitar}
-              className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium text-[color:var(--muted)] transition-colors hover:text-brand"
+              className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium text-(--muted) transition-colors hover:text-brand"
             >
               <Icon name="restablecer" size={14} /> Quitar
             </button>
           )}
         </div>
-        <p className="text-[12px] leading-relaxed text-[color:var(--muted)]">
+        <p className="text-[12px] leading-relaxed text-(--muted)">
           Un clic deja un estilo completo (color, tono y efectos). Solo una a la vez: elegir otra
           reemplaza la anterior. Después afinas cada parte en Ajustar colores y en Efectos.
         </p>
       </div>
 
-      <div className="grid gap-2 [grid-template-columns:repeat(auto-fill,minmax(132px,1fr))]">
+      <div className="grid gap-2 grid-cols-[repeat(auto-fill,minmax(132px,1fr))]">
         {LOOKS.map((look) => (
           <LookCard
             key={look.id}
@@ -206,12 +206,12 @@ function LookCard({
       <span
         className={[
           'truncate text-[12px] font-medium transition-colors',
-          activo ? 'text-brand' : 'text-[color:var(--text)] group-hover:text-brand',
+          activo ? 'text-brand' : 'text-(--text) group-hover:text-brand',
         ].join(' ')}
       >
         {look.nombre}
       </span>
-      <span className="text-[10px] leading-tight text-[color:var(--muted)] line-clamp-2">{look.descripcion}</span>
+      <span className="text-[10px] leading-tight text-(--muted) line-clamp-2">{look.descripcion}</span>
     </button>
   )
 }

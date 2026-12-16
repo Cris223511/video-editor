@@ -17,7 +17,7 @@ export default function FantasmaArrastre() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.9 }}
           transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-none fixed z-[999] max-w-[220px] truncate rounded-lg px-2.5 py-1.5 text-[12px] font-medium text-white shadow-lg"
+          className="pointer-events-none fixed z-999 max-w-[220px] truncate rounded-lg px-2.5 py-1.5 text-[12px] font-medium text-white shadow-lg"
           style={{
             // un poco por debajo y a la derecha del puntero, donde no tapa el sitio
             // exacto al que se apunta

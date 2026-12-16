@@ -212,7 +212,7 @@ export default function EffectsPanel() {
           nivel 1 */}
       <div className="flex flex-col gap-2 border-t border-black/10 pt-3 dark:border-white/10">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-medium text-[color:var(--muted)]">Efectos aplicados</span>
+          <span className="text-xs font-medium text-(--muted)">Efectos aplicados</span>
           {efectos.length > 0 && (
             <Tooltip texto="Añadir otro efecto" lado="arriba">
               <button
@@ -224,7 +224,7 @@ export default function EffectsPanel() {
                 aria-pressed={modoAgregar}
                 className={[
                   'interactivo grid h-6 w-6 place-items-center rounded-md transition-colors',
-                  modoAgregar ? 'bg-brand text-white' : 'text-[color:var(--muted)] hover:bg-brand/10 hover:text-brand',
+                  modoAgregar ? 'bg-brand text-white' : 'text-(--muted) hover:bg-brand/10 hover:text-brand',
                 ].join(' ')}
               >
                 <Icon name="mas" size={15} />
@@ -233,7 +233,7 @@ export default function EffectsPanel() {
           )}
         </div>
         {efectos.length === 0 ? (
-          <p className="text-[13px] italic leading-relaxed text-[color:var(--muted)]">
+          <p className="text-[13px] italic leading-relaxed text-(--muted)">
             Todavía no hay efectos. Elige uno del catálogo de arriba y aparecerá aquí como una capa
             que puedes regular, mover o quitar.
           </p>
@@ -289,7 +289,7 @@ export default function EffectsPanel() {
             className="h-4 w-4 accent-brand"
           />
         </label>
-        <p className="text-[13px] leading-relaxed text-[color:var(--muted)]">
+        <p className="text-[13px] leading-relaxed text-(--muted)">
           Con esto la corrección de color y los efectos no están a pleno desde el primer fotograma,
           sino que se asientan durante los primeros segundos.
         </p>
@@ -459,7 +459,7 @@ function FilaEfecto({
             onClick={onSubir}
             disabled={primero}
             aria-label="Subir el efecto"
-            className="interactivo grid h-4 w-5 place-items-center rounded text-[color:var(--muted)] hover:text-brand disabled:pointer-events-none disabled:opacity-25"
+            className="interactivo grid h-4 w-5 place-items-center rounded text-(--muted) hover:text-brand disabled:pointer-events-none disabled:opacity-25"
           >
             <ChevronUp size={13} />
           </button>
@@ -467,7 +467,7 @@ function FilaEfecto({
             onClick={onBajar}
             disabled={ultimo}
             aria-label="Bajar el efecto"
-            className="interactivo grid h-4 w-5 place-items-center rounded text-[color:var(--muted)] hover:text-brand disabled:pointer-events-none disabled:opacity-25"
+            className="interactivo grid h-4 w-5 place-items-center rounded text-(--muted) hover:text-brand disabled:pointer-events-none disabled:opacity-25"
           >
             <ChevronDown size={13} />
           </button>
@@ -493,7 +493,7 @@ function FilaEfecto({
             aria-expanded={abierto}
             className={[
               'interactivo grid h-7 w-7 shrink-0 place-items-center rounded-lg transition-colors',
-              abierto ? 'bg-brand text-white' : 'text-[color:var(--muted)] hover:bg-brand/10 hover:text-brand',
+              abierto ? 'bg-brand text-white' : 'text-(--muted) hover:bg-brand/10 hover:text-brand',
             ].join(' ')}
           >
             <Icon name="ajustes" size={15} />
@@ -503,7 +503,7 @@ function FilaEfecto({
           <button
             onClick={onQuitar}
             aria-label="Quitar el efecto"
-            className="interactivo -mr-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[color:var(--muted)] hover:text-rose-500"
+            className="interactivo -mr-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg text-(--muted) hover:text-rose-500"
           >
             <Icon name="papelera" size={15} />
           </button>
@@ -562,7 +562,7 @@ function MandosEfecto({
       {efecto.tipo === 'desenfoque-movimiento' && (
         <>
           <div className="flex flex-col gap-1.5">
-            <span className="text-xs font-medium text-[color:var(--muted)]">Dirección</span>
+            <span className="text-xs font-medium text-(--muted)">Dirección</span>
             <Segmentado
               valor={efecto.angulo >= 45 && efecto.angulo <= 135 ? 'vertical' : 'horizontal'}
               opciones={[
@@ -586,7 +586,7 @@ function MandosEfecto({
       {/* el desenfoque radial deja elegir la silueta de la zona nítida del centro */}
       {efecto.tipo === 'zoomblur' && (
         <div className="flex flex-col gap-1.5">
-          <span className="text-xs font-medium text-[color:var(--muted)]">Forma</span>
+          <span className="text-xs font-medium text-(--muted)">Forma</span>
           <Segmentado
             valor={efecto.forma}
             opciones={[
@@ -652,13 +652,13 @@ function Catalogo({
           <span className="text-[11px] font-medium text-brand">Elige el efecto a agregar</span>
           <button
             onClick={onCancelarAgregar}
-            className="interactivo text-[11px] font-medium text-[color:var(--muted)] hover:text-brand"
+            className="interactivo text-[11px] font-medium text-(--muted) hover:text-brand"
           >
             Cancelar
           </button>
         </div>
       ) : (
-        <span className="text-xs font-medium text-[color:var(--muted)]">Catálogo de efectos</span>
+        <span className="text-xs font-medium text-(--muted)">Catálogo de efectos</span>
       )}
 
       <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
@@ -668,7 +668,7 @@ function Catalogo({
             onClick={() => setCategoria(c.id)}
             className={[
               'shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors',
-              c.id === categoria ? 'bg-brand text-white' : 'text-[color:var(--muted)] hover:text-brand',
+              c.id === categoria ? 'bg-brand text-white' : 'text-(--muted) hover:text-brand',
             ].join(' ')}
             style={c.id === categoria ? undefined : { background: 'rgb(var(--border) / 0.1)' }}
           >
@@ -676,7 +676,7 @@ function Catalogo({
           </button>
         ))}
       </div>
-      <div className="grid gap-2 [grid-template-columns:repeat(auto-fill,minmax(104px,1fr))]">
+      <div className="grid gap-2 grid-cols-[repeat(auto-fill,minmax(104px,1fr))]">
         {actual.efectos.map((e) => {
           const clave = claveCatalogo(e.id)
           const puesto = puestos.has(clave)
@@ -736,7 +736,7 @@ function Catalogo({
               <span
                 className={[
                   'truncate text-[10px] leading-tight',
-                  puesto ? 'font-medium text-brand' : 'text-[color:var(--muted)]',
+                  puesto ? 'font-medium text-brand' : 'text-(--muted)',
                 ].join(' ')}
               >
                 {e.nombre}

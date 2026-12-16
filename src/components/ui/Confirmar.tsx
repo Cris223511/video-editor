@@ -41,10 +41,10 @@ export default function Confirmar({
   // la cierra igual
   return (
     <Modal titulo={titulo} abierto={abierto} onCerrar={onCancelar} ancho="max-w-sm">
-      <p className="text-[13px] leading-relaxed text-[color:var(--muted)]">{mensaje}</p>
+      <p className="text-[13px] leading-relaxed text-(--muted)">{mensaje}</p>
 
       {casilla && (
-        <label className="mt-3 flex cursor-pointer items-center gap-2 text-[13px] text-[color:var(--muted)]">
+        <label className="mt-3 flex cursor-pointer items-center gap-2 text-[13px] text-(--muted)">
           <input
             type="checkbox"
             checked={casilla.marcada}
@@ -58,7 +58,7 @@ export default function Confirmar({
       <div className="mt-5 flex justify-end gap-2">
         <button
           onClick={onCancelar}
-          className="rounded-lg px-4 py-2 text-[13px] font-medium text-[color:var(--muted)] transition-colors duration-200 hover:text-[color:var(--text)]"
+          className="rounded-lg px-4 py-2 text-[13px] font-medium text-(--muted) transition-colors duration-200 hover:text-(--text)"
           style={{ border: '1px solid rgb(var(--border) / 0.16)' }}
         >
           {cancelar}

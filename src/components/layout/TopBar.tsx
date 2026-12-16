@@ -78,7 +78,7 @@ export default function TopBar() {
           <Tooltip texto="Volver a mis proyectos" lado="abajo">
             <button
               onClick={() => navegar(RUTAS.proyectos)}
-              className="interactivo grid h-9 w-9 place-items-center rounded-full text-[color:var(--muted)]"
+              className="interactivo grid h-9 w-9 place-items-center rounded-full text-(--muted)"
             >
               <Icon name="atras" size={18} />
             </button>
@@ -118,7 +118,7 @@ export default function TopBar() {
 
         {enEditor && medios.length > 0 && (
           <span
-            className="hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-medium text-[color:var(--muted)] md:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-medium text-(--muted) md:inline-flex"
             style={{ background: 'rgb(var(--border) / 0.07)' }}
           >
             <Icon name="pelicula" size={12} />
@@ -135,7 +135,7 @@ export default function TopBar() {
                 onClick={deshacer}
                 disabled={!puedeDeshacer}
                 aria-label="Deshacer"
-                className="interactivo grid h-9 w-9 place-items-center rounded-lg text-[color:var(--muted)] disabled:pointer-events-none disabled:opacity-35"
+                className="interactivo grid h-9 w-9 place-items-center rounded-lg text-(--muted) disabled:pointer-events-none disabled:opacity-35"
               >
                 <Undo2 size={18} />
               </button>
@@ -145,7 +145,7 @@ export default function TopBar() {
                 onClick={rehacer}
                 disabled={!puedeRehacer}
                 aria-label="Rehacer"
-                className="interactivo grid h-9 w-9 place-items-center rounded-lg text-[color:var(--muted)] disabled:pointer-events-none disabled:opacity-35"
+                className="interactivo grid h-9 w-9 place-items-center rounded-lg text-(--muted) disabled:pointer-events-none disabled:opacity-35"
               >
                 <Redo2 size={18} />
               </button>
@@ -153,7 +153,7 @@ export default function TopBar() {
           </div>
         )}
 
-        <span className="hidden text-[13px] font-medium text-[color:var(--muted)] sm:inline">
+        <span className="hidden text-[13px] font-medium text-(--muted) sm:inline">
           v{VERSION}
         </span>
 
@@ -161,7 +161,7 @@ export default function TopBar() {
           <button
             onClick={alternar}
             aria-label="Cambiar tema"
-            className="interactivo grid h-9 w-9 place-items-center rounded-full text-[color:var(--muted)]"
+            className="interactivo grid h-9 w-9 place-items-center rounded-full text-(--muted)"
           >
             {tema === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
@@ -173,7 +173,7 @@ export default function TopBar() {
             aria-label="Mis proyectos"
             className={[
               'interactivo grid h-9 w-9 place-items-center rounded-lg',
-              pathname.startsWith(RUTAS.proyectos) ? 'text-brand' : 'text-[color:var(--muted)]',
+              pathname.startsWith(RUTAS.proyectos) ? 'text-brand' : 'text-(--muted)',
             ].join(' ')}
           >
             <FolderOpen size={18} />
@@ -186,7 +186,7 @@ export default function TopBar() {
               <button
                 onClick={guardar}
                 disabled={guardando}
-                className="interactivo inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium text-[color:var(--muted)] disabled:opacity-50"
+                className="interactivo inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium text-(--muted) disabled:opacity-50"
               >
                 {/* mientras se escribe en el almacén el icono pasa a ser un loader
                     que gira, la señal clara de que el guardado está en marcha */}

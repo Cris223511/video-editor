@@ -65,7 +65,7 @@ function BotonEncuadre({
         onClick={onClick}
         disabled={disabled}
         aria-label={etiqueta}
-        className="grid h-10 w-full place-items-center rounded-lg border border-black/10 text-[color:var(--muted)] transition-colors duration-200 hover:border-brand hover:text-brand disabled:pointer-events-none disabled:opacity-35 dark:border-white/10"
+        className="grid h-10 w-full place-items-center rounded-lg border border-black/10 text-(--muted) transition-colors duration-200 hover:border-brand hover:text-brand disabled:pointer-events-none disabled:opacity-35 dark:border-white/10"
       >
         {children}
       </button>
@@ -280,7 +280,7 @@ export default function LienzoPanel() {
         {/* zona de la izquierda: la maqueta del proyecto con la proporción viva y
             las bandas rellenas como quedarían al exportar */}
         <section className="flex flex-col gap-2">
-          <span className="text-xs font-medium text-[color:var(--muted)]">Proporción del proyecto</span>
+          <span className="text-xs font-medium text-(--muted)">Proporción del proyecto</span>
           <div
             className="grid place-items-center rounded-xl p-4"
             style={{
@@ -325,7 +325,7 @@ export default function LienzoPanel() {
               />
             </div>
           </div>
-          <p className="text-[11px] leading-relaxed text-[color:var(--muted)]">
+          <p className="text-[11px] leading-relaxed text-(--muted)">
             {resolucion.ancho} × {resolucion.alto}
           </p>
         </section>
@@ -351,7 +351,7 @@ export default function LienzoPanel() {
                       'flex flex-col items-center gap-1.5 rounded-lg border py-2 transition-colors',
                       sel
                         ? 'border-brand bg-brand/10 text-brand'
-                        : 'border-black/10 text-[color:var(--muted)] hover:text-[color:var(--text)] dark:border-white/10',
+                        : 'border-black/10 text-(--muted) hover:text-(--text) dark:border-white/10',
                     ].join(' ')}
                   >
                     <span className="grid h-8 place-items-center">
@@ -372,17 +372,17 @@ export default function LienzoPanel() {
               sigue conservando la forma, o si van por separado */}
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-medium text-[color:var(--muted)]">Tamaño exacto (px)</span>
+              <span className="text-xs font-medium text-(--muted)">Tamaño exacto (px)</span>
               <Tooltip
                 texto="El tamaño del lienzo en píxeles. Se aplica al instante, incluso girando la rueda del ratón sobre el campo. Con el candado cerrado, el ancho y el alto se mueven juntos para conservar la forma; abierto, cada uno por su lado."
                 lado="arriba"
               >
-                <span className="grid h-4 w-4 cursor-help place-items-center rounded-full border border-current text-[10px] font-bold leading-none text-[color:var(--muted)]">?</span>
+                <span className="grid h-4 w-4 cursor-help place-items-center rounded-full border border-current text-[10px] font-bold leading-none text-(--muted)">?</span>
               </Tooltip>
             </div>
             <div className="flex items-end gap-2">
               <label className="flex flex-1 flex-col gap-1">
-                <span className="text-[11px] text-[color:var(--muted)]">Ancho</span>
+                <span className="text-[11px] text-(--muted)">Ancho</span>
                 <input
                   ref={refAncho}
                   type="number"
@@ -408,14 +408,14 @@ export default function LienzoPanel() {
                     'mb-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg border transition-colors',
                     proporcionBloqueada
                       ? 'border-brand bg-brand/10 text-brand'
-                      : 'border-black/10 text-[color:var(--muted)] hover:text-brand dark:border-white/10',
+                      : 'border-black/10 text-(--muted) hover:text-brand dark:border-white/10',
                   ].join(' ')}
                 >
                   {proporcionBloqueada ? <Link size={15} /> : <Link2Off size={15} />}
                 </button>
               </Tooltip>
               <label className="flex flex-1 flex-col gap-1">
-                <span className="text-[11px] text-[color:var(--muted)]">Alto</span>
+                <span className="text-[11px] text-(--muted)">Alto</span>
                 <input
                   ref={refAlto}
                   type="number"
@@ -432,7 +432,7 @@ export default function LienzoPanel() {
                 />
               </label>
             </div>
-            <p className="text-[11px] leading-relaxed text-[color:var(--muted)]">
+            <p className="text-[11px] leading-relaxed text-(--muted)">
               Entre {LIENZO_MIN} y {LIENZO_MAX} px por lado.
             </p>
           </div>
@@ -448,7 +448,7 @@ export default function LienzoPanel() {
                 'rounded-lg border px-2 py-2 text-[13px] font-medium leading-tight transition-colors disabled:pointer-events-none disabled:opacity-40',
                 !lienzoManual
                   ? 'border-brand bg-brand/10 text-brand'
-                  : 'border-black/10 text-[color:var(--muted)] hover:text-[color:var(--text)] dark:border-white/10',
+                  : 'border-black/10 text-(--muted) hover:text-(--text) dark:border-white/10',
               ].join(' ')}
             >
               Lienzo al primer video
@@ -456,7 +456,7 @@ export default function LienzoPanel() {
             <button
               onClick={llenarConVideo}
               disabled={clips.length === 0}
-              className="rounded-lg border border-black/10 px-2 py-2 text-[13px] font-medium leading-tight text-[color:var(--muted)] transition-colors hover:border-brand hover:text-brand disabled:pointer-events-none disabled:opacity-40 dark:border-white/10"
+              className="rounded-lg border border-black/10 px-2 py-2 text-[13px] font-medium leading-tight text-(--muted) transition-colors hover:border-brand hover:text-brand disabled:pointer-events-none disabled:opacity-40 dark:border-white/10"
             >
               El video llena el lienzo
             </button>
@@ -485,7 +485,7 @@ export default function LienzoPanel() {
                 <button
                   type="button"
                   onClick={() => setFondoGiro(fondoGiro - 90)}
-                  className="grid h-9 flex-1 place-items-center rounded-lg border border-black/10 text-[color:var(--muted)] transition-colors hover:border-brand hover:text-brand dark:border-white/10"
+                  className="grid h-9 flex-1 place-items-center rounded-lg border border-black/10 text-(--muted) transition-colors hover:border-brand hover:text-brand dark:border-white/10"
                   title="Girar el fondo un cuarto a la izquierda"
                 >
                   <RotateCcw size={16} />
@@ -494,7 +494,7 @@ export default function LienzoPanel() {
                 <button
                   type="button"
                   onClick={() => setFondoGiro(fondoGiro + 90)}
-                  className="grid h-9 flex-1 place-items-center rounded-lg border border-black/10 text-[color:var(--muted)] transition-colors hover:border-brand hover:text-brand dark:border-white/10"
+                  className="grid h-9 flex-1 place-items-center rounded-lg border border-black/10 text-(--muted) transition-colors hover:border-brand hover:text-brand dark:border-white/10"
                   title="Girar el fondo un cuarto a la derecha"
                 >
                   <RotateCw size={16} />
@@ -504,7 +504,7 @@ export default function LienzoPanel() {
           )}
 
           {fondo === 'desenfoque' && (
-            <p className="-mt-2 text-xs leading-relaxed text-[color:var(--muted)]">
+            <p className="-mt-2 text-xs leading-relaxed text-(--muted)">
               Las bandas se rellenan con el propio video ampliado y desenfocado. Es lo habitual para
               colocar una toma vertical en un lienzo cuadrado o apaisado sin dejar dos franjas planas
               a los lados.
@@ -517,7 +517,7 @@ export default function LienzoPanel() {
             </Campo>
           )}
 
-          <p className="text-xs leading-relaxed text-[color:var(--muted)]">
+          <p className="text-xs leading-relaxed text-(--muted)">
             El fondo rellena las zonas que el video no cubre cuando cambias la proporción del lienzo.
           </p>
 
@@ -526,7 +526,7 @@ export default function LienzoPanel() {
               seleccionar uno en el visor o en la línea de tiempo */}
           {hayVideo && (
           <div className="flex flex-col gap-2 border-t border-black/10 pt-4 dark:border-white/10">
-            <span className="text-xs font-medium text-[color:var(--muted)]">Acomodar el video</span>
+            <span className="text-xs font-medium text-(--muted)">Acomodar el video</span>
             <div className="grid grid-cols-4 gap-2">
               <BotonEncuadre
                 etiqueta="Centrar"
@@ -569,7 +569,7 @@ export default function LienzoPanel() {
               visor se marcan varias; sin ninguna marcada los botones van apagados */}
           {nSel > 0 && (
           <div className="flex flex-col gap-2 border-t border-black/10 pt-4 dark:border-white/10">
-            <span className="text-xs font-medium text-[color:var(--muted)]">Alinear objetos</span>
+            <span className="text-xs font-medium text-(--muted)">Alinear objetos</span>
             <div className="grid grid-cols-6 gap-2">
               <BotonEncuadre etiqueta="Alinear a la izquierda" descripcion="Pega los objetos al borde izquierdo del lienzo" disabled={nSel === 0} onClick={() => alinearCapas('izquierda')}>
                 <AlignStartVertical size={16} />

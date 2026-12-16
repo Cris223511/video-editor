@@ -37,7 +37,7 @@ function Indice({
                 'w-full rounded-md px-2 py-1.5 text-left text-sm transition-colors duration-200',
                 activo === s.id
                   ? 'text-brand'
-                  : 'text-[color:var(--muted)] hover:text-[color:var(--text)]',
+                  : 'text-(--muted) hover:text-(--text)',
               ].join(' ')}
               style={activo === s.id ? { background: 'rgb(var(--accent) / 0.08)' } : undefined}
             >
@@ -137,14 +137,14 @@ export default function LegalView({ documento }: { documento: 'terminos' | 'priv
         <Link to={RUTAS.portada} className="text-brand hover:underline">
           Inicio
         </Link>
-        <ChevronRight size={14} className="text-[color:var(--muted)]" />
-        <span className="text-[color:var(--muted)]">{doc.titulo}</span>
+        <ChevronRight size={14} className="text-(--muted)" />
+        <span className="text-(--muted)">{doc.titulo}</span>
         {/* el disparador del índice cierra la propia miga de pan, así queda a
             mano y no perdido en un rincón de la pantalla */}
         <button
           onClick={() => setPanel(true)}
           aria-label="Abrir el índice"
-          className="interactivo ml-auto inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-[color:var(--muted)] lg:hidden"
+          className="interactivo ml-auto inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-(--muted) lg:hidden"
           style={{
             background: 'rgb(var(--surface))',
             border: '1px solid rgb(var(--border) / 0.14)',
@@ -171,7 +171,7 @@ export default function LegalView({ documento }: { documento: 'terminos' | 'priv
 
         <article className="min-w-0">
           <h1 className="font-display text-titulo-lg">{doc.titulo}</h1>
-          <p className="mt-2 text-sm text-[color:var(--muted)]">
+          <p className="mt-2 text-sm text-(--muted)">
             Última actualización: {doc.actualizado}.
           </p>
 
@@ -181,7 +181,7 @@ export default function LegalView({ documento }: { documento: 'terminos' | 'priv
                 {i + 1}. {s.titulo}
               </h2>
               {s.parrafos.map((p, k) => (
-                <p key={k} className="mt-3 text-sm leading-relaxed text-[color:var(--muted)]">
+                <p key={k} className="mt-3 text-sm leading-relaxed text-(--muted)">
                   <Enriquecido texto={p} />
                 </p>
               ))}
@@ -190,7 +190,7 @@ export default function LegalView({ documento }: { documento: 'terminos' | 'priv
                   {s.lista.map((li, k) => (
                     <li
                       key={k}
-                      className="flex gap-2.5 text-sm leading-relaxed text-[color:var(--muted)]"
+                      className="flex gap-2.5 text-sm leading-relaxed text-(--muted)"
                     >
                       <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                       <span>
@@ -212,7 +212,7 @@ export default function LegalView({ documento }: { documento: 'terminos' | 'priv
       {createPortal(
         <AnimatePresence>
           {panel && (
-            <div className="fixed inset-0 z-[60] lg:hidden">
+            <div className="fixed inset-0 z-60 lg:hidden">
               {/* detrás no hay velo negro sino un desenfoque suave, igual que el
                   fondo de los modales de la app: apenas emborrona lo de atrás y
                   deja un velo muy tenue por encima */}
@@ -247,7 +247,7 @@ export default function LegalView({ documento }: { documento: 'terminos' | 'priv
                 <button
                   onClick={() => setPanel(false)}
                   aria-label="Cerrar"
-                  className="interactivo mb-4 ml-auto grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[color:var(--muted)]"
+                  className="interactivo mb-4 ml-auto grid h-8 w-8 shrink-0 place-items-center rounded-lg text-(--muted)"
                 >
                   <X size={16} />
                 </button>

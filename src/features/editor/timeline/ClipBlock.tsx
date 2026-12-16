@@ -782,7 +782,7 @@ export default function ClipBlock({
         <div className="pointer-events-none absolute inset-0 z-20 rounded-lg bg-brand/15 ring-2 ring-inset ring-brand" />
       )}
 
-      <span className="pointer-events-none relative w-full truncate bg-gradient-to-t from-black/85 to-transparent px-2 pb-0.5 pt-2 text-[10px] font-medium text-white">
+      <span className="pointer-events-none relative w-full truncate bg-linear-to-t from-black/85 to-transparent px-2 pb-0.5 pt-2 text-[10px] font-medium text-white">
         {nombre}
       </span>
 

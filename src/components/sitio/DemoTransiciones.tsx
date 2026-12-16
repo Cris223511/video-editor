@@ -166,7 +166,7 @@ export default function DemoTransiciones() {
       </div>
 
       <div className="flex flex-col">
-      <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--muted)]">
+      <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-(--muted)">
         Transición:
       </p>
       {/* agrupadas por familia: un montón de pastillas sueltas no dejaría ver
@@ -174,7 +174,7 @@ export default function DemoTransiciones() {
       <div className="flex flex-col gap-3">
         {grupos.map(([grupo, opciones]) => (
           <div key={grupo}>
-            <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[color:var(--muted)] opacity-70">
+            <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-(--muted) opacity-70">
               {NOMBRES_GRUPO[grupo]}
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -184,7 +184,7 @@ export default function DemoTransiciones() {
                     onClick={() => setElegida(t.id)}
                     className={[
                       'rounded-full px-3 py-1.5 text-[11px] font-medium transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm',
-                      t.id === elegida ? 'text-white shadow-sm' : 'text-[color:var(--muted)]',
+                      t.id === elegida ? 'text-white shadow-sm' : 'text-(--muted)',
                     ].join(' ')}
                     style={
                       t.id === elegida
@@ -205,7 +205,7 @@ export default function DemoTransiciones() {
           </div>
         ))}
       </div>
-      <p className="mt-3 text-[11px] leading-relaxed text-[color:var(--muted)]">
+      <p className="mt-3 text-[11px] leading-relaxed text-(--muted)">
         Una muestra de las <b>veintiuna</b> disponibles, repartidas por familia. En el editor las
         tienes todas con buscador y muestra en movimiento.
       </p>

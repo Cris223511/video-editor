@@ -279,13 +279,13 @@ export default function MediaLibrary({ plegando = false }: { plegando?: boolean 
           las miniaturas y textos no se estiren: solo se descubren o se recortan */}
       <div className="absolute inset-y-0 left-0 flex flex-col" style={{ width: estiloAncho }}>
       <div className="flex items-center gap-2 px-3 py-2.5">
-        <Icon name="pelicula" size={15} className="text-[color:var(--muted)]" />
+        <Icon name="pelicula" size={15} className="text-(--muted)" />
         <span className="text-[13px] font-semibold">Medios</span>
         {/* el recuento iba suelto como un número a secas, sin decir de qué. ahora
             se acompaña de la palabra para que se lea «1 medio» y quede claro que
             cuenta los archivos importados */}
         <span
-          className="ml-auto whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium text-[color:var(--muted)]"
+          className="ml-auto whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium text-(--muted)"
           style={{ background: 'rgb(var(--border) / 0.08)' }}
         >
           {medios.length} {medios.length === 1 ? 'medio' : 'medios'}
@@ -295,7 +295,7 @@ export default function MediaLibrary({ plegando = false }: { plegando?: boolean 
             <button
               onClick={() => pedirQuitar(mediosSeleccionados)}
               aria-label="Quitar los medios marcados"
-              className="grid h-6 w-6 place-items-center rounded-md text-[color:var(--muted)] transition-colors hover:bg-red-500/10 hover:text-red-500"
+              className="grid h-6 w-6 place-items-center rounded-md text-(--muted) transition-colors hover:bg-red-500/10 hover:text-red-500"
             >
               <Icon name="papelera" size={14} />
             </button>
@@ -308,7 +308,7 @@ export default function MediaLibrary({ plegando = false }: { plegando?: boolean 
             onClick={() => inputRef.current?.click()}
             aria-label="Agregar medios"
             disabled={ocupado}
-            className="grid h-6 w-6 place-items-center rounded-md text-[color:var(--muted)] transition-colors hover:bg-brand/10 hover:text-brand disabled:opacity-50"
+            className="grid h-6 w-6 place-items-center rounded-md text-(--muted) transition-colors hover:bg-brand/10 hover:text-brand disabled:opacity-50"
           >
             <Plus size={15} />
           </button>
@@ -377,7 +377,7 @@ export default function MediaLibrary({ plegando = false }: { plegando?: boolean 
                       se pinta con su icono sobre un fondo verde; la imagen se ve
                       entera sin recortar; el video usa su fotograma de portada */}
                   {m.clase === 'audio' ? (
-                    <div className="grid aspect-video w-full place-items-center bg-gradient-to-br from-emerald-500/25 to-emerald-800/10">
+                    <div className="grid aspect-video w-full place-items-center bg-linear-to-br from-emerald-500/25 to-emerald-800/10">
                       <Icon name="musica" size={26} className="text-emerald-400" />
                     </div>
                   ) : (
@@ -434,7 +434,7 @@ export default function MediaLibrary({ plegando = false }: { plegando?: boolean 
                       </Tooltip>
                     )}
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2 py-1.5">
+                  <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent px-2 py-1.5">
                     <p className="truncate text-[12px] font-medium text-white">{m.nombre}</p>
                     <p className="truncate text-[10px] text-white/70">
                       {m.clase === 'audio'
@@ -505,11 +505,11 @@ export default function MediaLibrary({ plegando = false }: { plegando?: boolean 
             disabled={ocupado}
             className="flex w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-[rgb(var(--border)/0.22)] px-3 py-10 text-center transition-all duration-200 hover:border-brand/60 hover:bg-brand/5 disabled:pointer-events-none disabled:opacity-60"
           >
-            <Icon name="subir" size={22} className="text-[color:var(--muted)]" />
-            <span className="text-[13px] font-medium leading-tight text-[color:var(--muted)]">
+            <Icon name="subir" size={22} className="text-(--muted)" />
+            <span className="text-[13px] font-medium leading-tight text-(--muted)">
               Arrastra videos, audio o imágenes
             </span>
-            <span className="text-[10px] text-[color:var(--muted)]">o haz clic para elegirlos</span>
+            <span className="text-[10px] text-(--muted)">o haz clic para elegirlos</span>
           </button>
         )}
       </div>

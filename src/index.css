@@ -1,232 +1,315 @@
 /* las tipografías van empaquetadas con la aplicación y no enlazadas a Google:
    así el sitio carga con su letra desde el primer momento, funciona sin
    conexión y no hay una petición a un tercero en cada visita */
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/inter' layer(base);
+@import '@fontsource-variable/plus-jakarta-sans' layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-/* el editor no deja seleccionar texto al arrastrar por sus paneles o el visor,
+/* el modo oscuro se activa con la clase dark en la raíz, que es lo que pone el almacén del tema */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* el azul y el celeste salen del degradado del logo */
+  --color-brand: #1861ff;
+  --color-brand-soft: #4b83ff;
+  --color-brand-dark: #1454d4;
+  --color-brand-sky: #12a5f0;
+
+  /* Inter para el texto corrido, que es la más legible en pantalla a tamaños pequeños. Jakarta para los
+     titulares, geométrica pero con detalles propios en la a y la g, lo que evita el aire de plantilla */
+  --font-sans: 'Inter Variable', Inter, 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+
+  /* escala de titulares con el interlineado ya ajustado, para que ningún título quede con un tamaño
+     decidido sobre la marcha */
+  --text-titulo-xl: clamp(2.25rem, 5vw, 3.75rem);
+  --text-titulo-xl--line-height: 1.08;
+  --text-titulo-xl--letter-spacing: -0.03em;
+  --text-titulo-xl--font-weight: 800;
+  --text-titulo-lg: clamp(1.75rem, 3.5vw, 2.5rem);
+  --text-titulo-lg--line-height: 1.15;
+  --text-titulo-lg--letter-spacing: -0.025em;
+  --text-titulo-lg--font-weight: 800;
+  --text-titulo-md: clamp(1.25rem, 2.2vw, 1.6rem);
+  --text-titulo-md--line-height: 1.25;
+  --text-titulo-md--letter-spacing: -0.015em;
+  --text-titulo-md--font-weight: 700;
+  --text-entrada: clamp(1rem, 1.5vw, 1.125rem);
+  --text-entrada--line-height: 1.7;
+
+  /* radios moderados para que nada quede en punta. el valor base de antes (8px) es ahora rounded-sm */
+  --radius-sm: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+
+  --animate-acordeon-abrir: acordeon-abrir 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-acordeon-cerrar: acordeon-cerrar 340ms cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-destello: destello 7s ease-in-out infinite;
+  --animate-tip-in: tip-in 0.16s ease-out both;
+  --animate-modal-in: modal-in 0.2s ease-out both;
+  --animate-fundido-in: fundido-in 0.2s ease-out both;
+}
+
+/* los fotogramas del acordeón y del destello van fuera del tema para que siempre se emitan */
+
+/* el acordeón se abre hasta el alto real de su contenido, que radix publica en una variable. con un alto
+   fijo unas respuestas quedarían cortadas y otras dejarían hueco */
+@keyframes acordeon-abrir {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes acordeon-cerrar {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+/* el halo respira, cambia de tamaño y de intensidad muy despacio sin llegar a apagarse del todo */
+@keyframes destello {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.14);
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  /* el editor no deja seleccionar texto al arrastrar por sus paneles o el visor,
    como cualquier herramienta de escritorio. las zonas de escritura de verdad
    (campos e inputs, áreas de texto y contenido editable) recuperan la selección
    para que ahí sí se pueda escribir y marcar con el cursor */
-.editor-noselect {
-  user-select: none;
-  -webkit-user-select: none;
-}
-.editor-noselect input,
-.editor-noselect textarea,
-.editor-noselect [contenteditable='true'] {
-  user-select: text;
-  -webkit-user-select: text;
-}
-/* los textos de lectura (rótulos, nombres, descripciones de los paneles) SÍ se pueden
+  .editor-noselect {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .editor-noselect input,
+  .editor-noselect textarea,
+  .editor-noselect [contenteditable='true'] {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  /* los textos de lectura (rótulos, nombres, descripciones de los paneles) SÍ se pueden
    seleccionar con el cursor, que es lo que se pidió: leer y copiar una etiqueta no debería
    estar bloqueado. solo se deja fuera lo que de verdad se arrastra, más abajo */
-.editor-noselect p,
-.editor-noselect span,
-.editor-noselect label,
-.editor-noselect li,
-.editor-noselect h1,
-.editor-noselect h2,
-.editor-noselect h3,
-.editor-noselect h4,
-.editor-noselect h5,
-.editor-noselect h6 {
-  user-select: text;
-  -webkit-user-select: text;
-}
-/* pero lo que se arrastra (bloques de la línea de tiempo y las tarjetas arrastrables de las
+  .editor-noselect p,
+  .editor-noselect span,
+  .editor-noselect label,
+  .editor-noselect li,
+  .editor-noselect h1,
+  .editor-noselect h2,
+  .editor-noselect h3,
+  .editor-noselect h4,
+  .editor-noselect h5,
+  .editor-noselect h6 {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  /* pero lo que se arrastra (bloques de la línea de tiempo y las tarjetas arrastrables de las
    galerías de efectos, transiciones e impactos) vuelve a no seleccionarse: así moverlos no pinta
    el resalte azul del texto ni interfiere con el arrastre */
-.editor-noselect [data-bloque-id],
-.editor-noselect [data-bloque-id] *,
-.editor-noselect [data-arrastrable],
-.editor-noselect [data-arrastrable] *,
-.editor-noselect [draggable='true'],
-.editor-noselect [draggable='true'] * {
-  user-select: none;
-  -webkit-user-select: none;
-}
+  .editor-noselect [data-bloque-id],
+  .editor-noselect [data-bloque-id] *,
+  .editor-noselect [data-arrastrable],
+  .editor-noselect [data-arrastrable] *,
+  .editor-noselect [draggable='true'],
+  .editor-noselect [draggable='true'] * {
+    user-select: none;
+    -webkit-user-select: none;
+  }
 
-/* los elementos que se arrastran con el dedo (bloques de la línea de tiempo,
+  /* los elementos que se arrastran con el dedo (bloques de la línea de tiempo,
    capas del visor, tiradores y manijas) desactivan los gestos táctiles del
    navegador sobre ellos: así arrastrar con el dedo mueve el elemento en vez de
    desplazar la página o hacer zoom. el arrastre en sí lo llevan eventos de
    puntero, que valen igual para ratón y para dedo. las zonas vacías conservan su
    desplazamiento normal, porque la regla solo pisa lo que de verdad se agarra */
-[data-bloque-id],
-[data-arrastrable],
-.editor-noselect [class*='cursor-grab'],
-.editor-noselect [class*='cursor-move'],
-.editor-noselect [class*='cursor-crosshair'],
-.editor-noselect [class*='cursor-ew-resize'],
-.editor-noselect [class*='cursor-ns-resize'],
-.editor-noselect [class*='cursor-nwse'],
-.editor-noselect [class*='cursor-nesw'] {
-  touch-action: none;
-}
+  [data-bloque-id],
+  [data-arrastrable],
+  .editor-noselect [class*='cursor-grab'],
+  .editor-noselect [class*='cursor-move'],
+  .editor-noselect [class*='cursor-crosshair'],
+  .editor-noselect [class*='cursor-ew-resize'],
+  .editor-noselect [class*='cursor-ns-resize'],
+  .editor-noselect [class*='cursor-nwse'],
+  .editor-noselect [class*='cursor-nesw'] {
+    touch-action: none;
+  }
 
-/* tokens de color del tema, tomados del azul del logo. toda la interfaz se
+  /* tokens de color del tema, tomados del azul del logo. toda la interfaz se
    apoya en ellos para que el salto entre claro y oscuro salga uniforme sin
    duplicar estilos. el claro es el modo por defecto */
-:root {
-  color-scheme: light;
-  --bg: #eef3fb;
-  --surface: 255 255 255;
-  --surface-2: 247 250 255;
-  --text: #13233d;
-  --muted: #5c6e8c;
-  --border: 21 52 102;
-  --accent: 24 97 255;
-  /* el azul de los botones rellenos va aparte del de los enlaces: uno debe
+  :root {
+    color-scheme: light;
+    --bg: #eef3fb;
+    --surface: 255 255 255;
+    --surface-2: 247 250 255;
+    --text: #13233d;
+    --muted: #5c6e8c;
+    --border: 21 52 102;
+    --accent: 24 97 255;
+    /* el azul de los botones rellenos va aparte del de los enlaces: uno debe
      leerse sobre el fondo y el otro tiene que dejar leer el blanco encima, y
      esas dos exigencias tiran en direcciones contrarias */
-  --accent-boton: 24 97 255;
-  --accent-soft: 18 165 240;
-  /* azul para texto apoyado en un fondo celeste tenue. el del enlace, puesto
+    --accent-boton: 24 97 255;
+    --accent-soft: 18 165 240;
+    /* azul para texto apoyado en un fondo celeste tenue. el del enlace, puesto
      sobre ese fondo, se queda en un contraste de 3.8 y cuesta leerlo en tamaños
      pequeños; este baja lo justo para pasar de 5 sin cambiar de familia */
-  --accent-texto: 12 74 200;
-  /* superficies oscuras del sitio (pie y bloques de llamada). se derivan del
+    --accent-texto: 12 74 200;
+    /* superficies oscuras del sitio (pie y bloques de llamada). se derivan del
      azul de la marca y no de un gris azulado cualquiera, que es lo que hacía
      que el pie no pegara con la barra */
-  /* el rojo del aviso cambia con el tema: uno solo no puede leerse a la vez
+    /* el rojo del aviso cambia con el tema: uno solo no puede leerse a la vez
      sobre blanco y sobre una superficie oscura */
-  --alerta: 225 29 72;
-  --profundo: 8 22 58;
-  --profundo-2: 10 30 78;
-  --radius: 10px;
-  /* el desenfoque del cristal está aquí y no repartido por los componentes:
+    --alerta: 225 29 72;
+    --profundo: 8 22 58;
+    --profundo-2: 10 30 78;
+    --radius: 10px;
+    /* el desenfoque del cristal está aquí y no repartido por los componentes:
      la clase .glass y los paneles que lo aplican en línea leen esta variable,
      con lo que retocarla cambia el aspecto de todos a la vez */
-  --cristal-desenfoque: blur(20px) saturate(1.6);
-  /* color de las bandas del visor alrededor del lienzo. en claro conviene un gris
+    --cristal-desenfoque: blur(20px) saturate(1.6);
+    /* color de las bandas del visor alrededor del lienzo. en claro conviene un gris
      suave que enmarque el video sin oscurecer la vista; en oscuro es casi negro,
      que es lo mejor para juzgar el color. antes eran negras siempre y en modo
      claro cantaban demasiado */
-  --marco-visor: 219 226 238;
-}
+    --marco-visor: 219 226 238;
+  }
 
-html.dark {
-  color-scheme: dark;
-  --bg: #080f1c;
-  --surface: 15 25 43;
-  --surface-2: 20 33 56;
-  --text: #e5edfa;
-  --muted: #8ea3c4;
-  --border: 122 170 255;
-  --accent: 59 140 255;
-  --accent-boton: 26 86 210;
-  --accent-soft: 56 189 248;
-  /* en oscuro el recorrido es el contrario: el fondo celeste queda casi negro y
+  html.dark {
+    color-scheme: dark;
+    --bg: #080f1c;
+    --surface: 15 25 43;
+    --surface-2: 20 33 56;
+    --text: #e5edfa;
+    --muted: #8ea3c4;
+    --border: 122 170 255;
+    --accent: 59 140 255;
+    --accent-boton: 26 86 210;
+    --accent-soft: 56 189 248;
+    /* en oscuro el recorrido es el contrario: el fondo celeste queda casi negro y
      el azul tiene que aclararse para despegarse de él */
-  --accent-texto: 125 180 255;
-  --alerta: 244 63 94;
-  --profundo: 6 18 48;
-  --profundo-2: 10 30 78;
-  --marco-visor: 7 13 24;
-}
+    --accent-texto: 125 180 255;
+    --alerta: 244 63 94;
+    --profundo: 6 18 48;
+    --profundo-2: 10 30 78;
+    --marco-visor: 7 13 24;
+  }
 
-/* nada decorativo debe ensanchar la página: si un adorno sobresale por un lado,
+  /* nada decorativo debe ensanchar la página: si un adorno sobresale por un lado,
    el navegador cuenta ese ancho extra y todo lo centrado se corre unos píxeles,
    con lo que la barra deja de alinearse con el contenido. el recorte horizontal
    sigue en los dos, que es lo que atrapa esos desbordes */
-html,
-body {
-  overflow-x: clip;
-}
+  html,
+  body {
+    overflow-x: clip;
+  }
 
-html {
-  height: 100%;
-}
+  html {
+    height: 100%;
+  }
 
-/* estilos que Lenis necesita para tomar el control del desplazamiento del sitio.
+  /* estilos que Lenis necesita para tomar el control del desplazamiento del sitio.
    sin ellos, la inercia no llegaba a aplicarse y el scroll seguía siendo el del
    navegador. lenis marca la raíz con estas clases al arrancar */
-/* con el visor a pantalla completa el contenido tiene que pasar por encima de la
+  /* con el visor a pantalla completa el contenido tiene que pasar por encima de la
    barra superior. el contenido vive dentro de un main con su propia capa (z-10) y
    la barra va en otra más alta (z-40), así que por mucho que se suba el z del
    visor dentro del main, la barra seguía pintándose encima. subiendo la capa del
    main entero mientras dura la pantalla completa, el visor tapa de verdad todo */
-/* los textos de ejemplo de los campos iban con el mismo peso visual que el texto
+  /* los textos de ejemplo de los campos iban con el mismo peso visual que el texto
    escrito de verdad y competían con él. se bajan a un gris más tenue, que es como
    se comporta un placeholder normal, sin cambiar el color de familia */
-input::placeholder,
-textarea::placeholder {
-  color: var(--muted);
-  opacity: 0.55;
-}
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.55;
+  }
 
-/* el pie llevaba el mismo azul profundo en los dos temas, así que en modo claro se
+  /* el pie llevaba el mismo azul profundo en los dos temas, así que en modo claro se
    veía como un bloque oscuro pegado al final de una página luminosa. ahora cambia
    con el tema y sus textos salen de estas variables en lugar de ir en blanco fijo.
    ojo al tocar esto: el selector oscuro lleva el prefijo html.dark y no se puede
    perder, o el pie se queda oscuro también en claro */
-.pie-sitio {
-  /* el fondo se separa del de la página solo lo justo: un blanco algo más limpio
+  .pie-sitio {
+    /* el fondo se separa del de la página solo lo justo: un blanco algo más limpio
      que el celeste del cuerpo, para que se lea como el cierre de la página y no
      como un bloque de otro color pegado al final */
-  background: linear-gradient(180deg, rgb(247 250 255) 0%, rgb(255 255 255) 100%);
-  --pie-texto: 15 23 42;
-  --pie-suave: 71 85 105;
-  --pie-borde: 15 23 42;
-}
+    background: linear-gradient(
+      180deg,
+      rgb(247 250 255) 0%,
+      rgb(255 255 255) 100%
+    );
+    --pie-texto: 15 23 42;
+    --pie-suave: 71 85 105;
+    --pie-borde: 15 23 42;
+  }
 
-/* enlaces del pie: al pasar el cursor toman el azul de marca y les crece una
+  /* enlaces del pie: al pasar el cursor toman el azul de marca y les crece una
    línea por debajo, de izquierda a derecha, como el subrayado de los títulos del
    sitio. el color sale de --accent, así que en claro es el azul y en oscuro el
    celeste, sin escribir dos veces lo mismo */
-.enlace-pie {
-  position: relative;
-  transition: color 0.2s ease;
-}
-.enlace-pie::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  height: 1.5px;
-  width: 100%;
-  border-radius: 2px;
-  background: rgb(var(--accent));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.enlace-pie:hover {
-  color: rgb(var(--accent));
-}
-.enlace-pie:hover::after {
-  transform: scaleX(1);
-}
+  .enlace-pie {
+    position: relative;
+    transition: color 0.2s ease;
+  }
+  .enlace-pie::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1.5px;
+    width: 100%;
+    border-radius: 2px;
+    background: rgb(var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .enlace-pie:hover {
+    color: rgb(var(--accent));
+  }
+  .enlace-pie:hover::after {
+    transform: scaleX(1);
+  }
 
-html.dark .pie-sitio {
-  /* en oscuro sigue el mismo criterio: se levanta un punto sobre el fondo de la
+  html.dark .pie-sitio {
+    /* en oscuro sigue el mismo criterio: se levanta un punto sobre el fondo de la
      página en lugar del azul profundo de antes, que cantaba demasiado */
-  background: linear-gradient(180deg, rgb(14 24 44) 0%, rgb(9 16 30) 100%);
-  --pie-texto: 255 255 255;
-  --pie-suave: 148 163 184;
-  --pie-borde: 255 255 255;
-}
+    background: linear-gradient(180deg, rgb(14 24 44) 0%, rgb(9 16 30) 100%);
+    --pie-texto: 255 255 255;
+    --pie-suave: 148 163 184;
+    --pie-borde: 255 255 255;
+  }
 
-html.ve-visor-completo main {
-  z-index: 60;
-}
+  html.ve-visor-completo main {
+    z-index: 60;
+  }
 
-/* a pantalla completa las bandas del visor se funden con el fondo oscuro. su color
+  /* a pantalla completa las bandas del visor se funden con el fondo oscuro. su color
    se pinta en el estilo en línea, que gana a cualquier clase, así que la única
    forma de apagarlo desde fuera es esta regla */
-html.ve-visor-completo [data-visor] {
-  background: transparent !important;
-}
+  html.ve-visor-completo [data-visor] {
+    background: transparent !important;
+  }
 
-/* el desplazamiento con inercia (Lenis) se quitó: se sentía demasiado resbaladizo en el sitio.
+  /* el desplazamiento con inercia (Lenis) se quitó: se sentía demasiado resbaladizo en el sitio.
    con él se fueron también sus clases .lenis, que ya no las añade nadie */
 
-/* aquí estaba el salto de los modales. el body valía height 100%, o sea justo el
+  /* aquí estaba el salto de los modales. el body valía height 100%, o sea justo el
    alto de una pantalla. al abrir un modal, radix bloquea el scroll del fondo
    poniéndole overflow hidden al body, y con el alto clavado en una pantalla ese
    hidden recortaba de golpe todo lo que quedaba por debajo: el documento se
@@ -234,29 +317,33 @@ html.ve-visor-completo [data-visor] {
    el body ocupa la pantalla entera cuando hay poco contenido, pero se estira con
    el resto cuando hay más, así que el hidden ya no recorta nada y el fondo se
    queda quieto al abrir cualquier ventana */
-body {
-  min-height: 100%;
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
+  body {
+    min-height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
 
-/* respaldo para navegadores sin la API de transiciones de vista: el cambio de
+  /* respaldo para navegadores sin la API de transiciones de vista: el cambio de
    tema se funde animando el color, aunque en páginas cargadas eso puede notarse.
    donde la API existe, este camino no se usa */
-html.tema-en-transicion,
-html.tema-en-transicion * {
-  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
-}
+  html.tema-en-transicion,
+  html.tema-en-transicion * {
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      color 0.35s ease;
+  }
 
-/* duración del fundido de la transición de vista al cambiar de tema. es un cruce
+  /* duración del fundido de la transición de vista al cambiar de tema. es un cruce
    suave de toda la página hecho en el compositor, sin animar elemento por elemento */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.32s;
-  animation-timing-function: ease;
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.32s;
+    animation-timing-function: ease;
+  }
 }
 
 @layer components {

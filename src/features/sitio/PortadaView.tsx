@@ -166,7 +166,7 @@ export default function PortadaView() {
             <Titulo nivel="xl" como="h1" className="mt-3">
               Edita tu video <Subrayado>de principio a fin</Subrayado>
             </Titulo>
-            <p className="mt-5 max-w-2xl text-entrada text-[color:var(--muted)]">
+            <p className="mt-5 max-w-2xl text-entrada text-(--muted)">
               Un editor completo que funciona dentro del navegador. Trabajas con varios niveles de
               video en la línea de tiempo, ajustas el color con ruedas y curvas, agregas texto,
               figuras y censura que sigue al objeto en movimiento, y exportas el video terminado a la
@@ -184,7 +184,7 @@ export default function PortadaView() {
 
           <Aparece retraso={0.15} className="mt-12 grid gap-4 lg:grid-cols-[1.35fr_1fr]">
             <div
-              className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-black"
+              className="relative aspect-16/10 overflow-hidden rounded-2xl bg-black"
               style={{ border: '1px solid rgb(var(--border) / 0.1)' }}
             >
               {/* aquí va una fotografía y nada más. cuando esto era un <video>
@@ -258,7 +258,7 @@ export default function PortadaView() {
                 <Tarjeta key={c.titulo} hover className="h-full">
                   <IconoCirculo>{c.icono}</IconoCirculo>
                   <h3 className="mt-4 text-[17px] font-semibold">{c.titulo}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)]">{c.texto}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-(--muted)">{c.texto}</p>
                 </Tarjeta>
               ))}
             </Carrusel>
@@ -345,7 +345,7 @@ export default function PortadaView() {
                 imagen={MEDIOS.equipo.imagen}
                 video={MEDIOS.equipo.video}
                 alt="Costa tropical vista desde el aire, con agua turquesa y palmeras"
-                proporcion="aspect-[5/4]"
+                proporcion="aspect-5/4"
               />
             </Parallax>
           </Aparece>
@@ -353,12 +353,12 @@ export default function PortadaView() {
             <Titulo>
               Tus archivos se procesan <Subrayado>en tu equipo</Subrayado>
             </Titulo>
-            <p className="mt-4 text-sm leading-relaxed text-[color:var(--muted)]">
+            <p className="mt-4 text-sm leading-relaxed text-(--muted)">
               La edición, los efectos y la exportación ocurren dentro de tu navegador. No existe una
               subida previa ni una cola de procesado en la nube, así que la única velocidad que
               cuenta es la de tu equipo y ningún tercero ve el material con el que trabajas.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-[color:var(--muted)]">
+            <p className="mt-3 text-sm leading-relaxed text-(--muted)">
               Los proyectos que guardas también quedan en este navegador, con sus videos incluidos.
               Puedes descargarlos como archivo si quieres llevártelos a otro equipo.
             </p>
@@ -386,7 +386,7 @@ export default function PortadaView() {
             <Titulo>
               Lo que encuentras <Subrayado>dentro del editor</Subrayado>
             </Titulo>
-            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[color:var(--muted)]">
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-(--muted)">
               Un recorrido por las herramientas principales del editor, desde el recorte y la censura
               en movimiento hasta el color, la velocidad y el audio. Cada una resume, con una
               demostración animada, lo que permite hacer sobre el material de tu proyecto.
@@ -469,7 +469,7 @@ export default function PortadaView() {
               // al pasar el cursor sube un poco, igual que el botón del banner y
               // que los del resto del sitio. antes crecía, y ese zoom era el único
               // botón principal que reaccionaba de otra manera
-              className="relative mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[color:rgb(var(--profundo))] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95"
+              className="relative mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[rgb(var(--profundo))] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95"
             >
               Abrir el editor <ArrowRight size={16} />
             </button>

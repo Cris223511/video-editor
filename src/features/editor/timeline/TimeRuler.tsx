@@ -58,7 +58,7 @@ export default function TimeRuler({ total, pxPorSegundo, ancho, alto }: Props) {
             className="absolute bottom-0 w-px"
             style={{ height: 11, background: 'rgb(var(--border) / 0.45)' }}
           />
-          <span className="absolute left-1 top-0.5 whitespace-nowrap text-[10px] text-[color:var(--muted)]">
+          <span className="absolute left-1 top-0.5 whitespace-nowrap text-[10px] text-(--muted)">
             {etiqueta(t)}
           </span>
         </div>

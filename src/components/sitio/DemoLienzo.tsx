@@ -86,7 +86,7 @@ export default function DemoLienzo() {
   const chip = (activo: boolean) =>
     [
       'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium transition-all duration-200 hover:-translate-y-0.5',
-      activo ? 'text-white shadow-sm' : 'text-[color:var(--muted)]',
+      activo ? 'text-white shadow-sm' : 'text-(--muted)',
     ].join(' ')
   const estiloChip = (activo: boolean) =>
     activo
@@ -109,7 +109,7 @@ export default function DemoLienzo() {
       <div className="grid gap-5 sm:grid-cols-[13rem_1fr]">
         <div className="flex flex-col gap-4">
           <div>
-            <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--muted)]">
+            <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-(--muted)">
               Proporción del lienzo:
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -125,11 +125,11 @@ export default function DemoLienzo() {
                 </button>
               ))}
             </div>
-            <p className="mt-2.5 text-[11px] italic text-[color:var(--muted)]">{proporcion.pie}</p>
+            <p className="mt-2.5 text-[11px] italic text-(--muted)">{proporcion.pie}</p>
           </div>
 
           <div>
-            <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--muted)]">
+            <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-(--muted)">
               Relleno de las bandas:
             </p>
             <div className="flex flex-col gap-2">
@@ -153,7 +153,7 @@ export default function DemoLienzo() {
                 ofrecería cambiar algo que en ese momento no se ve */}
             {relleno === 'desenfoque' && (
               <div className="mt-3">
-                <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--muted)]">
+                <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-(--muted)">
                   Desenfoque: {desenfoque}
                 </p>
                 <Deslizador valor={desenfoque} min={1} max={100} onChange={setDesenfoque} />
@@ -188,7 +188,7 @@ export default function DemoLienzo() {
             )}
           </div>
 
-          <p className="mt-auto text-[11px] leading-relaxed text-[color:var(--muted)]">
+          <p className="mt-auto text-[11px] leading-relaxed text-(--muted)">
             Un clip apaisado dentro de un lienzo cuadrado o vertical deja dos franjas.
             Rellenarlas con el propio video <b>desenfocado</b> evita que queden muertas.
           </p>

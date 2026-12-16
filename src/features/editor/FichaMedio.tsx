@@ -63,7 +63,7 @@ function Dato({
       className="flex items-baseline justify-between gap-4 py-2"
       style={ultima ? undefined : { borderBottom: '1px solid rgb(var(--border) / 0.1)' }}
     >
-      <dt className="flex shrink-0 items-center gap-2 text-[13px] text-[color:var(--muted)]">
+      <dt className="flex shrink-0 items-center gap-2 text-[13px] text-(--muted)">
         {icono && <span className="text-brand">{icono}</span>}
         {nombre}
       </dt>
@@ -118,7 +118,7 @@ function ReproductorMedio({ medio, onCerrar }: { medio: MediaAsset; onCerrar: ()
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.25, ease: 'easeOut' }}
-        className="fixed inset-0 z-[60] flex items-center justify-center p-6"
+        className="fixed inset-0 z-60 flex items-center justify-center p-6"
         // la ficha se abre sobre un diálogo de Radix, que apaga los eventos de
         // puntero fuera de su contenido. el visor vive en el body, así que hay
         // que devolverle los clics a mano o no respondería ni la equis

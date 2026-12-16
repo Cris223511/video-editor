@@ -161,7 +161,7 @@ function TarjetaImpacto({
       ) : (
         <MuestraImpacto tipo={im.tipo} p={p} />
       )}
-      <span className="block truncate px-0.5 text-[11px] font-semibold leading-tight text-[color:var(--text)]">
+      <span className="block truncate px-0.5 text-[11px] font-semibold leading-tight text-(--text)">
         {im.nombre}
       </span>
     </div>
@@ -208,7 +208,7 @@ export default function ImpactosPanel({
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-[11px] leading-relaxed text-[color:var(--muted)]">
+      <p className="text-[11px] leading-relaxed text-(--muted)">
         Arrastra un impacto hasta un clip para ponerlo ahí. La duración se cambia estirándolo en la
         línea de tiempo.
       </p>
@@ -222,7 +222,7 @@ export default function ImpactosPanel({
               'flex-1 whitespace-nowrap rounded-lg py-1.5 text-[12px] transition-colors duration-100',
               cat === t.id
                 ? 'bg-brand text-white shadow-sm'
-                : 'text-[color:var(--muted)] hover:text-[color:var(--text)]',
+                : 'text-(--muted) hover:text-(--text)',
             ].join(' ')}
           >
             {t.nombre}
@@ -240,7 +240,7 @@ export default function ImpactosPanel({
       />
 
       {lista.length === 0 ? (
-        <p className="py-4 text-center text-[12px] text-[color:var(--muted)]">Sin resultados.</p>
+        <p className="py-4 text-center text-[12px] text-(--muted)">Sin resultados.</p>
       ) : (
         <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(96px, 1fr))' }}>
           {lista.map((im) => (

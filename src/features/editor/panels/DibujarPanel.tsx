@@ -29,7 +29,7 @@ function BotonModo({
           'grid h-10 flex-1 place-items-center rounded-lg border transition-colors',
           activo
             ? 'border-brand bg-brand/10 text-brand'
-            : 'border-black/10 text-[color:var(--muted)] hover:border-brand hover:text-brand dark:border-white/10',
+            : 'border-black/10 text-(--muted) hover:border-brand hover:text-brand dark:border-white/10',
         ].join(' ')}
       >
         {children}

@@ -31,7 +31,7 @@ export default function MultiAudioPanel() {
       )}
 
       {lider.mudo ? (
-        <p className="text-[13px] leading-relaxed text-[color:var(--muted)]">
+        <p className="text-[13px] leading-relaxed text-(--muted)">
           El sonido de este video se separó a la pista de audio. Ajusta su volumen y sus fundidos en
           ese clip de sonido de abajo.
         </p>

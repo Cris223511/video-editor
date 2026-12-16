@@ -35,8 +35,8 @@ function BotonIcono({
           activo
             ? 'border-brand bg-brand/10 text-brand'
             : peligro
-              ? 'border-black/10 text-[color:var(--muted)] hover:border-rose-500 hover:text-rose-500 dark:border-white/10'
-              : 'border-black/10 text-[color:var(--muted)] hover:border-brand hover:text-brand dark:border-white/10',
+              ? 'border-black/10 text-(--muted) hover:border-rose-500 hover:text-rose-500 dark:border-white/10'
+              : 'border-black/10 text-(--muted) hover:border-brand hover:text-brand dark:border-white/10',
         ].join(' ')}
       >
         {children}
@@ -78,7 +78,7 @@ export default function AudioPanel() {
       {clip && (
         <div className="flex flex-col gap-4 rounded-xl p-3" style={{ background: 'rgb(var(--border) / 0.06)' }}>
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-[color:var(--text)]">Audio de este clip</span>
+            <span className="text-xs font-semibold text-(--text)">Audio de este clip</span>
             {!clip.mudo && (
               <BotonIcono
                 etiqueta={clip.silenciado ? 'Quitar el silencio' : 'Silenciar este clip'}
@@ -90,7 +90,7 @@ export default function AudioPanel() {
             )}
           </div>
           {clip.mudo ? (
-            <p className="text-[13px] leading-relaxed text-[color:var(--muted)]">
+            <p className="text-[13px] leading-relaxed text-(--muted)">
               El sonido de este video se separó a la pista de audio. Ajusta su volumen y sus fundidos
               en ese clip de sonido de abajo.
             </p>
@@ -145,12 +145,12 @@ export default function AudioPanel() {
                 e.dataTransfer.setData(TIPO_FRANJA, '1')
                 e.dataTransfer.effectAllowed = 'copy'
               }}
-              className="flex cursor-grab items-center gap-2 rounded-lg border border-black/10 px-3 py-2 text-[13px] font-medium text-[color:var(--muted)] transition-colors hover:border-brand hover:text-brand active:cursor-grabbing dark:border-white/10"
+              className="flex cursor-grab items-center gap-2 rounded-lg border border-black/10 px-3 py-2 text-[13px] font-medium text-(--muted) transition-colors hover:border-brand hover:text-brand active:cursor-grabbing dark:border-white/10"
             >
               <AudioLines size={16} /> Franja
             </div>
           </Tooltip>
-          <span className="text-[12px] leading-snug text-[color:var(--muted)]">
+          <span className="text-[12px] leading-snug text-(--muted)">
             Arrástrala al carril de audio.
           </span>
         </div>
@@ -158,7 +158,7 @@ export default function AudioPanel() {
         {region && (
           <div className="flex flex-col gap-4 rounded-xl p-3" style={{ background: 'rgb(var(--border) / 0.06)' }}>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[color:var(--text)]">Franja elegida</span>
+              <span className="text-xs font-semibold text-(--text)">Franja elegida</span>
               <div className="flex gap-1.5">
                 <BotonIcono
                   etiqueta={region.ganancia === 0 ? 'Quitar el silencio' : 'Silenciar la franja'}
@@ -195,7 +195,7 @@ export default function AudioPanel() {
                       'flex-1 rounded-md border py-1 text-[12px] font-medium tabular-nums transition-colors',
                       activa
                         ? 'border-brand bg-brand/10 text-brand'
-                        : 'border-black/10 text-[color:var(--muted)] hover:border-brand hover:text-brand dark:border-white/10',
+                        : 'border-black/10 text-(--muted) hover:border-brand hover:text-brand dark:border-white/10',
                     ].join(' ')}
                   >
                     {v}%

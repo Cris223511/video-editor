@@ -116,7 +116,7 @@ export default function RielHerramientas({ onElegir }: { onElegir?: () => void }
                 expandido ? 'justify-start' : 'justify-center',
                 herramientaVista === h.id
                   ? 'bg-brand text-white shadow-sm'
-                  : 'text-[color:var(--muted)] hover:bg-brand/10 hover:text-brand',
+                  : 'text-(--muted) hover:bg-brand/10 hover:text-brand',
               ].join(' ')}
             >
               {/* plegado el icono no lleva caja propia y lo centra la fila; al
@@ -148,7 +148,7 @@ export default function RielHerramientas({ onElegir }: { onElegir?: () => void }
           aria-label={expandido ? 'Contraer el riel' : 'Expandir el riel'}
           aria-expanded={expandido}
           className={[
-            'interactivo flex h-8 w-full shrink-0 items-center overflow-hidden rounded-lg text-[color:var(--muted)]',
+            'interactivo flex h-8 w-full shrink-0 items-center overflow-hidden rounded-lg text-(--muted)',
             expandido ? 'justify-start' : 'justify-center',
           ].join(' ')}
         >

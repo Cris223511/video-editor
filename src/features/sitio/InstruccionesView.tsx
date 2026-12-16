@@ -190,8 +190,8 @@ function Lista({ titulo, pasos }: { titulo: string; pasos: Paso[] }) {
             }}
           >
             <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-            <span className="text-[color:var(--muted)]">
-              <b className="text-[color:var(--text)]">{p.clave}</b> {p.texto}
+            <span className="text-(--muted)">
+              <b className="text-(--text)">{p.clave}</b> {p.texto}
             </span>
           </li>
         ))}
@@ -221,7 +221,7 @@ export default function InstruccionesView() {
           Cómo funciona el <Subrayado>editor</Subrayado>
         </Titulo>
 
-        <p className="mt-5 max-w-5xl text-entrada text-[color:var(--muted)]">
+        <p className="mt-5 max-w-5xl text-entrada text-(--muted)">
           Esta guía repasa cada herramienta del editor y para qué sirve, así sabes qué esperar antes
           de usarla. Abre{' '}
           <Link to={RUTAS.medios} className="text-brand hover:underline">
@@ -257,7 +257,7 @@ export default function InstruccionesView() {
                 >
                   {tecla}
                 </kbd>
-                <span className="text-sm text-[color:var(--muted)]">{que}</span>
+                <span className="text-sm text-(--muted)">{que}</span>
               </div>
             ))}
           </div>

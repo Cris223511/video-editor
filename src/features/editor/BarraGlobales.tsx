@@ -34,7 +34,7 @@ function Accion({
           'grid h-8 w-8 place-items-center rounded-lg transition-colors duration-150',
           activo
             ? 'bg-brand/15 text-brand'
-            : 'text-[color:var(--muted)] hover:bg-brand/10 hover:text-brand',
+            : 'text-(--muted) hover:bg-brand/10 hover:text-brand',
         ].join(' ')}
       >
         {icono}

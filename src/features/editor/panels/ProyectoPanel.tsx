@@ -8,10 +8,10 @@ import { formatearBytes } from '../../../lib/format/bytes'
 function Dato({ etiqueta, valor }: { etiqueta: string; valor: string }) {
   return (
     // con flex-wrap el valor baja bajo la etiqueta cuando el panel es muy angosto,
-    // en vez de cortarse; break-words evita que un valor largo se salga del borde
+    // en vez de cortarse; wrap-break-word evita que un valor largo se salga del borde
     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-[13px]">
-      <span className="shrink-0 text-[color:var(--muted)]">{etiqueta}</span>
-      <span className="min-w-0 break-words text-right font-medium">{valor}</span>
+      <span className="shrink-0 text-(--muted)">{etiqueta}</span>
+      <span className="min-w-0 wrap-break-word text-right font-medium">{valor}</span>
     </div>
   )
 }
@@ -89,7 +89,7 @@ export default function ProyectoPanel() {
         />
       </div>
 
-      <p className="text-xs leading-relaxed text-[color:var(--muted)]">
+      <p className="text-xs leading-relaxed text-(--muted)">
         El proyecto se guarda solo con cada cambio, con los videos incluidos, así que puedes cerrar
         y retomarlo más tarde tal como lo dejaste.
       </p>

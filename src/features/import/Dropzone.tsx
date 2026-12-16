@@ -43,7 +43,7 @@ export default function Dropzone({ onArchivos, ocupado }: Props) {
       </span>
       <div>
         <p className="font-display text-base font-bold">Arrastra videos, audio o imágenes aquí o haz clic para elegir</p>
-        <p className="mt-1 text-sm text-[color:var(--muted)]">
+        <p className="mt-1 text-sm text-(--muted)">
           Formatos corrientes de video, audio e imagen · hasta 1.5 GB por archivo
         </p>
       </div>

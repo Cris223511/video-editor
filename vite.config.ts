@@ -1,40 +1,38 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 
-// configuración del bundler. las cabeceras COOP y COEP dejan disponible
-// SharedArrayBuffer, que más adelante necesitan WebCodecs y ffmpeg.wasm para
-// exportar el video sin perder calidad. conviene tenerlas activas desde ahora
+// las cabeceras COOP y COEP aíslan la página, y solo así el navegador entrega SharedArrayBuffer, que
+// ffmpeg.wasm necesita para convertir a los formatos poco comunes. en producción las pone vercel.json
+const aislamiento = {
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Embedder-Policy': 'require-corp',
+}
+
 export default defineConfig({
-  plugins: [react()],
-  // ffmpeg.wasm crea un worker interno usando import.meta.url; si Vite lo pre-bundlea, esa url apunta al
-  // archivo empaquetado y el worker no encuentra su propio código, así que la carga se cuelga sin avisar.
-  // dejándolo fuera de la optimización se sirve tal cual y el worker resuelve bien su ruta
-  optimizeDeps: {
-    exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util'],
-  },
-  server: {
-    headers: {
-      'Cross-Origin-Opener-Policy': 'same-origin',
-      'Cross-Origin-Embedder-Policy': 'require-corp',
-    },
-  },
+  plugins: [react(), tailwindcss()],
+  // ffmpeg.wasm arma su worker con import.meta.url. si vite lo empaqueta por adelantado, esa ruta deja de
+  // apuntar a su propio archivo y la carga se queda esperando sin dar error
+  optimizeDeps: { exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util'] },
+  worker: { format: 'es' },
+  server: { headers: aislamiento },
+  preview: { headers: aislamiento },
+  test: { environment: 'node', include: ['tests/**/*.test.ts'] },
   build: {
-    rollupOptions: {
+    target: 'es2022',
+    // las librerías se separan del código propio: cambian mucho menos, así que el navegador las
+    // reaprovecha entre versiones en lugar de descargarlo todo por cada retoque. rnnoise (el reductor de
+    // ruido) es un wasm grande y solo se carga cuando se usa
+    chunkSizeWarningLimit: 1500,
+    rolldownOptions: {
       output: {
-        // las librerías se separan del código propio: cambian mucho menos, así
-        // que el navegador las reaprovecha entre versiones en lugar de volver a
-        // descargarlo todo por cada retoque de la aplicación
-        manualChunks: {
-          react: ['react', 'react-dom'],
-          animacion: ['framer-motion'],
-          interfaz: [
-            '@radix-ui/react-dialog',
-            '@radix-ui/react-tooltip',
-            'sonner',
-            'react-resizable-panels',
-            'react-colorful',
+        advancedChunks: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            { name: 'animacion', test: /node_modules[\\/]framer-motion[\\/]/ },
+            { name: 'interfaz', test: /node_modules[\\/](@radix-ui|sonner|react-resizable-panels|react-colorful)[\\/]/ },
+            { name: 'iconos', test: /node_modules[\\/]lucide-react[\\/]/ },
           ],
-          iconos: ['lucide-react'],
         },
       },
     },

@@ -45,7 +45,7 @@ export default function ImpactoEditorPanel() {
       {/* flecha para volver a la lista de impactos, con el nombre del que se edita */}
       <button
         onClick={volver}
-        className="-mt-1 flex items-center gap-1.5 self-start rounded-lg px-1.5 py-1 text-[12px] font-medium text-[color:var(--muted)] transition-colors hover:text-[color:var(--text)]"
+        className="-mt-1 flex items-center gap-1.5 self-start rounded-lg px-1.5 py-1 text-[12px] font-medium text-(--muted) transition-colors hover:text-(--text)"
       >
         <Icon name="desplegar" size={14} className="rotate-180" /> {nombreImpacto(im.tipo)}
       </button>

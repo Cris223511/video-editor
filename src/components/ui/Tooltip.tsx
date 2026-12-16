@@ -99,7 +99,7 @@ export default function Tooltip({
           side={lados[lado]}
           sideOffset={8}
           collisionPadding={10}
-          className="z-[60] flex max-w-[18rem] items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-lg data-[state=delayed-open]:animate-tip-in"
+          className="z-60 flex max-w-[18rem] items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-lg data-[state=delayed-open]:animate-tip-in"
           style={{
             // sigue el tema: antes usaba el color del texto como fondo, que en
             // oscuro daba una etiqueta clara sobre una interfaz oscura
@@ -141,7 +141,7 @@ export function Ayuda({ texto }: { texto: string }) {
       <button
         type="button"
         aria-label="Ayuda"
-        className="interactivo grid h-4 w-4 shrink-0 cursor-help place-items-center rounded-full text-[color:var(--muted)]"
+        className="interactivo grid h-4 w-4 shrink-0 cursor-help place-items-center rounded-full text-(--muted)"
       >
         <HelpCircle size={13} />
       </button>

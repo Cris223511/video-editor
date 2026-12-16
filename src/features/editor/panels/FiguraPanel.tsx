@@ -75,10 +75,10 @@ function RejillaFormas({
             }}
             className={[
               // tres por fila y solo con el dibujo de la figura, centrado en su celda
-              'group flex aspect-[4/3] cursor-grab items-center justify-center rounded-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:cursor-grabbing',
+              'group flex aspect-4/3 cursor-grab items-center justify-center rounded-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:cursor-grabbing',
               activa
                 ? 'bg-brand/10 text-brand ring-2 ring-brand'
-                : 'text-[color:var(--muted)] ring-1 ring-black/10 hover:text-brand hover:ring-brand/50 dark:ring-white/10',
+                : 'text-(--muted) ring-1 ring-black/10 hover:text-brand hover:ring-brand/50 dark:ring-white/10',
             ].join(' ')}
             style={{ background: activa ? undefined : 'rgb(var(--border) / 0.05)' }}
           >

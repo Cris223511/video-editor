@@ -49,7 +49,7 @@ export default function Desplegable({
         aria-expanded={abierto}
         className={[
           'flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200',
-          abierto ? 'text-[color:var(--text)]' : 'text-[color:var(--muted)]',
+          abierto ? 'text-(--text)' : 'text-(--muted)',
         ].join(' ')}
       >
         {etiqueta}
@@ -83,7 +83,7 @@ export default function Desplegable({
             const retardo = abierto ? `${i * 35}ms` : '0ms'
             const trans = `opacity 200ms ease ${retardo}, transform 200ms ease ${retardo}, background-color 110ms ease, color 110ms ease`
             const clase = [
-              'rounded-full px-3.5 py-2 text-sm text-[color:var(--muted)] hover:bg-brand/10 hover:text-brand',
+              'rounded-full px-3.5 py-2 text-sm text-(--muted) hover:bg-brand/10 hover:text-brand',
               abierto ? 'translate-x-0 opacity-100' : '-translate-x-1 opacity-0',
             ].join(' ')
             return o.a ? (

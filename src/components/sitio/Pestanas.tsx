@@ -27,7 +27,7 @@ export default function Pestanas({ pestanas }: { pestanas: Pestana[] }) {
               onClick={() => setActiva(p.id)}
               className={[
                 'relative inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition-colors duration-200',
-                es ? 'text-white' : 'text-[color:var(--muted)] hover:text-[color:var(--text)]',
+                es ? 'text-white' : 'text-(--muted) hover:text-(--text)',
               ].join(' ')}
             >
               {es && (
@@ -47,7 +47,7 @@ export default function Pestanas({ pestanas }: { pestanas: Pestana[] }) {
         })}
       </div>
 
-      <p className="mx-auto mt-4 max-w-xl text-center text-sm leading-relaxed text-[color:var(--muted)]">
+      <p className="mx-auto mt-4 max-w-xl text-center text-sm leading-relaxed text-(--muted)">
         {actual.descripcion}
       </p>
 

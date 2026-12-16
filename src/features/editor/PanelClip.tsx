@@ -256,7 +256,7 @@ export default function PanelClip() {
                   aria-label={c.etiqueta}
                   className={[
                     'grid h-10 w-10 place-items-center rounded-lg transition-colors duration-150',
-                    sel ? 'bg-brand text-white' : 'text-[color:var(--muted)] hover:bg-brand/10 hover:text-brand',
+                    sel ? 'bg-brand text-white' : 'text-(--muted) hover:bg-brand/10 hover:text-brand',
                   ].join(' ')}
                 >
                   <Icon name={c.icono} size={18} />
@@ -277,7 +277,7 @@ export default function PanelClip() {
               onClick={() => setActiva(abierta ? null : categorias[0].id)}
               aria-label={abierta ? 'Cerrar el panel' : 'Desplegar el panel'}
               aria-expanded={!!abierta}
-              className="interactivo mt-auto grid h-9 w-10 place-items-center rounded-lg text-[color:var(--muted)] hover:bg-brand/10 hover:text-brand"
+              className="interactivo mt-auto grid h-9 w-10 place-items-center rounded-lg text-(--muted) hover:bg-brand/10 hover:text-brand"
             >
               <Icon
                 name="desplegar"

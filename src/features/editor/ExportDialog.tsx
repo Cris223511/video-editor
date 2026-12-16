@@ -51,7 +51,7 @@ function Dato({ nombre, valor }: { nombre: string; valor: string }) {
       className="flex items-baseline justify-between gap-4 py-2"
       style={{ borderBottom: '1px solid rgb(var(--border) / 0.08)' }}
     >
-      <dt className="shrink-0 text-[13px] text-[color:var(--muted)]">{nombre}</dt>
+      <dt className="shrink-0 text-[13px] text-(--muted)">{nombre}</dt>
       <dd className="min-w-0 truncate text-right text-[13px] font-medium">{valor}</dd>
     </div>
   )
@@ -61,8 +61,8 @@ function Dato({ nombre, valor }: { nombre: string; valor: string }) {
 function FilaInfo({ etiqueta, valor }: { etiqueta: string; valor: string }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
-      <span className="text-[color:var(--muted)]">{etiqueta}</span>
-      <span className="truncate text-right font-medium tabular-nums text-[color:var(--text)]">{valor}</span>
+      <span className="text-(--muted)">{etiqueta}</span>
+      <span className="truncate text-right font-medium tabular-nums text-(--text)">{valor}</span>
     </div>
   )
 }
@@ -83,7 +83,7 @@ function SliderMejora({
   return (
     <div className="mb-3">
       <div className="mb-1.5 flex items-center justify-between gap-2">
-        <span className="flex items-center gap-1.5 text-[13px] font-medium text-[color:var(--muted)]">
+        <span className="flex items-center gap-1.5 text-[13px] font-medium text-(--muted)">
           {label}
           <AyudaExport texto={ayuda} />
         </span>
@@ -111,7 +111,7 @@ function ToggleMejora({
 }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <span className="flex items-center gap-1.5 text-[13px] font-medium text-[color:var(--muted)]">
+      <span className="flex items-center gap-1.5 text-[13px] font-medium text-(--muted)">
         {label}
         <AyudaExport texto={ayuda} />
       </span>
@@ -643,7 +643,7 @@ export default function ExportDialog() {
               en 1080p. no se ofrece más de lo que trae la fuente, porque ampliar no mejora, solo emborrona */}
           <div className="mb-4">
             <div className="mb-2 flex items-center gap-1.5">
-              <span className="text-[13px] font-medium text-[color:var(--muted)]">Calidad</span>
+              <span className="text-[13px] font-medium text-(--muted)">Calidad</span>
               <AyudaExport texto="La resolución del video final. A mayor resolución, más nitidez en la imagen y más peso en el archivo. Solo se ofrece hasta la que ya tiene tu video." />
             </div>
             <div className="flex gap-1 rounded-xl p-1" style={{ background: 'rgb(var(--border) / 0.12)' }}>
@@ -656,7 +656,7 @@ export default function ExportDialog() {
                     onClick={() => setCalidad(v)}
                     className={[
                       'flex-1 rounded-lg py-2 text-[13px] font-semibold transition-all duration-200',
-                      activo ? 'bg-brand text-white shadow-sm' : 'text-[color:var(--muted)] hover:text-[color:var(--text)]',
+                      activo ? 'bg-brand text-white shadow-sm' : 'text-(--muted) hover:text-(--text)',
                     ].join(' ')}
                   >
                     {v}p
@@ -670,7 +670,7 @@ export default function ExportDialog() {
           {/* ritmo de fotografías por segundo. el dueño prefiere "fotografías" antes que "imágenes" */}
           <div className="mb-4">
             <div className="mb-2 flex items-center gap-1.5">
-              <span className="text-[13px] font-medium text-[color:var(--muted)]">Fotografías por segundo</span>
+              <span className="text-[13px] font-medium text-(--muted)">Fotografías por segundo</span>
               <AyudaExport texto="Cuántas imágenes se muestran por segundo. Un valor más alto da un movimiento más fluido y un archivo más pesado." />
             </div>
             <div
@@ -687,7 +687,7 @@ export default function ExportDialog() {
                       'flex-1 rounded-lg py-2 text-sm font-semibold transition-all duration-200',
                       activo
                         ? 'bg-brand text-white shadow-sm'
-                        : 'text-[color:var(--muted)] hover:text-[color:var(--text)]',
+                        : 'text-(--muted) hover:text-(--text)',
                     ].join(' ')}
                   >
                     {v}
@@ -699,7 +699,7 @@ export default function ExportDialog() {
           </div>
 
           {fps >= 60 && (
-            <p className="mb-4 text-xs italic leading-relaxed text-[color:var(--muted)]">
+            <p className="mb-4 text-xs italic leading-relaxed text-(--muted)">
               A muchas fotografías por segundo el movimiento se percibe más fluido, aunque el archivo
               resulta bastante más pesado. Bajar el ritmo aligera el archivo.
             </p>
@@ -717,7 +717,7 @@ export default function ExportDialog() {
               <span>Ajustes avanzados</span>
               <ChevronDown
                 size={18}
-                className="shrink-0 text-[color:var(--muted)] transition-transform duration-200"
+                className="shrink-0 text-(--muted) transition-transform duration-200"
                 style={{ transform: avanzado ? 'rotate(180deg)' : 'none' }}
               />
             </button>
@@ -725,13 +725,13 @@ export default function ExportDialog() {
             {avanzado && (
               <div className="border-t px-3.5 pb-4 pt-3.5" style={{ borderColor: 'rgb(var(--border) / 0.12)' }}>
                 <div className="mb-2 flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-1.5 text-[13px] font-medium text-[color:var(--muted)]">
+                  <span className="flex items-center gap-1.5 text-[13px] font-medium text-(--muted)">
                     Compresión
                     <AyudaExport texto="Cuánto se aprieta el video para que pese menos. A mayor compresión, archivo más liviano a cambio de algo de nitidez. En cero sale igual que el original." />
                   </span>
                   <span className="text-[13px] font-semibold tabular-nums">
                     {nombreCompresion(compresion)}{' '}
-                    <span className="text-[color:var(--muted)]">({compresion}%)</span>
+                    <span className="text-(--muted)">({compresion}%)</span>
                   </span>
                 </div>
                 <Deslizador valor={compresion} min={0} max={90} paso={5} onChange={setCompresion} />
@@ -747,7 +747,7 @@ export default function ExportDialog() {
                     valor={bytesEstimados > 0 ? `≈ ${formatearBytes(bytesEstimados)}` : '—'}
                   />
                 </div>
-                <p className="mt-2.5 text-[11.5px] leading-relaxed text-[color:var(--muted)]">
+                <p className="mt-2.5 text-[11.5px] leading-relaxed text-(--muted)">
                   {compresion === 0
                     ? 'Sin comprimir: el archivo sale idéntico al original, con la misma calidad, sin perder nada. Es como se exporta por defecto.'
                     : 'Al comprimir, el archivo pesa menos, pero se resigna algo de nitidez. A más porcentaje, más liviano y más pérdida. En cero queda idéntico al original.'}
@@ -758,7 +758,7 @@ export default function ExportDialog() {
                     de códec (el remux conserva el h264, salvo wmv que recomprime) */}
                 <div className="mt-4 border-t pt-3.5" style={{ borderColor: 'rgb(var(--border) / 0.1)' }}>
                   <div className="mb-2 flex items-center gap-1.5">
-                    <span className="text-[13px] font-medium text-[color:var(--muted)]">Formato</span>
+                    <span className="text-[13px] font-medium text-(--muted)">Formato</span>
                     <AyudaExport texto="El tipo de archivo en el que se guarda el video. MP4 es el más compatible y los demás sirven para usos o programas concretos." />
                   </div>
                   <div className="grid grid-cols-4 gap-1.5">
@@ -772,7 +772,7 @@ export default function ExportDialog() {
                             'rounded-lg border py-2 text-[12.5px] font-semibold transition-all duration-200',
                             activo
                               ? 'border-brand bg-brand text-white shadow-sm'
-                              : 'border-transparent text-[color:var(--muted)] hover:text-[color:var(--text)]',
+                              : 'border-transparent text-(--muted) hover:text-(--text)',
                           ].join(' ')}
                           style={activo ? undefined : { background: 'rgb(var(--border) / 0.12)' }}
                         >
@@ -786,7 +786,7 @@ export default function ExportDialog() {
                   {!exotico && (
                     <>
                       <div className="mb-2 mt-4 flex items-center gap-1.5">
-                        <span className="text-[13px] font-medium text-[color:var(--muted)]">Códec</span>
+                        <span className="text-[13px] font-medium text-(--muted)">Códec</span>
                         <AyudaExport texto="El método con el que se comprime el video. H.264 es el más compatible y H.265 pesa menos con la misma calidad." />
                       </div>
                       <div className="flex gap-1 rounded-xl p-1" style={{ background: 'rgb(var(--border) / 0.12)' }}>
@@ -799,7 +799,7 @@ export default function ExportDialog() {
                               onClick={() => setCodecVideo(c)}
                               className={[
                                 'flex-1 rounded-lg py-2 text-[13px] font-semibold transition-all duration-200',
-                                activo ? 'bg-brand text-white shadow-sm' : 'text-[color:var(--muted)] hover:text-[color:var(--text)]',
+                                activo ? 'bg-brand text-white shadow-sm' : 'text-(--muted) hover:text-(--text)',
                               ].join(' ')}
                             >
                               {txt}
@@ -810,17 +810,17 @@ export default function ExportDialog() {
                     </>
                   )}
                   {!exotico && formato === 'webm' && (
-                    <p className="mt-2 text-[11.5px] leading-relaxed text-[color:var(--muted)]">
+                    <p className="mt-2 text-[11.5px] leading-relaxed text-(--muted)">
                       WebM usa el códec VP9. Para elegir H.264 o H.265, cambia a MP4 o MKV.
                     </p>
                   )}
                   {!exotico && !hevcOk && formato !== 'webm' && (
-                    <p className="mt-2 text-[11.5px] leading-relaxed text-[color:var(--muted)]">
+                    <p className="mt-2 text-[11.5px] leading-relaxed text-(--muted)">
                       Este equipo no puede codificar H.265, así que por ahora solo está disponible H.264.
                     </p>
                   )}
                   {exotico && (
-                    <p className="mt-3 text-[11.5px] leading-relaxed text-[color:var(--muted)]">
+                    <p className="mt-3 text-[11.5px] leading-relaxed text-(--muted)">
                       {RECOMPRIME[formato as FormatoExotico]
                         ? `${formatoTexto} recomprime el video a su propio códec, así que puede perder algo de calidad y tarda más.`
                         : `${formatoTexto} se genera desde un MP4 sin recomprimir, así que conserva la misma calidad.`}{' '}
@@ -832,7 +832,7 @@ export default function ExportDialog() {
                 {/* mejoras que se aplican al cuadro antes de codificar. son opcionales: en 0 o apagadas
                     no tocan nada */}
                 <div className="mt-4 border-t pt-3.5" style={{ borderColor: 'rgb(var(--border) / 0.1)' }}>
-                  <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--muted)]">
+                  <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-wide text-(--muted)">
                     Mejoras
                   </h4>
                   <SliderMejora
@@ -891,7 +891,7 @@ export default function ExportDialog() {
                     <div className="mt-3 flex flex-col gap-3 rounded-lg p-2.5" style={{ background: 'rgb(var(--border) / 0.08)' }}>
                       <div>
                         <div className="mb-1 flex items-center justify-between text-[12px]">
-                          <span className="text-[color:var(--muted)]">Desde</span>
+                          <span className="text-(--muted)">Desde</span>
                           <span className="font-semibold tabular-nums">{formatearDuracion(tramoInicio)}</span>
                         </div>
                         <Deslizador
@@ -904,7 +904,7 @@ export default function ExportDialog() {
                       </div>
                       <div>
                         <div className="mb-1 flex items-center justify-between text-[12px]">
-                          <span className="text-[color:var(--muted)]">Hasta</span>
+                          <span className="text-(--muted)">Hasta</span>
                           <span className="font-semibold tabular-nums">{formatearDuracion(tramoFin)}</span>
                         </div>
                         <Deslizador
@@ -922,7 +922,7 @@ export default function ExportDialog() {
             )}
           </div>
 
-          <p className="mb-5 text-xs leading-relaxed text-[color:var(--muted)]">
+          <p className="mb-5 text-xs leading-relaxed text-(--muted)">
             El peso es una estimación a partir de la resolución y la duración; el tamaño real
             varía según el movimiento del video. Mantén esta pestaña activa mientras dura.
           </p>
@@ -945,7 +945,7 @@ export default function ExportDialog() {
               cursor o enfocarlo. el ".mp4" (o ".webm") va FUERA del campo, para dejar claro qué se le
               concatena */}
           <div className="mb-4">
-            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wide text-[color:var(--muted)]">
+            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wide text-(--muted)">
               Nombre del archivo
             </span>
             <div className="flex items-center gap-2">
@@ -956,7 +956,7 @@ export default function ExportDialog() {
                 spellCheck={false}
                 className="min-w-0 flex-1 rounded-lg border border-[rgb(var(--border)/0.28)] bg-[rgb(var(--border)/0.04)] px-3 py-2 text-sm font-medium outline-none transition-colors duration-150 hover:border-[rgb(var(--border)/0.5)] hover:bg-[rgb(var(--border)/0.07)] focus:border-brand focus:bg-[rgb(var(--border)/0.09)]"
               />
-              <span className="shrink-0 text-sm font-semibold text-[color:var(--muted)]">
+              <span className="shrink-0 text-sm font-semibold text-(--muted)">
                 .{formato}
               </span>
             </div>
@@ -976,7 +976,7 @@ export default function ExportDialog() {
               <p className="mb-2 mt-3 text-sm font-medium">
                 {progreso >= 1 ? 'Listo' : `${PASOS_EXPORT[idxPaso]?.etiqueta ?? 'Exportando'}…`}{' '}
                 {progreso < 1 && (
-                  <span className="text-[color:var(--muted)]">{Math.round(barraMostrada * 100)}%</span>
+                  <span className="text-(--muted)">{Math.round(barraMostrada * 100)}%</span>
                 )}
               </p>
               <div className="h-3 overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
@@ -1007,7 +1007,7 @@ export default function ExportDialog() {
               className="flex shrink-0 flex-col rounded-xl p-3.5 sm:w-80"
               style={{ background: 'rgb(var(--border) / 0.06)' }}
             >
-              <h3 className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--muted)]">
+              <h3 className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-(--muted)">
                 Proceso
               </h3>
               <ol className="flex flex-col gap-2.5">
@@ -1025,21 +1025,21 @@ export default function ExportDialog() {
                             style={{ animation: 'export-spin 0.7s linear infinite' }}
                           />
                         ) : (
-                          <span className="block h-1.5 w-1.5 rounded-full bg-[color:var(--muted)] opacity-40" />
+                          <span className="block h-1.5 w-1.5 rounded-full bg-(--muted) opacity-40" />
                         )}
                       </span>
                       <span className="min-w-0">
                         <span
                           className={[
                             'block text-[12.5px] leading-tight',
-                            hecho || activo ? 'font-medium text-[color:var(--text)]' : 'text-[color:var(--muted)]',
+                            hecho || activo ? 'font-medium text-(--text)' : 'text-(--muted)',
                           ].join(' ')}
                         >
                           {paso.etiqueta}
                         </span>
                         {/* bajo el paso en curso se muestra el dato en vivo: el segundo y el cuadro */}
                         {activo && detalle && (
-                          <span className="mt-0.5 block truncate text-[11px] text-[color:var(--muted)]">
+                          <span className="mt-0.5 block truncate text-[11px] text-(--muted)">
                             {detalle}
                           </span>
                         )}
@@ -1069,7 +1069,7 @@ export default function ExportDialog() {
               {/* aviso para no perder el progreso: si se minimiza o se cambia de pestaña, el
                   navegador frena esta pestaña en segundo plano y la exportación se ralentiza o se
                   para hasta volver a ella. mejor dejarla a la vista */}
-              <p className="mt-3 text-[11px] leading-relaxed text-[color:var(--muted)]">
+              <p className="mt-3 text-[11px] leading-relaxed text-(--muted)">
                 Deja esta pestaña abierta y a la vista mientras se exporta. Si la minimizas o cambias
                 de pestaña, el navegador la frena y la exportación se detiene hasta que vuelvas.
               </p>
@@ -1112,7 +1112,7 @@ export default function ExportDialog() {
           </div>
           <div className="flex flex-col items-center gap-2">
             <h3 className="font-display text-[16px] font-bold">¡Tu video está listo!</h3>
-            <p className="text-[13px] leading-relaxed text-[color:var(--muted)]">
+            <p className="text-[13px] leading-relaxed text-(--muted)">
               Ya se armó el archivo y la descarga empezó sola. Si tu navegador no la mostró, guárdalo
               con el botón de abajo.
             </p>

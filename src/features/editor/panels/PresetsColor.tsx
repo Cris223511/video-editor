@@ -71,7 +71,7 @@ export default function PresetsColor({
               'shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors',
               c.id === categoria
                 ? 'bg-brand text-white'
-                : 'text-[color:var(--muted)] hover:bg-brand/10 hover:text-brand',
+                : 'text-(--muted) hover:bg-brand/10 hover:text-brand',
             ].join(' ')}
             style={c.id === categoria ? undefined : { background: 'rgb(var(--border) / 0.1)' }}
           >
@@ -82,7 +82,7 @@ export default function PresetsColor({
 
       {/* dos por fila en un panel estrecho y más columnas cuando se ensancha: la
           rejilla se llena sola con muestras de un ancho mínimo */}
-      <div className="grid gap-2 [grid-template-columns:repeat(auto-fill,minmax(104px,1fr))]">
+      <div className="grid gap-2 grid-cols-[repeat(auto-fill,minmax(104px,1fr))]">
         {actual.presets.map((p) => {
           const puesto = presetAplicado(tono, p)
           return (
@@ -111,7 +111,7 @@ export default function PresetsColor({
               <span
                 className={[
                   'truncate text-[10px] leading-tight transition-colors',
-                  puesto ? 'font-medium text-brand' : 'text-[color:var(--muted)]',
+                  puesto ? 'font-medium text-brand' : 'text-(--muted)',
                 ].join(' ')}
               >
                 {p.nombre}

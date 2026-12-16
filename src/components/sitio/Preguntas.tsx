@@ -115,7 +115,7 @@ export default function Preguntas() {
           <Acordeon.Content className="overflow-hidden data-[state=closed]:animate-acordeon-cerrar data-[state=open]:animate-acordeon-abrir">
             {/* el texto entra con un retraso pequeño respecto a la altura, así el
                 despliegue se siente en dos tiempos y no como un tirón */}
-            <p className="animate-[fundido-in_380ms_ease-out_both] px-4 pb-5 text-sm leading-relaxed text-[color:var(--muted)] sm:px-5">
+            <p className="animate-[fundido-in_380ms_ease-out_both] px-4 pb-5 text-sm leading-relaxed text-(--muted) sm:px-5">
               {f.r}
             </p>
           </Acordeon.Content>

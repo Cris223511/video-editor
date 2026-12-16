@@ -716,13 +716,13 @@ export default function Timeline({
             <button
               onClick={onOcultarMedios}
               aria-label={mediosVisibles ? 'Ocultar medios' : 'Mostrar medios'}
-              className="interactivo grid h-8 w-8 place-items-center rounded-lg text-[color:var(--muted)]"
+              className="interactivo grid h-8 w-8 place-items-center rounded-lg text-(--muted)"
             >
               <Icon name="pelicula" size={16} />
             </button>
           </Tooltip>
         )}
-        <span className="text-xs font-medium text-[color:var(--muted)]">
+        <span className="text-xs font-medium text-(--muted)">
           Línea de tiempo · {formatearDuracion(total)}
         </span>
         <div className="ml-auto flex items-center gap-1">
@@ -734,7 +734,7 @@ export default function Timeline({
             <button
               onClick={dividirEnCabezal}
               disabled={!puedeDividir}
-              className="interactivo grid h-8 w-8 place-items-center rounded-lg text-[color:var(--muted)] disabled:pointer-events-none disabled:opacity-40"
+              className="interactivo grid h-8 w-8 place-items-center rounded-lg text-(--muted) disabled:pointer-events-none disabled:opacity-40"
             >
               <Icon name="tijeras" size={17} />
             </button>
@@ -746,7 +746,7 @@ export default function Timeline({
                 congelarLayoutUnInstante()
                 ajustarZoomAlAncho()
               }}
-              className="interactivo grid h-8 w-8 place-items-center rounded-lg text-[color:var(--muted)]"
+              className="interactivo grid h-8 w-8 place-items-center rounded-lg text-(--muted)"
             >
               <UnfoldHorizontal size={18} />
             </button>
@@ -757,7 +757,7 @@ export default function Timeline({
                 congelarLayoutUnInstante()
                 aplicarZoom(1 / 1.3)
               }}
-              className="interactivo grid h-8 w-8 place-items-center rounded-lg text-[color:var(--muted)]"
+              className="interactivo grid h-8 w-8 place-items-center rounded-lg text-(--muted)"
             >
               <Icon name="zoomMenos" size={18} />
             </button>
@@ -768,7 +768,7 @@ export default function Timeline({
                 congelarLayoutUnInstante()
                 aplicarZoom(1.3)
               }}
-              className="interactivo grid h-8 w-8 place-items-center rounded-lg text-[color:var(--muted)]"
+              className="interactivo grid h-8 w-8 place-items-center rounded-lg text-(--muted)"
             >
               <Icon name="zoomMas" size={18} />
             </button>
@@ -952,7 +952,7 @@ export default function Timeline({
                       }}
                     >
                       {vacio && (
-                        <div className="flex h-full items-center gap-2.5 px-6 text-xs text-[color:var(--muted)]">
+                        <div className="flex h-full items-center gap-2.5 px-6 text-xs text-(--muted)">
                           <Icon name="subir" size={14} />
                           <span className="leading-relaxed">
                             Arrastra un video desde el panel de medios hasta aquí.
@@ -1078,7 +1078,7 @@ export default function Timeline({
                       }}
                     >
                       {filaVacia && (
-                        <div className="pointer-events-none flex h-full items-center gap-2 px-3 text-[11px] text-[color:var(--muted)]">
+                        <div className="pointer-events-none flex h-full items-center gap-2 px-3 text-[11px] text-(--muted)">
                           <Icon name="texto" size={13} />
                           <span>Añadir texto</span>
                         </div>
@@ -1147,7 +1147,7 @@ export default function Timeline({
                       {filaVacia ? (
                         <>
                           {/* rótulo a la izquierda, limpio */}
-                          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 flex items-center gap-2 px-3 text-[11px] text-[color:var(--muted)]">
+                          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 flex items-center gap-2 px-3 text-[11px] text-(--muted)">
                             <Icon name="musica" size={13} />
                             <span>Añadir audio</span>
                           </div>

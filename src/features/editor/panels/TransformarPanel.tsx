@@ -44,7 +44,7 @@ function Boton({
         'flex flex-col items-center justify-center gap-1.5 rounded-xl border py-3 text-[11px] font-medium transition-colors',
         activo
           ? 'border-brand bg-brand/10 text-brand'
-          : 'border-black/10 text-[color:var(--muted)] hover:border-brand hover:text-brand dark:border-white/10',
+          : 'border-black/10 text-(--muted) hover:border-brand hover:text-brand dark:border-white/10',
       ].join(' ')}
     >
       {icono}
@@ -193,7 +193,7 @@ function Contenido({
   const tocado = espejoH || espejoV || anguloMostrado(rotacion ?? 0) !== 0
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-[13px] leading-relaxed text-[color:var(--muted)]">
+      <p className="text-[13px] leading-relaxed text-(--muted)">
         {titulo}. Gira y voltea sin salir de aquí; lo que veas en el visor es lo que saldrá al
         exportar.
       </p>
@@ -254,7 +254,7 @@ function Contenido({
 
       {onTraerFrente && onEnviarAtras && (
         <div className="flex flex-col gap-2">
-          <p className="text-[11px] text-[color:var(--muted)]">
+          <p className="text-[11px] text-(--muted)">
             Cuando dos elementos se pisan, decide cuál queda encima.
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -267,7 +267,7 @@ function Contenido({
       {tocado && (
         <button
           onClick={onReiniciar}
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-black/10 py-2 text-sm font-medium text-[color:var(--muted)] transition-colors hover:border-brand hover:text-brand dark:border-white/10"
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-black/10 py-2 text-sm font-medium text-(--muted) transition-colors hover:border-brand hover:text-brand dark:border-white/10"
         >
           <Undo2 size={15} /> Restablecer
         </button>

@@ -7,7 +7,7 @@ const MARCA = 'Video Editor'
 function Marca() {
   return (
     <span className="font-display font-bold">
-      <span className="text-[color:var(--text)]">Video </span>
+      <span className="text-(--text)">Video </span>
       <span className="text-brand">Editor</span>
     </span>
   )
@@ -33,7 +33,7 @@ export default function Enriquecido({ texto }: { texto: string }) {
       {partes.map((parte, i) => (
         <Fragment key={i}>
           {i % 2 === 1 ? (
-            <strong className="font-semibold text-[color:var(--text)]">{conMarca(parte)}</strong>
+            <strong className="font-semibold text-(--text)">{conMarca(parte)}</strong>
           ) : (
             conMarca(parte)
           )}

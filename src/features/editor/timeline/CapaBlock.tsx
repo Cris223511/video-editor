@@ -397,7 +397,7 @@ export default function CapaBlock({ capa, pxPorSegundo, puntos }: Props) {
           />
           {/* el rótulo va en el color del tema (oscuro en claro, claro en oscuro),
               porque en blanco no se leía sobre el ámbar claro */}
-          <span className="pointer-events-none relative truncate text-[10px] font-medium text-[color:var(--text)]">
+          <span className="pointer-events-none relative truncate text-[10px] font-medium text-(--text)">
             {etiqueta}
           </span>
         </>

@@ -55,7 +55,7 @@ export default function ImagePanel() {
       <input ref={input} type="file" accept="image/*" hidden onChange={(e) => alElegir(e.target.files)} />
 
       {!capa ? (
-        <p className="text-sm leading-relaxed text-[color:var(--muted)]">
+        <p className="text-sm leading-relaxed text-(--muted)">
           Sube una imagen o un logo para colocarlo sobre el video. Podrás moverlo y redimensionarlo en
           el visor, y decidir en la línea de tiempo de qué segundo a qué segundo aparece.
         </p>
@@ -82,7 +82,7 @@ export default function ImagePanel() {
           {capa.altoRel !== undefined && (
             <button
               onClick={() => actualizarCapa(capa.id, { altoRel: undefined })}
-              className="interactivo w-full rounded-lg px-3 py-2 text-xs font-medium text-[color:var(--muted)]"
+              className="interactivo w-full rounded-lg px-3 py-2 text-xs font-medium text-(--muted)"
             >
               Devolver la proporción original
             </button>

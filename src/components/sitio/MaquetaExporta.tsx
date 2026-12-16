@@ -64,7 +64,7 @@ export default function MaquetaExporta() {
     >
       <div>
         <div className="mb-3 flex items-baseline justify-between gap-3">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--muted)]">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-(--muted)">
             {listo ? 'Archivo terminado' : 'Exportando'}
           </p>
           <p className="font-mono text-[11px] font-medium text-brand">{porcentaje}%</p>
@@ -115,7 +115,7 @@ export default function MaquetaExporta() {
           }}
         >
           <span className="truncate font-mono text-[11px]">video_final.mp4</span>
-          <span className="shrink-0 font-mono text-[10px] text-[color:var(--muted)]">
+          <span className="shrink-0 font-mono text-[10px] text-(--muted)">
             48 MB · 0:32
           </span>
         </div>
