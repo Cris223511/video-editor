@@ -4,6 +4,19 @@ Este documento recoge los cambios importantes de Video Editor, de la versión m�
 
 El formato sigue la convención de [Keep a Changelog](https://keepachangelog.com/es/) y el versionado es [semántico](https://semver.org/lang/es/). El primer número marca los cambios mayores, el segundo las funciones nuevas y el tercero las correcciones.
 
+## 2.52.0 (2026-12-16)
+
+Versión de orden interno. El editor se ve y se comporta igual, y lo que cambia es la base sobre la que se sigue construyendo.
+
+- **Dependencias al día.** La aplicación pasa a React 19, Vite 8, Tailwind CSS 4 y TypeScript 7. El tema se declara con `@theme` en el CSS y la configuración de Tailwind en JavaScript desaparece, igual que PostCSS y Autoprefixer.
+- **Código dividido por responsabilidad.** El estado del editor pasa de un solo archivo de unas 4000 líneas a 17 slices con su historial. La vista previa, la línea de tiempo, los bloques de clip y las demostraciones del sitio se reparten en módulos pequeños que se leen por separado.
+- **Archivos y carpetas en inglés.** Se renombran 168 archivos y las carpetas del código, con los imports reescritos y el historial de git conservado. Los nombres de funciones, componentes y tipos no cambian.
+- **Pruebas automáticas.** Se suman 183 pruebas con Vitest que fijan el comportamiento actual de las validaciones, los formatos, las transiciones y todo el estado del editor, para poder refactorizar sin romper nada.
+- **Integración continua.** Cada cambio comprueba los tipos, ejecuta las pruebas y construye el proyecto en GitHub Actions.
+- **Despliegue endurecido.** Cabeceras de seguridad y de caché en Vercel, con los archivos con hash servidos como inmutables y la portada siempre al día.
+- **Presentación del repositorio.** Logo en `assets/logo`, capturas nuevas hechas con películas abiertas de la Blender Foundation, favicon, imagen para redes sociales, `robots.txt`, `sitemap.xml` y datos estructurados en la portada.
+- **Guion largo retirado** de los textos de la interfaz.
+
 ## 2.51.0 (2026-10-10)
 
 - **El video entra con la orientación del archivo.** La exportación rápida ahora aplica la rotación que

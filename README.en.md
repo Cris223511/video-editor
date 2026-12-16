@@ -16,10 +16,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Cris223511/video-editor/actions/workflows/ci.yml"><img src="https://github.com/Cris223511/video-editor/actions/workflows/ci.yml/badge.svg" alt="continuous integration status"></a>
   <a href="https://github.com/Cris223511/video-editor/releases/latest"><img src="https://img.shields.io/github/v/release/Cris223511/video-editor?label=release&color=1861ff" alt="latest release"></a>
-  <img src="https://img.shields.io/badge/React-18-1861ff" alt="react 18">
-  <img src="https://img.shields.io/badge/TypeScript-5-1861ff" alt="typescript 5">
-  <img src="https://img.shields.io/badge/Vite-5-1861ff" alt="vite 5">
+  <img src="https://img.shields.io/badge/React-19-1861ff" alt="react 19">
+  <img src="https://img.shields.io/badge/TypeScript-7-1861ff" alt="typescript 7">
+  <img src="https://img.shields.io/badge/Vite-8-1861ff" alt="vite 8">
+  <img src="https://img.shields.io/badge/Tailwind-4-1861ff" alt="tailwind 4">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
 </p>
 
@@ -27,13 +29,25 @@
 
 ## Live demo
 
-Video Editor runs **right in the browser**, with nothing to install:
+Video Editor runs directly in the browser. It needs no installation or account, and it is free.
 
-| Version | Link | Status |
-| ------- | ---- | ------ |
-| 2.0.0 | **[video-editor-plus.vercel.app](https://video-editor-plus.vercel.app)** | Available |
+**[video-editor-plus.vercel.app](https://video-editor-plus.vercel.app)**
 
-> Open it and start editing, no account or download needed. What changed in each version is in the [changelog](CHANGELOG.md).
+Open it, drag in a video and start editing. What changed in each version is in the [changelog](CHANGELOG.md).
+
+<p align="center">
+  <img src="assets/screenshots/inicio.png" alt="Video Editor home screen" width="49%">
+  <img src="assets/screenshots/importar.png" alt="media import screen" width="49%">
+</p>
+<p align="center">
+  <img src="assets/screenshots/editor.png" alt="editor with the timeline and the viewer" width="49%">
+  <img src="assets/screenshots/transiciones.png" alt="transitions panel applied between two clips" width="49%">
+</p>
+<p align="center">
+  <img src="assets/screenshots/exportar.png" alt="export dialog" width="49%">
+</p>
+
+The screenshots use fragments of the open movies *Sintel* and *Big Buck Bunny*, by the Blender Foundation, under a CC BY license.
 
 ## How it works
 
@@ -188,7 +202,7 @@ A recent desktop browser based on Chromium or Firefox. There is nothing to insta
 
 ## Running locally
 
-You only need **Node.js 18** or later.
+You only need **Node.js 22** or later.
 
 ```
 npm install
@@ -204,14 +218,15 @@ Vite serves the application at `http://localhost:5173`.
 | `npm run dev` | Development server with hot reload. |
 | `npm run build` | Type-checks and builds the production version into `dist`. |
 | `npm run preview` | Serves the build result locally. |
+| `npm test` | Runs the tests with Vitest. |
 
 ## Technology
 
 | Component | Tool | What it is used for |
 | --------- | ---- | ------------------- |
-| Interface | [React 18](https://react.dev/) and [TypeScript 5](https://www.typescriptlang.org/) | The application and its components, strictly typed |
-| Bundling | [Vite 5](https://vite.dev/) | Development server and production build |
-| Styles | [Tailwind CSS](https://tailwindcss.com/) | The design and the light or dark theme |
+| Interface | [React 19](https://react.dev/) and [TypeScript 7](https://www.typescriptlang.org/) | The application and its components, strictly typed |
+| Bundling | [Vite 8](https://vite.dev/) | Development server and production build |
+| Styles | [Tailwind CSS 4](https://tailwindcss.com/) | The design and the light or dark theme |
 | State | [Zustand](https://zustand-demo.pmnd.rs/) | The project, editor, theme and view state |
 | Routing | [React Router](https://reactrouter.com/) | One address per view, reloadable and shareable |
 | Animation | [Framer Motion](https://www.framer.com/motion/) and [Lenis](https://lenis.darkroom.engineering/) | Interface transitions and the site's smooth scrolling |
@@ -220,6 +235,7 @@ Vite serves the application at `http://localhost:5173`.
 | Typefaces | Inter and Plus Jakarta Sans | Served from the package itself, never requested from third parties |
 | Export | Canvas, Web Audio and MediaRecorder | Video render and recording, all in the browser |
 | Storage | IndexedDB | Saved projects with their media |
+| Tests | [Vitest](https://vitest.dev/) | The engine logic and the state behavior |
 
 The editing engine (validation, media analysis, color, transitions, compositor and export) lives in `src/lib`, **separate from the interface** in `src/components` and `src/features`, so the logic does not depend on React.
 
@@ -228,15 +244,18 @@ The editing engine (validation, media analysis, color, transitions, compositor a
 ```
 video-editor/
 ├── index.html
-├── vite.config.ts            COOP/COEP headers in case WebCodecs is used later
-├── vercel.json               the same headers in production
-├── tailwind.config.js
+├── vite.config.ts            vite, vitest and the COOP/COEP headers for ffmpeg.wasm
+├── vercel.json               security and cache headers in production
+├── .github/workflows/        continuous integration (types, tests and build)
+├── assets/                   logo and README screenshots
+├── public/                   favicon, social image, robots.txt and sitemap.xml
+├── tests/                    vitest tests (logic, formats, transitions and store)
 └── src/
     ├── main.tsx              entry point
-    ├── App.tsx               root of the application
-    ├── rutas.tsx             router and the address of each view
-    ├── rutasDef.ts           the addresses in a single place
-    ├── index.css             theme tokens and base styles
+    ├── App.tsx               application root
+    ├── routes.tsx            router and the address of each view
+    ├── routePaths.ts         the addresses in one place
+    ├── index.css             theme tokens (@theme) and base styles
     ├── config/               version, limits and accepted formats
     ├── types/                domain types (media, layers, audio, frame, time)
     ├── lib/                  engine with no react dependency
@@ -244,23 +263,28 @@ video-editor/
     │   ├── media/            video analysis and thumbnails
     │   ├── layers/           layers, motion, geometry and guides
     │   ├── color/            wheels, curves and tone adjustments
-    │   ├── transiciones/     catalog, engine and painting
-    │   ├── audio/            gain per region
+    │   ├── effects/          effects and looks
+    │   ├── impacts/          visual impacts
+    │   ├── frames/           frames
+    │   ├── transitions/      catalog, engine and painting
+    │   ├── audio/            gain per strip
     │   ├── timeline/         timeline calculations
-    │   ├── proyecto/         storage, packaging and session
+    │   ├── project/          storage, packaging and session
     │   ├── export/           compositor and export
-    │   ├── scroll/           the site's smooth scrolling
+    │   ├── scroll/           smooth scrolling for the site
+    │   ├── ui/               interaction helpers
     │   └── format/           formatting helpers
-    ├── store/                global state (theme, project, editor, view)
+    ├── store/                global state (theme, project, view and editor)
+    │   └── editor/           the editor split into slices with its history
     ├── components/
     │   ├── ui/               icons, notices, controls, wheels and curves
-    │   ├── sitio/            pieces and demos for the presentation site
+    │   ├── site/             pieces and demos of the presentation site
     │   └── layout/           top bar, navigation and footer
+    ├── pages/                home, manual, legal pages and not found page
     └── features/
-        ├── sitio/            home page, manual, legal pages and not found
         ├── import/           import screen
-        ├── proyectos/        listing and details of saved projects
-        └── editor/           preview, panels, timeline and export
+        ├── projects/         list and detail of the saved projects
+        └── editor/           viewer, panels, timeline and export
 ```
 
 ## Privacy

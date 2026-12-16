@@ -16,10 +16,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Cris223511/video-editor/actions/workflows/ci.yml"><img src="https://github.com/Cris223511/video-editor/actions/workflows/ci.yml/badge.svg" alt="estado de la integración continua"></a>
   <a href="https://github.com/Cris223511/video-editor/releases/latest"><img src="https://img.shields.io/github/v/release/Cris223511/video-editor?label=versi%C3%B3n&color=1861ff" alt="última versión"></a>
-  <img src="https://img.shields.io/badge/React-18-1861ff" alt="react 18">
-  <img src="https://img.shields.io/badge/TypeScript-5-1861ff" alt="typescript 5">
-  <img src="https://img.shields.io/badge/Vite-5-1861ff" alt="vite 5">
+  <img src="https://img.shields.io/badge/React-19-1861ff" alt="react 19">
+  <img src="https://img.shields.io/badge/TypeScript-7-1861ff" alt="typescript 7">
+  <img src="https://img.shields.io/badge/Vite-8-1861ff" alt="vite 8">
+  <img src="https://img.shields.io/badge/Tailwind-4-1861ff" alt="tailwind 4">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-green" alt="licencia MIT"></a>
 </p>
 
@@ -32,6 +34,20 @@ Video Editor se usa directamente en el navegador, sin instalar nada ni crear una
 **[video-editor-plus.vercel.app](https://video-editor-plus.vercel.app)**
 
 Ábrelo, arrastra un video y empieza a editar. Los cambios de cada versión están en el [historial de cambios](CHANGELOG.md).
+
+<p align="center">
+  <img src="assets/screenshots/inicio.png" alt="pantalla de inicio de Video Editor" width="49%">
+  <img src="assets/screenshots/importar.png" alt="pantalla de importación de medios" width="49%">
+</p>
+<p align="center">
+  <img src="assets/screenshots/editor.png" alt="editor con la línea de tiempo y el visor" width="49%">
+  <img src="assets/screenshots/transiciones.png" alt="panel de transiciones aplicado entre dos clips" width="49%">
+</p>
+<p align="center">
+  <img src="assets/screenshots/exportar.png" alt="ventana de exportación" width="49%">
+</p>
+
+Las capturas usan fragmentos de las películas abiertas *Sintel* y *Big Buck Bunny*, de la Blender Foundation, bajo licencia CC BY.
 
 ## Cómo funciona
 
@@ -200,7 +216,7 @@ Un navegador de escritorio reciente basado en Chromium o en Firefox. No hace fal
 
 ## Ejecutar en local
 
-Solo hace falta **Node.js 18** o superior.
+Solo hace falta **Node.js 22** o superior.
 
 ```
 npm install
@@ -216,14 +232,15 @@ Vite levanta la aplicación en `http://localhost:5173`.
 | `npm run dev` | Servidor de desarrollo con recarga en caliente. |
 | `npm run build` | Comprueba los tipos y genera la versión de producción en `dist`. |
 | `npm run preview` | Sirve en local el resultado del build. |
+| `npm test` | Ejecuta las pruebas con Vitest. |
 
 ## Tecnologías
 
 | Componente | Herramienta | Para qué se usa |
 | ---------- | ----------- | --------------- |
-| Interfaz | [React 18](https://react.dev/) y [TypeScript 5](https://www.typescriptlang.org/) | La aplicación y sus componentes, con tipado estricto |
-| Empaquetado | [Vite 5](https://vite.dev/) | Servidor de desarrollo y build de producción |
-| Estilos | [Tailwind CSS](https://tailwindcss.com/) | El diseño y el tema claro u oscuro |
+| Interfaz | [React 19](https://react.dev/) y [TypeScript 7](https://www.typescriptlang.org/) | La aplicación y sus componentes, con tipado estricto |
+| Empaquetado | [Vite 8](https://vite.dev/) | Servidor de desarrollo y build de producción |
+| Estilos | [Tailwind CSS 4](https://tailwindcss.com/) | El diseño y el tema claro u oscuro |
 | Estado | [Zustand](https://zustand-demo.pmnd.rs/) | El estado del proyecto, el editor, el tema y la vista |
 | Navegación | [React Router](https://reactrouter.com/) | Una dirección por vista, recargable y compartible |
 | Animación | [Framer Motion](https://www.framer.com/motion/) y [Lenis](https://lenis.darkroom.engineering/) | Las transiciones de la interfaz y el desplazamiento suave del sitio |
@@ -232,6 +249,7 @@ Vite levanta la aplicación en `http://localhost:5173`.
 | Tipografías | Inter y Plus Jakarta Sans | Servidas desde el propio paquete, sin pedirlas a terceros |
 | Exportación | Canvas, Web Audio y MediaRecorder | Render y grabación del video, todo en el navegador |
 | Almacenamiento | IndexedDB | Los proyectos guardados con sus medios |
+| Pruebas | [Vitest](https://vitest.dev/) | La lógica del motor y el comportamiento del estado |
 
 El motor de edición (validación, análisis de medios, color, transiciones, compositor y exportación) vive en `src/lib`, **separado de la interfaz** de `src/components` y `src/features`, para que la lógica no dependa de React.
 
@@ -240,15 +258,18 @@ El motor de edición (validación, análisis de medios, color, transiciones, com
 ```
 video-editor/
 ├── index.html
-├── vite.config.ts            cabeceras COOP/COEP por si más adelante se usa WebCodecs
-├── vercel.json               las mismas cabeceras en producción
-├── tailwind.config.js
+├── vite.config.ts            vite, vitest y las cabeceras COOP/COEP para ffmpeg.wasm
+├── vercel.json               cabeceras de seguridad y caché en producción
+├── .github/workflows/        integración continua (tipos, pruebas y build)
+├── assets/                   logo y capturas del README
+├── public/                   favicon, imagen para redes, robots.txt y sitemap.xml
+├── tests/                    pruebas de vitest (lógica, formatos, transiciones y store)
 └── src/
     ├── main.tsx              punto de entrada
     ├── App.tsx               raíz de la aplicación
-    ├── rutas.tsx             enrutador y direcciones de cada vista
-    ├── rutasDef.ts           las direcciones en un solo sitio
-    ├── index.css             tokens del tema y estilos base
+    ├── routes.tsx            enrutador y direcciones de cada vista
+    ├── routePaths.ts         las direcciones en un solo sitio
+    ├── index.css             tokens del tema (@theme) y estilos base
     ├── config/               versión, límites y formatos aceptados
     ├── types/                tipos del dominio (medios, capas, audio, marco, tiempo)
     ├── lib/                  motor sin dependencia de react
@@ -256,22 +277,27 @@ video-editor/
     │   ├── media/            análisis de video y miniaturas
     │   ├── layers/           capas, movimiento, geometría y guías
     │   ├── color/            ruedas, curvas y ajustes de tono
-    │   ├── transiciones/     catálogo, motor y pintado
+    │   ├── effects/          efectos y looks
+    │   ├── impacts/          impactos visuales
+    │   ├── frames/           marcos
+    │   ├── transitions/      catálogo, motor y pintado
     │   ├── audio/            ganancia por franjas
     │   ├── timeline/         cálculos de la línea de tiempo
-    │   ├── proyecto/         almacén, empaquetado y sesión
+    │   ├── project/          almacén, empaquetado y sesión
     │   ├── export/           compositor y exportación
     │   ├── scroll/           desplazamiento suave del sitio
+    │   ├── ui/               utilidades de interacción
     │   └── format/           utilidades de formato
-    ├── store/                estado global (tema, proyecto, editor, vista)
+    ├── store/                estado global (tema, proyecto, vista y editor)
+    │   └── editor/           el editor dividido en slices con su historial
     ├── components/
     │   ├── ui/               iconos, avisos, controles, ruedas y curvas
-    │   ├── sitio/            piezas y demostraciones de la presentación
+    │   ├── site/             piezas y demostraciones de la presentación
     │   └── layout/           barra superior, navegación y pie
+    ├── pages/                portada, manual, legales y página no encontrada
     └── features/
-        ├── sitio/            portada, manual, legales y página no encontrada
         ├── import/           pantalla de importación
-        ├── proyectos/        listado y ficha de los proyectos guardados
+        ├── projects/         listado y ficha de los proyectos guardados
         └── editor/           visor, paneles, línea de tiempo y exportación
 ```
 
