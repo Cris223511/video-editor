@@ -23,3 +23,6 @@ desktop.ini
 .idea
 .vscode/*
 !.vscode/extensions.json
+
+# videos de prueba, pesan decenas de megas y no se versionan
+/pruebas
