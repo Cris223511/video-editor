@@ -1,7 +1,7 @@
 import { Track, EfectoClip } from '../../types/timeline'
 import { MediaAsset } from '../../types/media'
 import { ClipAudio } from '../../types/audio'
-import { tonoNeutro } from '../../lib/color/tono'
+import { tonoNeutro } from '../../lib/color/tone'
 import { crearCapaImagen } from '../../lib/layers/defaults'
 import { duracionTotal } from '../../lib/timeline/clips'
 import { MAX_PISTAS, MAX_NIVELES, ALTO_PISTA_BASE } from './constants'

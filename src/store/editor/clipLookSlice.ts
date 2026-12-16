@@ -1,8 +1,8 @@
 import { AjusteTono, Encuadre } from '../../types/timeline'
-import { claveEfecto } from '../../lib/efectos/catalogo'
-import type { Look } from '../../lib/efectos/looks'
-import { tonoNeutro } from '../../lib/color/tono'
-import { giradoUnCuarto } from '../../lib/timeline/encuadre'
+import { claveEfecto } from '../../lib/effects/catalog'
+import type { Look } from '../../lib/effects/looks'
+import { tonoNeutro } from '../../lib/color/tone'
+import { giradoUnCuarto } from '../../lib/timeline/framing'
 import { clipsObjetivo } from './helpers'
 import { Ajustar } from './types'
 

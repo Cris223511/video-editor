@@ -2,8 +2,8 @@
 // así se puede razonar aparte del resto del render
 
 import { Clip } from '../../../types/timeline'
-import { anterior, CruceCentrado } from '../../../lib/transiciones/pintar'
-import { buscarTransicion } from '../../../lib/transiciones/catalogo'
+import { anterior, CruceCentrado } from '../../../lib/transitions/paint'
+import { buscarTransicion } from '../../../lib/transitions/catalog'
 import { esDisolucion } from './transitionKinds'
 
   // opacidad de cada video teniendo en cuenta las transiciones: el clip activo

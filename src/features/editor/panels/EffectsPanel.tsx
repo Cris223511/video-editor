@@ -1,17 +1,17 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useClickFuera } from '../../../lib/ui/useClickFuera'
+import { useClickFuera } from '../../../lib/ui/useClickOutside'
 import { ChevronUp, ChevronDown } from 'lucide-react'
-import SinSeleccion from '../../../components/ui/SinSeleccion'
+import SinSeleccion from '../../../components/ui/NoSelection'
 import Icon from '../../../components/ui/Icon'
 import Tooltip from '../../../components/ui/Tooltip'
-import MuestraVideo from '../../../components/ui/MuestraVideo'
+import MuestraVideo from '../../../components/ui/VideoSample'
 import { useEditorStore } from '../../../store/useEditorStore'
 import { Campo, Deslizador, Segmentado } from '../../../components/ui/Controls'
 import { useProjectStore } from '../../../store/useProjectStore'
-import { useFrameEnTiempo } from '../../../lib/media/useFrameEnTiempo'
+import { useFrameEnTiempo } from '../../../lib/media/useFrameAtTime'
 import { EfectoClip } from '../../../types/timeline'
-import { imagenArrastreReducida } from '../../../lib/ui/arrastre'
+import { imagenArrastreReducida } from '../../../lib/ui/drag'
 import { useToast } from '../../../components/ui/ToastProvider'
 import {
   CATEGORIAS_EFECTO,
@@ -21,7 +21,7 @@ import {
   claveCatalogo,
   crearEfecto,
   TIPO_EFECTO,
-} from '../../../lib/efectos/catalogo'
+} from '../../../lib/effects/catalog'
 
 // dato que viaja al arrastrar una fila para reordenarla. es distinto del que usa el
 // catálogo (TIPO_EFECTO), así que soltar una fila sobre otra reordena, y soltar una

@@ -4,7 +4,7 @@
 import { PointerEvent as ReactPointerEvent } from 'react'
 import { Clip } from '../../../../types/timeline'
 import { useEditorStore } from '../../../../store/useEditorStore'
-import { imantarBorde, UMBRAL_IMAN_PX } from '../../../../lib/timeline/imantar'
+import { imantarBorde, UMBRAL_IMAN_PX } from '../../../../lib/timeline/snapping'
 
 interface Opciones {
   clip: Clip

@@ -4,7 +4,7 @@
 import { RefObject, useEffect } from 'react'
 import { clipEnTiempo } from '../../../lib/timeline/clips'
 import { Clip } from '../../../types/timeline'
-import { cruceCentradoEn } from '../../../lib/transiciones/pintar'
+import { cruceCentradoEn } from '../../../lib/transitions/paint'
 
 export function usePausedFrameSync({
   reproduciendo,

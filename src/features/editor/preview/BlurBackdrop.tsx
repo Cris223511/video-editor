@@ -4,7 +4,7 @@
 import { RefObject } from 'react'
 import { MediaAsset } from '../../../types/media'
 import { Clip } from '../../../types/timeline'
-import { CruceCentrado } from '../../../lib/transiciones/pintar'
+import { CruceCentrado } from '../../../lib/transitions/paint'
 
 interface Props {
   fondo: string

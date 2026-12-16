@@ -2,7 +2,7 @@
 // los mismos callbacks de selección y ajuste, y dejarlos aquí evita repetirlos dentro del dibujo
 import { Clip } from '../../../../types/timeline'
 import { useEditorStore } from '../../../../store/useEditorStore'
-import FundidoAudioBlock from '../FundidoAudioBlock'
+import FundidoAudioBlock from '../AudioFadeBlock'
 
 interface Props {
   clip: Clip

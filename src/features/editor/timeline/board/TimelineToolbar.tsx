@@ -4,7 +4,7 @@
 import { UnfoldHorizontal } from 'lucide-react'
 import Icon from '../../../../components/ui/Icon'
 import Tooltip from '../../../../components/ui/Tooltip'
-import BarraGlobales from '../../BarraGlobales'
+import BarraGlobales from '../../GlobalsBar'
 import { useEditorStore } from '../../../../store/useEditorStore'
 import { formatearDuracion } from '../../../../lib/format/duracion'
 

@@ -1,4 +1,4 @@
-import { Tira } from '../../../lib/media/fotogramas'
+import { Tira } from '../../../lib/media/frames'
 
 // dibuja la tira de fotogramas dentro de un clip, alineada al tiempo real.
 //

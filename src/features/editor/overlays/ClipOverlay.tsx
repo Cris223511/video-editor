@@ -2,13 +2,13 @@ import { PointerEvent as ReactPointerEvent, useEffect, useMemo, useRef, useState
 import { useEditorStore } from '../../../store/useEditorStore'
 import { useProjectStore } from '../../../store/useProjectStore'
 import { rectContenido } from '../../../lib/layers/rect'
-import { rectClip, encuadreDe } from '../../../lib/timeline/encuadre'
+import { rectClip, encuadreDe } from '../../../lib/timeline/framing'
 import { clipEnTiempo } from '../../../lib/timeline/clips'
 import { Ancla, redimensionar, aMarcoLocal, aMarcoLienzo, envolventeGirada } from '../../../lib/layers/resize'
-import { Guia, imantar, imanesPorEje, imantarRedimension } from '../../../lib/layers/guias'
-import { hayRecorte } from '../../../lib/layers/recorteMascara'
-import Tiradores from './Tiradores'
-import ManijaGiro, { anguloGiro } from './ManijaGiro'
+import { Guia, imantar, imanesPorEje, imantarRedimension } from '../../../lib/layers/guides'
+import { hayRecorte } from '../../../lib/layers/cropMask'
+import Tiradores from './Handles'
+import ManijaGiro, { anguloGiro } from './RotateHandle'
 
 // caja de selección del clip activo sobre el visor. arrastrando el cuerpo se
 // recoloca el video dentro del lienzo, y por los tiradores se agranda o achica

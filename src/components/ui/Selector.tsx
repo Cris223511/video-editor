@@ -1,6 +1,6 @@
 import { CSSProperties, ReactNode, useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
-import { cristal } from '../sitio/cristal'
+import { cristal } from '../site/glass'
 
 interface Opcion {
   valor: string

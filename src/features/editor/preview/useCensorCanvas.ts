@@ -4,7 +4,7 @@
 import { RefObject, useEffect } from 'react'
 import { useEditorStore } from '../../../store/useEditorStore'
 import { clipEnTiempo, duracionProyecto, resolverSolapes } from '../../../lib/timeline/clips'
-import { encuadreDe, rectClip } from '../../../lib/timeline/encuadre'
+import { encuadreDe, rectClip } from '../../../lib/timeline/framing'
 import { rectContenido } from '../../../lib/layers/rect'
 import { posicionCapa } from '../../../lib/layers/motion'
 import { CapaCensura } from '../../../types/layers'

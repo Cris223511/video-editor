@@ -1,7 +1,7 @@
 // criterios que clasifican una transición según cómo se pinta. los comparten el visor, la opacidad de
 // los clips y los lienzos de dibujo, así que viven en un módulo propio en vez de repetirse
 
-import { buscarTransicion } from '../../../lib/transiciones/catalogo'
+import { buscarTransicion } from '../../../lib/transitions/catalog'
 
 // una disolución (técnica de opacidad) se centra en el corte y se pinta con la opacidad de
 // los propios elementos del DOM. las demás transiciones entre dos clips, tanto las geométricas

@@ -4,10 +4,10 @@
 import { useState } from 'react'
 import { Clip } from '../../../../types/timeline'
 import { useEditorStore } from '../../../../store/useEditorStore'
-import { TIPO_TRANSICION } from '../../GaleriaTransiciones'
-import { anterior, posterior } from '../../../../lib/transiciones/pintar'
-import { TIPO_EFECTO, crearEfecto } from '../../../../lib/efectos/catalogo'
-import { TIPO_IMPACTO } from '../../../../lib/impactos/catalogo'
+import { TIPO_TRANSICION } from '../../TransitionGallery'
+import { anterior, posterior } from '../../../../lib/transitions/paint'
+import { TIPO_EFECTO, crearEfecto } from '../../../../lib/effects/catalog'
+import { TIPO_IMPACTO } from '../../../../lib/impacts/catalog'
 import { TipoImpacto } from '../../../../types/impacto'
 
 interface Opciones {

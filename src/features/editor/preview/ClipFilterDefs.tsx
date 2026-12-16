@@ -3,11 +3,11 @@
 
 import { createElement, Fragment, ReactElement } from 'react'
 import { Clip } from '../../../types/timeline'
-import { matrizTono, usaMatriz, usaNitidez, nodosNitidez, tablasColor, hayEfectoFiltro, stdDeviationsDesenfoque } from '../../../lib/color/tono'
-import { paramsNB, nodosFiltroNB, NodoFiltro } from '../../../lib/efectos/nitidezBrillo'
-import { paramsGoPro, nodosFiltroGoPro } from '../../../lib/efectos/goPro'
-import { paramsCromatico, nodosFiltroCromatico } from '../../../lib/efectos/cromatico'
-import { mezclarTono, mezclarEfectos, mixEntradaEfecto } from '../../../lib/color/mezcla'
+import { matrizTono, usaMatriz, usaNitidez, nodosNitidez, tablasColor, hayEfectoFiltro, stdDeviationsDesenfoque } from '../../../lib/color/tone'
+import { paramsNB, nodosFiltroNB, NodoFiltro } from '../../../lib/effects/sharpGlow'
+import { paramsGoPro, nodosFiltroGoPro } from '../../../lib/effects/gopro'
+import { paramsCromatico, nodosFiltroCromatico } from '../../../lib/effects/chromatic'
+import { mezclarTono, mezclarEfectos, mixEntradaEfecto } from '../../../lib/color/blend'
 
 // pinta un nodo del filtro de nitidez y brillo (y sus hijos) como elemento svg.
 // la receta viene en datos desde el helper, la misma que usa la exportación, así

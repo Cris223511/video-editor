@@ -4,10 +4,10 @@
 import { RefObject, useEffect, useRef } from 'react'
 import { useEditorStore } from '../../../store/useEditorStore'
 import { clipEnTiempo, resolverSolapes } from '../../../lib/timeline/clips'
-import { encuadreDe, rectClip } from '../../../lib/timeline/encuadre'
+import { encuadreDe, rectClip } from '../../../lib/timeline/framing'
 import { rectContenido } from '../../../lib/layers/rect'
-import { dibujarContorno, dibujarLineas3d, dibujarRayos, crearLienzosContorno, LienzosContorno } from '../../../lib/impactos/contorno'
-import { dibujarManchas } from '../../../lib/impactos/manchas'
+import { dibujarContorno, dibujarLineas3d, dibujarRayos, crearLienzosContorno, LienzosContorno } from '../../../lib/impacts/outline'
+import { dibujarManchas } from '../../../lib/impacts/blobs'
 
 export function useOutlineCanvas(
   hayContorno: boolean,

@@ -3,9 +3,9 @@
 
 import { Clip } from '../../../types/timeline'
 import { Impacto } from '../../../types/impacto'
-import { anterior, posterior, progreso, progresoSalida, esTransicionGlobal, efectoGlobalTrans, CruceCentrado } from '../../../lib/transiciones/pintar'
-import { estadoImpactosEn } from '../../../lib/impactos/catalogo'
-import { buscarTransicion } from '../../../lib/transiciones/catalogo'
+import { anterior, posterior, progreso, progresoSalida, esTransicionGlobal, efectoGlobalTrans, CruceCentrado } from '../../../lib/transitions/paint'
+import { estadoImpactosEn } from '../../../lib/impacts/catalog'
+import { buscarTransicion } from '../../../lib/transitions/catalog'
 
 export function estadoTransicion(
   activo: Clip | null,

@@ -2,10 +2,10 @@ import { PointerEvent as ReactPointerEvent, useEffect, useState } from 'react'
 import { RegionAudio } from '../../../types/audio'
 import { useEditorStore } from '../../../store/useEditorStore'
 import { useProjectStore } from '../../../store/useProjectStore'
-import { amplitudEn, picosDeMedio, PerfilPicos } from '../../../lib/audio/picos'
-import { imantarMover, imantarBorde, UMBRAL_IMAN_PX } from '../../../lib/timeline/imantar'
-import { origenesDe } from '../../../lib/timeline/bloques'
-import { nivelBajoCursor, separacionBajoCursor, porDebajoDelUltimo } from './nivelCursor'
+import { amplitudEn, picosDeMedio, PerfilPicos } from '../../../lib/audio/peaks'
+import { imantarMover, imantarBorde, UMBRAL_IMAN_PX } from '../../../lib/timeline/snapping'
+import { origenesDe } from '../../../lib/timeline/blocks'
+import { nivelBajoCursor, separacionBajoCursor, porDebajoDelUltimo } from './levelCursor'
 
 interface Props {
   region: RegionAudio

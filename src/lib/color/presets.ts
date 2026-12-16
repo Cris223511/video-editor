@@ -1,5 +1,5 @@
 import { AjusteTono } from '../../types/timeline'
-import { tonoNeutro } from './tono'
+import { tonoNeutro } from './tone'
 
 // un preset de color no es más que una combinación de los ajustes que ya existen.
 // gracias a eso no hace falta ningún motor aparte: aplicar uno es rellenar el tono

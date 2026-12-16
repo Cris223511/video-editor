@@ -5,9 +5,9 @@
 import { PointerEvent as ReactPointerEvent } from 'react'
 import { Clip } from '../../../../types/timeline'
 import { useEditorStore } from '../../../../store/useEditorStore'
-import { resolverDestinoVertical } from '../destinoVertical'
-import { imantarMover, UMBRAL_IMAN_PX } from '../../../../lib/timeline/imantar'
-import { origenesDe } from '../../../../lib/timeline/bloques'
+import { resolverDestinoVertical } from '../verticalTarget'
+import { imantarMover, UMBRAL_IMAN_PX } from '../../../../lib/timeline/snapping'
+import { origenesDe } from '../../../../lib/timeline/blocks'
 
 interface Opciones {
   clip: Clip

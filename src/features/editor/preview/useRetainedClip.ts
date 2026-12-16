@@ -3,7 +3,7 @@
 
 import { RefObject, useEffect, useState } from 'react'
 import { Clip } from '../../../types/timeline'
-import { CruceCentrado } from '../../../lib/transiciones/pintar'
+import { CruceCentrado } from '../../../lib/transitions/paint'
 
   // id del clip cuyo video ya tiene un fotograma decodificado y se puede mostrar sin riesgo
   // de negro. al pausar en la junta o al arrastrar el cabezal a otro punto, el video del clip

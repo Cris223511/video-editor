@@ -3,7 +3,7 @@ import { useEditorStore } from '../../src/store/useEditorStore'
 import type { Clip } from '../../src/types/timeline'
 import type { MediaAsset } from '../../src/types/media'
 import type { ClipAudio, RegionAudio } from '../../src/types/audio'
-import { tonoNeutro } from '../../src/lib/color/tono'
+import { tonoNeutro } from '../../src/lib/color/tone'
 
 // foto del estado recién creado del store, para devolverlo a cero entre pruebas
 const estadoInicial = useEditorStore.getState()

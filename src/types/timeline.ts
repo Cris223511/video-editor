@@ -13,10 +13,10 @@ export interface AjusteTono {
   nitidez?: number
   // corrección por zonas tonales. queda sin definir mientras no se toquen las
   // ruedas, para no arrastrar datos de más en clips sin corregir
-  ruedas?: import('../lib/color/ruedas').Ruedas
+  ruedas?: import('../lib/color/wheels').Ruedas
   // curvas por canal y maestra, también sin definir mientras sigan siendo la
   // diagonal que no cambia nada
-  curvas?: import('../lib/color/curvas').Curvas
+  curvas?: import('../lib/color/curves').Curvas
   // tinte rápido: un color hacia el que se vira toda la imagen, como un gel de
   // color delante del lente. guarda el color en hex (#rrggbb) y la fuerza de 0 a
   // 100; sin color o con fuerza cero no tiñe nada. es un atajo aparte de las
@@ -80,15 +80,15 @@ export interface EfectoCromatico {
 }
 
 // la textura animada (grano, cine viejo, vhs, destellos) se define junto a su motor de
-// dibujo en lib/efectos/animados y se referencia aquí para cerrar la unión
+// dibujo en lib/effects/animated y se referencia aquí para cerrar la unión
 export type EfectoClip = { id: string; origenLook?: boolean } & (
   | EfectoDesenfoque
   | EfectoFiltro
   | EfectoNitidezBrillo
   | EfectoGoPro
   | EfectoCromatico
-  | import('../lib/efectos/zoomBlur').EfectoZoomBlur
-  | import('../lib/efectos/animados').EfectoAnimado
+  | import('../lib/effects/zoomBlur').EfectoZoomBlur
+  | import('../lib/effects/animated').EfectoAnimado
 )
 
 // encuadre del clip dentro del lienzo. x e y son el centro del video en

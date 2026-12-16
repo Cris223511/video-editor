@@ -3,7 +3,7 @@
 // aparte del resto de carriles porque sus colores y su regla de qué capas admite son propios
 import { useEditorStore } from '../../../../store/useEditorStore'
 import Icon from '../../../../components/ui/Icon'
-import CapaBlock from '../CapaBlock'
+import CapaBlock from '../LayerBlock'
 import { GAP_FILAS } from './constants'
 import { yInsercionTexto } from './insertionY'
 

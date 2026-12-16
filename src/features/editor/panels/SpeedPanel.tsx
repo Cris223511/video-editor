@@ -1,5 +1,5 @@
 import { useEditorStore } from '../../../store/useEditorStore'
-import SinSeleccion from '../../../components/ui/SinSeleccion'
+import SinSeleccion from '../../../components/ui/NoSelection'
 import { Campo, Deslizador } from '../../../components/ui/Controls'
 import { formatearDuracion } from '../../../lib/format/duracion'
 

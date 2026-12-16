@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { formatearBytes } from '../src/lib/format/bytes'
 import { formatearDuracion } from '../src/lib/format/duracion'
-import { sinExtensionMedia } from '../src/lib/proyecto/nombre'
+import { sinExtensionMedia } from '../src/lib/project/name'
 
 describe('formatearBytes', () => {
   it('escoge la unidad adecuada', () => {

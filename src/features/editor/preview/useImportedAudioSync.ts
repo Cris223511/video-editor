@@ -3,7 +3,7 @@
 
 import { RefObject, useEffect } from 'react'
 import { useEditorStore } from '../../../store/useEditorStore'
-import { fundidoAudioEn } from '../../../lib/audio/ganancia'
+import { fundidoAudioEn } from '../../../lib/audio/gain'
 
 export function useImportedAudioSync({
   audios,

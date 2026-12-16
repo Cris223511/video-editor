@@ -5,8 +5,8 @@
 import { RefObject, useEffect, useState } from 'react'
 import { TIPO_ARRASTRE, tipoClaseArrastre } from '../../MediaLibrary'
 import { TIPO_FRANJA } from '../../panels/AudioPanel'
-import { nivelBajoCursor, separacionBajoCursor, porDebajoDelUltimo } from '../nivelCursor'
-import { resolverDestinoVertical } from '../destinoVertical'
+import { nivelBajoCursor, separacionBajoCursor, porDebajoDelUltimo } from '../levelCursor'
+import { resolverDestinoVertical } from '../verticalTarget'
 import { useEditorStore } from '../../../../store/useEditorStore'
 import { useProjectStore } from '../../../../store/useProjectStore'
 

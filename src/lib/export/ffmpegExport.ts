@@ -1,6 +1,6 @@
 import { FFmpeg } from '@ffmpeg/ffmpeg'
 import { fetchFile, toBlobURL } from '@ffmpeg/util'
-import { FormatoExotico, MIME_EXOTICO } from './formatos'
+import { FormatoExotico, MIME_EXOTICO } from './formats'
 // el core de ffmpeg (js + wasm) se referencia como url de asset: Vite lo emite como archivo aparte y solo
 // se descarga cuando de verdad se usa (este módulo entra por import dinámico). la versión de un solo hilo
 // no necesita cabeceras COOP/COEP, así que funciona en cualquier host estático

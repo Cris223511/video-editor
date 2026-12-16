@@ -1,5 +1,5 @@
 import { Impacto, TipoImpacto } from '../../types/impacto'
-import { colorPorDefectoImpacto, DUR_IMPACTO_DEF, FUERZA_IMPACTO_DEF } from '../../lib/impactos/catalogo'
+import { colorPorDefectoImpacto, DUR_IMPACTO_DEF, FUERZA_IMPACTO_DEF } from '../../lib/impacts/catalog'
 import { clipEnTiempo } from '../../lib/timeline/clips'
 import { Ajustar, Obtener } from './types'
 

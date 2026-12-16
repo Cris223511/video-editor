@@ -6,7 +6,7 @@
 import { RefObject } from 'react'
 import { useEditorStore } from '../../../store/useEditorStore'
 import { Clip } from '../../../types/timeline'
-import { posterior } from '../../../lib/transiciones/pintar'
+import { posterior } from '../../../lib/transitions/paint'
 
 // recoloca el video del clip activo en el instante que toca. devuelve si lo tuvo que recolocar,
 // porque el bucle decide con eso si el cabezal espera o avanza con el reloj

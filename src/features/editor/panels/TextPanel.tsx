@@ -5,7 +5,7 @@ import { CapaTexto } from '../../../types/layers'
 import { Campo, Deslizador, ColorCampo, Interruptor, Segmentado, BOTON_AGREGAR } from '../../../components/ui/Controls'
 import Selector from '../../../components/ui/Selector'
 import MotionControls from './MotionControls'
-import { cristal } from '../../../components/sitio/cristal'
+import { cristal } from '../../../components/site/glass'
 
 // tipografías ofrecidas. las dos primeras van empaquetadas con la aplicación; el
 // resto son fuentes corrientes del sistema (en windows están casi todas), así que

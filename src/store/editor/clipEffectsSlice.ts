@@ -1,5 +1,5 @@
 import { Transicion, EfectoClip } from '../../types/timeline'
-import { claveEfecto } from '../../lib/efectos/catalogo'
+import { claveEfecto } from '../../lib/effects/catalog'
 import { clipsObjetivo } from './helpers'
 import { Ajustar } from './types'
 

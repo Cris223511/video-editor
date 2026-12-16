@@ -5,11 +5,11 @@ import Tooltip from '../ui/Tooltip'
 import { useToast } from '../ui/ToastProvider'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAppStore } from '../../store/useAppStore'
-import { RUTAS } from '../../rutasDef'
+import { RUTAS } from '../../routePaths'
 import { useProjectStore } from '../../store/useProjectStore'
 import { useThemeStore } from '../../store/useThemeStore'
 import { useEditorStore } from '../../store/useEditorStore'
-import { guardarSesion } from '../../lib/proyecto/sesion'
+import { guardarSesion } from '../../lib/project/session'
 import { VERSION } from '../../config/constants'
 
 // barra superior. lleva el logo, el nombre del proyecto editable, cuántos

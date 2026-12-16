@@ -2,7 +2,7 @@
 // velo del impacto y el de una transición que abre o cierra un clip contra el fondo
 
 import Icon from '../../../components/ui/Icon'
-import { estadoImpactosEn } from '../../../lib/impactos/catalogo'
+import { estadoImpactosEn } from '../../../lib/impacts/catalog'
 
 interface Props {
   activoFaltante: boolean
