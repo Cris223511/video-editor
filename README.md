@@ -158,11 +158,15 @@ Cada capa se mueve y se redimensiona con ocho tiradores en el visor, manteniendo
 
 ### Exportación
 
-- **Todo dentro del navegador.** El proyecto se reproduce dibujando cada fotograma en un lienzo a la resolución elegida, se mezcla el audio con Web Audio y se graba todo junto con MediaRecorder.
-- **Formato según el navegador.** Se prefiere MP4 con H.264 y AAC, y si el navegador no lo admite se cae a WebM con VP9 o VP8. El archivo se descarga solo al terminar.
-- **24, 30 o 60 imágenes por segundo,** a elegir antes de empezar. El peso estimado del archivo se muestra antes de exportar y se ajusta según los cuadros por segundo elegidos.
-- **Sin perder calidad.** La tasa de bits se calcula a partir de la resolución y de los cuadros por segundo, con un techo de 40 Mbps, y el audio queda sincronizado.
-- **Progreso y cancelación.** Se ve el avance en porcentaje y se puede parar a mitad. Al hacerse en tiempo real, un video de un minuto tarda alrededor de un minuto en exportarse.
+- **Todo dentro del navegador.** Cada fotograma se decodifica con WebCodecs, se compone sobre un lienzo a la resolución elegida y se codifica también con WebCodecs, sin pasar por la reproducción. Ningún archivo sale del equipo.
+- **Más rápido que el tiempo real.** El ritmo lo marca el codificador y no el reloj, así que un video de un minuto se exporta en unos pocos segundos.
+- **Escritura directa a disco.** El archivo se guarda en el almacenamiento del navegador a medida que se codifica y el audio se mezcla por bloques de diez segundos. La memoria no crece con la duración, por lo que un proyecto de una hora no necesita varios gigas libres.
+- **Imagen y sonido alineados.** Los dos salen del mismo reloj de cuadros, donde el cuadro n cae en n dividido entre los cuadros por segundo, de modo que el desfase queda por debajo de un cuadro.
+- **Un solo motor.** Si algo falla se avisa con su motivo, sin reintentar en silencio con otro método. Si el decodificador de hardware deja de responder, solo ese video se reabre por software.
+- **Formatos.** MP4, WebM y MKV se escriben directamente, con H.264, H.265 cuando el equipo lo permite y VP9. MOV, AVI, FLV, 3GP y WMV se arman después con ffmpeg.wasm, que se descarga solo al elegirlos.
+- **24, 30 o 60 imágenes por segundo,** a elegir antes de empezar. El peso estimado del archivo se muestra antes de exportar y se ajusta según los cuadros por segundo.
+- **Compresión opcional.** Por defecto el video sale con la calidad del original y no se aprieta nada. Quien quiera un archivo más liviano puede subir la compresión, y el peso estimado se actualiza al instante.
+- **Progreso y cancelación.** Se ve el avance, el cuadro en curso y el tiempo restante, y se puede parar a mitad sin dejar archivos temporales.
 
 ### Proyectos guardados
 
@@ -247,7 +251,7 @@ Vite levanta la aplicación en `http://localhost:5173`.
 | Componentes | [Radix UI](https://www.radix-ui.com/), [Embla](https://www.embla-carousel.com/), [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) | Diálogos, acordeones, menús, carruseles y paneles ajustables |
 | Detalles de UI | [lucide-react](https://lucide.dev/), [react-colorful](https://omgovich.github.io/react-colorful/), [Sonner](https://sonner.emilkowal.ski/) | Iconos vectoriales, selectores de color y avisos |
 | Tipografías | Inter y Plus Jakarta Sans | Servidas desde el propio paquete, sin pedirlas a terceros |
-| Exportación | Canvas, Web Audio y MediaRecorder | Render y grabación del video, todo en el navegador |
+| Exportación | WebCodecs, [Mediabunny](https://mediabunny.dev/), Canvas y Web Audio | Decodificación, composición, codificación y empaquetado, todo en el navegador |
 | Almacenamiento | IndexedDB | Los proyectos guardados con sus medios |
 | Pruebas | [Vitest](https://vitest.dev/) | La lógica del motor y el comportamiento del estado |
 

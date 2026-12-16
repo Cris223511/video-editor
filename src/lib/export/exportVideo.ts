@@ -1,15 +1,14 @@
 import { DatosExport, ControlExport, OnProgreso, relojExport } from './types'
 import { bitrateVideo } from './bitrate'
 import { Escena, dibujarFotograma } from './compositor'
-import { clipEnTiempo, duracionProyecto, resolverSolapes } from '../timeline/clips'
-import { anterior, posterior, cruceCentradoEn } from '../transitions/paint'
+import { duracionProyecto, resolverSolapes } from '../timeline/clips'
+import { clipsNecesarios } from './neededClips'
 import { montarDefsColor } from './colorDefs'
 import { abrirMedioVideo, FuenteVideo, MedioVideo, ModoDecodificador } from './videoSource'
 import { EscritorVideo, limpiarTemporales } from './videoWriter'
 import { prepararMezcla } from './audioMixer'
 import { ReductorRuido } from './audioNoise'
 import { hayFiltrosExport, montarFiltrosExport, fuerzaSuavizado, dentroDelTramo } from './exportFilters'
-import { Clip } from '../../types/timeline'
 
 // dice si el navegador trae WebCodecs, que es lo que permite decodificar y codificar sin pasar por
 // elementos <video> a velocidad real
@@ -24,42 +23,6 @@ function cargarImagen(src: string): Promise<HTMLImageElement> {
     img.onerror = () => reject(new Error('No se pudo cargar una de las imágenes del proyecto.'))
     img.src = src
   })
-}
-
-// con cuánta antelación se abre el decodificador del clip vecino de una transición, para que ya esté
-// colocado en su cuadro cuando el cruce empieza
-const ANTELACION_VECINO = 0.5
-
-const hayTransicion = (tipo: string) => tipo !== 'ninguna' && tipo !== 'corte'
-
-// los clips cuyos cuadros hacen falta para componer el instante `t`. es el que se ve y, solo mientras
-// dura una transición, el vecino contra el que se mezcla. abrir un decodificador por cada vecino en todo
-// momento gastaba decodificadores de sobra, y varios equipos solo dejan abrir uno o dos a la vez
-function clipsNecesarios(clips: Clip[], t: number, ocultas: Set<number>): Clip[] {
-  const lista = new Map<string, Clip>()
-  const activo = clipEnTiempo(clips, t, ocultas)
-  if (activo) {
-    lista.set(activo.id, activo)
-    const ent = activo.transicion
-    if (ent && hayTransicion(ent.tipo) && t < activo.inicio + ent.duracion + ANTELACION_VECINO) {
-      const a = anterior(activo, clips)
-      if (a) lista.set(a.id, a)
-    }
-    const sal = activo.transicionSalida
-    if (sal && hayTransicion(sal.tipo) && t > activo.inicio + activo.duracion - sal.duracion - ANTELACION_VECINO) {
-      const p = posterior(activo, clips)
-      if (p) lista.set(p.id, p)
-    }
-  }
-  // las disoluciones centradas en el corte mezclan los dos clips desde antes de que el segundo empiece
-  for (const dt of [0, ANTELACION_VECINO]) {
-    const cruce = cruceCentradoEn(clips, t + dt, hayTransicion)
-    if (cruce) {
-      lista.set(cruce.entra.id, cruce.entra)
-      lista.set(cruce.sale.id, cruce.sale)
-    }
-  }
-  return [...lista.values()]
 }
 
 // exporta el proyecto: decodifica cada video con WebCodecs (mucho más veloz que a 1x), compone cada

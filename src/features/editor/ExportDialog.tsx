@@ -12,163 +12,16 @@ import { bitrateSegunMedios } from '../../lib/export/bitrate'
 import { exportarVideo } from '../../lib/export/exportVideo'
 import { soportaH265, type Contenedor, type CodecVideo } from '../../lib/export/videoWriter'
 import { FORMATOS_EXOTICOS, RECOMPRIME, esExotico, type FormatoExotico } from '../../lib/export/formats'
-import { sinExtensionMedia } from '../../lib/project/name'
 import AyudaExport from './ExportHelp'
 import { Deslizador } from '../../components/ui/Controls'
+import { Dato, FilaInfo, SliderMejora, ToggleMejora } from './export/ExportControls'
+import { BITRATE_AUDIO, ESCALERA_RES, limpiarNombre, nombreCompresion, formatearTasa, pasoDeExport } from './export/exportHelpers'
+import ExportRunning from './export/ExportRunning'
+import ExportDone from './export/ExportDone'
+import ExportFailed from './export/ExportFailed'
 import { ChevronDown } from 'lucide-react'
 
 type Fase = 'inicio' | 'exportando' | 'listo' | 'error'
-
-// canal de audio que se estima en la mezcla, en bits por segundo. no lo fija la
-// grabadora, así que se toma un valor corriente de 128 kbps para que el peso
-// mostrado no ignore la pista de sonido
-const BITRATE_AUDIO = 128_000
-
-
-// pasos que recorre la exportación por dentro, en orden. el diálogo los muestra como una lista y va
-// marcando cuál está en curso, para que el usuario entienda qué hace (leer, codificar, audio, cerrar)
-const PASOS_EXPORT = [
-  { id: 'leer', etiqueta: 'Leyendo el video' },
-  { id: 'codificar', etiqueta: 'Procesando el video y el audio' },
-  { id: 'empaquetar', etiqueta: 'Empaquetando el archivo' },
-] as const
-
-// deduce en qué paso va la exportación a partir de la nota de avance en curso
-function pasoDeExport(detalle: string, progreso: number): number {
-  if (progreso >= 1) return PASOS_EXPORT.length
-  if (/empaquet/i.test(detalle)) return 2
-  if (/codificando|audio/i.test(detalle)) return 1
-  return 0 // leyendo / preparando
-}
-
-// fila de dato con etiqueta a la izquierda y valor a la derecha, la misma
-// disposición ordenada que usa la ficha de un medio
-function Dato({ nombre, valor }: { nombre: string; valor: string }) {
-  return (
-    <div
-      className="flex items-baseline justify-between gap-4 py-2"
-      style={{ borderBottom: '1px solid rgb(var(--border) / 0.08)' }}
-    >
-      <dt className="shrink-0 text-[13px] text-(--muted)">{nombre}</dt>
-      <dd className="min-w-0 truncate text-right text-[13px] font-medium">{valor}</dd>
-    </div>
-  )
-}
-
-// fila compacta etiqueta-valor para la ficha de datos del panel de proceso
-function FilaInfo({ etiqueta, valor }: { etiqueta: string; valor: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-3">
-      <span className="text-(--muted)">{etiqueta}</span>
-      <span className="truncate text-right font-medium tabular-nums text-(--text)">{valor}</span>
-    </div>
-  )
-}
-
-// una mejora regulable (nitidez, ruido, grano): etiqueta con su ayuda, el valor a la derecha y un
-// deslizador de 0 a 100. en 0 muestra "Desactivada" para dejar claro que no aplica nada
-function SliderMejora({
-  label,
-  ayuda,
-  valor,
-  onChange,
-}: {
-  label: string
-  ayuda: string
-  valor: number
-  onChange: (v: number) => void
-}) {
-  return (
-    <div className="mb-3">
-      <div className="mb-1.5 flex items-center justify-between gap-2">
-        <span className="flex items-center gap-1.5 text-[13px] font-medium text-(--muted)">
-          {label}
-          <AyudaExport texto={ayuda} />
-        </span>
-        <span className="text-[13px] font-semibold tabular-nums">
-          {valor === 0 ? 'Desactivada' : `${valor}%`}
-        </span>
-      </div>
-      <Deslizador valor={valor} min={0} max={100} paso={5} onChange={onChange} />
-    </div>
-  )
-}
-
-// una mejora de encender o apagar (desentrelazar, mejorar webcam): etiqueta con su ayuda y un
-// interruptor deslizante que se pinta de color de marca cuando está activo
-function ToggleMejora({
-  label,
-  ayuda,
-  activo,
-  onToggle,
-}: {
-  label: string
-  ayuda: string
-  activo: boolean
-  onToggle: () => void
-}) {
-  return (
-    <div className="flex items-center justify-between gap-2">
-      <span className="flex items-center gap-1.5 text-[13px] font-medium text-(--muted)">
-        {label}
-        <AyudaExport texto={ayuda} />
-      </span>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={activo}
-        onClick={onToggle}
-        className="relative h-5 w-9 shrink-0 rounded-full transition-colors duration-200"
-        style={{ background: activo ? '#1861ff' : 'rgb(var(--border) / 0.35)' }}
-      >
-        <span
-          className="absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all duration-200"
-          style={{ left: activo ? '1.125rem' : '0.125rem' }}
-        />
-      </button>
-    </div>
-  )
-}
-
-// escalera de resoluciones que se ofrecen, medidas por el lado menor. de estas solo se muestran
-// las que el material de verdad da (nunca más de lo que trae la fuente) y con tope duro en 1080p
-const ESCALERA_RES = [144, 240, 360, 480, 720, 1080]
-
-// nombre legible del nivel de compresión, para que el número por sí solo no diga nada. 100 = tal cual
-// el original (sin perder calidad); por debajo, cada tramo pesa menos a cambio de algo de calidad
-// nombre del nivel según cuánto se COMPRIME (0 = nada, 100 = al máximo). a más porcentaje, más
-// apretado y más liviano el archivo, a cambio de algo de nitidez
-function nombreCompresion(p: number): string {
-  if (p <= 0) return 'Sin comprimir'
-  if (p >= 80) return 'Máxima'
-  if (p >= 60) return 'Muy alta'
-  if (p >= 40) return 'Alta'
-  if (p >= 20) return 'Media'
-  return 'Ligera'
-}
-
-// tasa de bits en un texto corto, en megabits por segundo, como la muestran los compresores conocidos
-function formatearTasa(bps: number): string {
-  return `${(bps / 1_000_000).toFixed(2)} Mbit/s`
-}
-
-// nombre de archivo válido en cualquier sistema a partir del título del proyecto: se quitan
-// las tildes y todo lo que no sea letra, número, espacio o guion, y los espacios pasan a guiones.
-// si queda vacío se cae a un nombre por defecto para no descargar un archivo sin nombre
-function limpiarNombre(titulo: string): string {
-  const base = sinExtensionMedia(titulo)
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-zA-Z0-9 _-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-')
-    // un título con espacio-guion-espacio dejaría varios guiones seguidos al pasar los espacios a
-    // guiones; se colapsan los repetidos a uno solo y se quitan los que queden en los extremos
-    .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .toLowerCase()
-  return base || 'video-editor'
-}
 
 // diálogo de exportación. se apoya en el Modal compartido para heredar el
 // desenfoque de fondo que cubre toda la pantalla (barra superior incluida), la
@@ -475,8 +328,8 @@ export default function ExportDialog() {
         blob = await transcodificar(blob, formato as FormatoExotico)
       }
 
-      // la extensión: si es exótico, la del propio formato; si no, sale del tipo real del archivo (así
-      // vale igual para el camino de siempre y para webm/mkv; si el rápido cayó al clásico, mp4 o webm)
+      // la extensión: si es exótico, la del propio formato; si no, sale del tipo real del archivo, que
+      // es el del contenedor que se escribió (mp4, webm o mkv)
       const ext = exotico
         ? (formato as FormatoExotico)
         : blob.type.includes('matroska')
@@ -509,9 +362,10 @@ export default function ExportDialog() {
   // cuadros totales del archivo, para mostrar por cuál va (dato real, no solo el porcentaje)
   const cuadrosTotales = Math.max(1, Math.round(total * fps))
   // estimación de lo que falta: a partir de lo que se lleva hecho y el tiempo transcurrido. es una
-  // aproximación (el ritmo no es constante), así que se marca con "~". se usa la barra suavizada
+  // aproximación (el ritmo no es constante), así que se marca con "~". se calcula con el avance real y
+  // no con la barra suavizada, que se adelanta al arrancar
   const transcurrido = fase === 'exportando' ? (performance.now() - inicioRef.current) / 1000 : 0
-  const eta = barra > 0.03 && barra < 1 ? Math.max(0, Math.round((transcurrido * (1 - barra)) / barra)) : null
+  const eta = progreso > 0.02 && progreso < 1 ? Math.max(0, Math.round((transcurrido * (1 - progreso)) / progreso)) : null
   const restante = eta === null ? '-' : eta >= 60 ? `~${Math.round(eta / 60)} min` : `~${eta} s`
   // tamaño aproximado que se lleva escrito, sobre la estimación total del archivo
   const pesoParcial = bytesEstimados > 0 ? formatearBytes(bytesEstimados * Math.min(1, barra)) : '-'
@@ -533,7 +387,7 @@ export default function ExportDialog() {
         // avanzada pero sin terminar, la barra sigue trepando SOLA hacia el tope, despacio, para que
         // nunca se vea parada; el progreso real, cuando pega un salto, igual la empuja por encima
         const enCola = real >= 0.9 && real < 1
-        const objetivo = real < 0.03 ? 0.12 : enCola ? 0.995 : real
+        const objetivo = real < 0.01 ? 0.01 : enCola ? 0.995 : real
         const nb = b + (objetivo - b) * (enCola ? 0.012 : 0.06)
         // nunca retrocede; el progreso real manda en cuanto lo supera; tope 0.995 hasta el final
         return Math.min(0.995, Math.max(b, real, nb))
@@ -872,262 +726,31 @@ export default function ExportDialog() {
       )}
 
       {fase === 'exportando' && (
-        <>
-          {/* nombre del archivo, editable mientras se exporta. es el mismo título del proyecto:
-              lo que se escriba aquí lo renombra en vivo, y al terminar la descarga usa el último
-              valor. lleva SIEMPRE un borde y un fondo tenues para que se lea de una que es un campo
-              editable (sin ellos, en reposo parecía solo texto suelto), y se marca más al pasar el
-              cursor o enfocarlo. el ".mp4" (o ".webm") va FUERA del campo, para dejar claro qué se le
-              concatena */}
-          <div className="mb-4">
-            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wide text-(--muted)">
-              Nombre del archivo
-            </span>
-            <div className="flex items-center gap-2">
-              <input
-                value={titulo}
-                onChange={(e) => useProjectStore.setState({ titulo: e.target.value })}
-                placeholder="Nombre del video"
-                spellCheck={false}
-                className="min-w-0 flex-1 rounded-lg border border-[rgb(var(--border)/0.28)] bg-[rgb(var(--border)/0.04)] px-3 py-2 text-sm font-medium outline-none transition-colors duration-150 hover:border-[rgb(var(--border)/0.5)] hover:bg-[rgb(var(--border)/0.07)] focus:border-brand focus:bg-[rgb(var(--border)/0.09)]"
-              />
-              <span className="shrink-0 text-sm font-semibold text-(--muted)">
-                .{formato}
-              </span>
-            </div>
-          </div>
-
-          <div className="mb-4 flex flex-col gap-4 sm:flex-row">
-            {/* izquierda: la vista previa (el lienzo donde se dibuja cada cuadro) y la barra */}
-            <div className="sm:flex-1">
-              <div
-                ref={cajaVista}
-                className="grid w-full place-items-center overflow-hidden rounded-xl bg-black"
-                style={{ aspectRatio: `${ancho} / ${alto}`, maxHeight: '30vh' }}
-              />
-              {/* el título de abajo dice el PASO en curso (Leyendo el video, Decodificando…), no un
-                  genérico "Exportando", y la barra avanza con el total; así se ve en todo momento
-                  qué se está haciendo y cuánto falta */}
-              <p className="mb-2 mt-3 text-sm font-medium">
-                {progreso >= 1 ? 'Listo' : `${PASOS_EXPORT[idxPaso]?.etiqueta ?? 'Exportando'}…`}{' '}
-                {progreso < 1 && (
-                  <span className="text-(--muted)">{Math.round(barraMostrada * 100)}%</span>
-                )}
-              </p>
-              <div className="h-3 overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
-                <div
-                  className="relative h-full min-w-[0.75rem] rounded-full"
-                  style={{
-                    width: `${Math.max(0, Math.min(1, barraMostrada)) * 100}%`,
-                    backgroundImage: 'linear-gradient(90deg, #1861ff, #4b83ff)',
-                  }}
-                >
-                  <span
-                    className="absolute inset-0 rounded-full opacity-60"
-                    style={{
-                      backgroundImage: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent)',
-                      backgroundSize: '40% 100%',
-                      backgroundRepeat: 'no-repeat',
-                      animation: 'export-shine 1.4s linear infinite',
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* derecha: los pasos del proceso, marcando check el hecho, un girito el que va y
-                apagado lo que falta. así se entiende qué hace por dentro (leer, decodificar y
-                codificar, mezclar audio, empaquetar), no solo un porcentaje suelto */}
-            <div
-              className="flex shrink-0 flex-col rounded-xl p-3.5 sm:w-80"
-              style={{ background: 'rgb(var(--border) / 0.06)' }}
-            >
-              <h3 className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-(--muted)">
-                Proceso
-              </h3>
-              <ol className="flex flex-col gap-2.5">
-                {PASOS_EXPORT.map((paso, i) => {
-                  const hecho = progreso >= 1 || i < idxPaso
-                  const activo = progreso < 1 && i === idxPaso
-                  return (
-                    <li key={paso.id} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center">
-                        {hecho ? (
-                          <Icon name="check" size={15} className="text-emerald-500" />
-                        ) : activo ? (
-                          <span
-                            className="block h-3.5 w-3.5 rounded-full border-2 border-brand border-t-transparent"
-                            style={{ animation: 'export-spin 0.7s linear infinite' }}
-                          />
-                        ) : (
-                          <span className="block h-1.5 w-1.5 rounded-full bg-(--muted) opacity-40" />
-                        )}
-                      </span>
-                      <span className="min-w-0">
-                        <span
-                          className={[
-                            'block text-[12.5px] leading-tight',
-                            hecho || activo ? 'font-medium text-(--text)' : 'text-(--muted)',
-                          ].join(' ')}
-                        >
-                          {paso.etiqueta}
-                        </span>
-                        {/* bajo el paso en curso se muestra el dato en vivo: el segundo y el cuadro */}
-                        {activo && detalle && (
-                          <span className="mt-0.5 block truncate text-[11px] text-(--muted)">
-                            {detalle}
-                          </span>
-                        )}
-                      </span>
-                    </li>
-                  )
-                })}
-              </ol>
-
-              {/* ficha de datos reales del archivo que se está armando, para que la columna diga
-                  algo más que los pasos: resolución, calidad, ritmo, formato y por qué cuadro va */}
-              <div
-                className="mt-4 flex flex-col gap-1.5 border-t pt-3 text-[11.5px]"
-                style={{ borderColor: 'rgb(var(--border) / 0.12)' }}
-              >
-                <FilaInfo etiqueta="Resolución" valor={`${ancho} × ${alto}`} />
-                <FilaInfo etiqueta="Calidad" valor={`${calidad}p`} />
-                <FilaInfo etiqueta="Ritmo" valor={`${fps} fps`} />
-                <FilaInfo etiqueta="Formato" valor={formatoTexto} />
-                <FilaInfo
-                  etiqueta="Fotograma"
-                  valor={`${Math.min(cuadrosTotales, Math.round(progreso * cuadrosTotales))} / ${cuadrosTotales}`}
-                />
-                <FilaInfo etiqueta="Tamaño" valor={pesoParcial} />
-                <FilaInfo etiqueta="Falta" valor={restante} />
-              </div>
-              {/* aviso para no perder el progreso: si se minimiza o se cambia de pestaña, el
-                  navegador frena esta pestaña en segundo plano y la exportación se ralentiza o se
-                  para hasta volver a ella. mejor dejarla a la vista */}
-              <p className="mt-3 text-[11px] leading-relaxed text-(--muted)">
-                Deja esta pestaña abierta y a la vista mientras se exporta. Si la minimizas o cambias
-                de pestaña, el navegador la frena y la exportación se detiene hasta que vuelvas.
-              </p>
-            </div>
-          </div>
-
-          <style>{`
-            @keyframes export-shine { 0% { background-position: -40% 0; } 100% { background-position: 140% 0; } }
-            @keyframes export-spin { to { transform: rotate(360deg); } }
-          `}</style>
-          {/* el "Cancelar" va en rojo sólido, igual que el botón de peligro de los modales de
-              confirmación (mismo fondo de alerta, texto blanco, mismo tamaño), alineado a la derecha */}
-          <div className="flex justify-end">
-            <button
-              onClick={pedirCierre}
-              className="rounded-lg px-4 py-2 text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0"
-              style={{ background: 'rgb(var(--alerta))' }}
-            >
-              Cancelar
-            </button>
-          </div>
-        </>
+        <ExportRunning
+          titulo={titulo}
+          formato={formato}
+          formatoTexto={formatoTexto}
+          cajaVista={cajaVista}
+          ancho={ancho}
+          alto={alto}
+          calidad={calidad}
+          fps={fps}
+          progreso={progreso}
+          barraMostrada={barraMostrada}
+          idxPaso={idxPaso}
+          detalle={detalle}
+          cuadrosTotales={cuadrosTotales}
+          pesoParcial={pesoParcial}
+          restante={restante}
+          onCancelar={pedirCierre}
+        />
       )}
 
       {fase === 'listo' && (
-        <div className="flex flex-col items-center gap-4 py-2 text-center">
-          {/* check de éxito animado: el aro aparece con un rebote corto, el visto se DIBUJA solo
-              (la línea se traza) y a su alrededor salta un estallido de rayitas suaves que se abren
-              y se desvanecen, para que terminar de exportar se sienta como un logro y no un aviso seco */}
-          <div className="relative grid h-[76px] w-[76px] place-items-center">
-            <span className="exito-chispas" aria-hidden="true">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <i key={i} style={{ ['--r' as string]: `${i * 45}deg` }} />
-              ))}
-            </span>
-            <svg viewBox="0 0 76 76" className="h-[76px] w-[76px]">
-              <circle className="exito-aro" cx="38" cy="38" r="34" />
-              <path className="exito-tic" d="M24 39.5 l9.5 9.5 L53 28.5" />
-            </svg>
-          </div>
-          <div className="flex flex-col items-center gap-2">
-            <h3 className="font-display text-[16px] font-bold">¡Tu video está listo!</h3>
-            <p className="text-[13px] leading-relaxed text-(--muted)">
-              Ya se armó el archivo y la descarga empezó sola. Si tu navegador no la mostró, guárdalo
-              con el botón de abajo.
-            </p>
-            {/* peso REAL del archivo terminado, para que se vea cuánto ocupó de verdad */}
-            {tamanoFinal > 0 && (
-              <span
-                className="mt-1 rounded-full px-3 py-1 text-[12.5px] font-semibold tabular-nums"
-                style={{ background: 'rgb(16 185 129 / 0.14)', color: 'rgb(16 185 129)' }}
-              >
-                Peso: {formatearBytes(tamanoFinal)}
-              </span>
-            )}
-          </div>
-          <a
-            href={urlSalida}
-            download={`${limpiarNombre(titulo)}.${extension}`}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand py-3 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-lg active:translate-y-0 active:scale-95"
-          >
-            <Icon name="exportar" size={18} /> Descargar de nuevo
-          </a>
-          {/* sin botón "Cerrar" aparte: para cerrar está la X roja de arriba a la derecha */}
-          <style>{`
-            .exito-aro {
-              fill: rgb(16 185 129 / 0.14);
-              stroke: rgb(16 185 129);
-              stroke-width: 2.5;
-              transform-origin: center;
-              animation: exito-pop 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
-            }
-            .exito-tic {
-              fill: none;
-              stroke: rgb(16 185 129);
-              stroke-width: 4.2;
-              stroke-linecap: round;
-              stroke-linejoin: round;
-              stroke-dasharray: 44;
-              stroke-dashoffset: 44;
-              animation: exito-trazo 0.5s 0.24s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-            }
-            .exito-chispas { position: absolute; inset: 0; }
-            .exito-chispas i {
-              position: absolute;
-              left: 50%; top: 50%;
-              width: 2.5px; height: 10px;
-              margin: -5px 0 0 -1.25px;
-              border-radius: 3px;
-              background: rgb(16 185 129 / 0.85);
-              transform: rotate(var(--r)) translateY(-8px) scaleY(0.4);
-              opacity: 0;
-              animation: exito-chispa 0.62s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            }
-            @keyframes exito-pop {
-              0% { transform: scale(0.5); opacity: 0; }
-              60% { transform: scale(1.08); }
-              100% { transform: scale(1); opacity: 1; }
-            }
-            @keyframes exito-trazo { to { stroke-dashoffset: 0; } }
-            @keyframes exito-chispa {
-              0% { transform: rotate(var(--r)) translateY(-8px) scaleY(0.4); opacity: 0; }
-              35% { opacity: 1; }
-              100% { transform: rotate(var(--r)) translateY(-34px) scaleY(1); opacity: 0; }
-            }
-          `}</style>
-        </div>
+        <ExportDone titulo={titulo} extension={extension} urlSalida={urlSalida} tamanoFinal={tamanoFinal} />
       )}
 
-      {fase === 'error' && (
-        <div className="flex flex-col items-center gap-4 py-2 text-center">
-          <span className="grid h-12 w-12 place-items-center rounded-full bg-rose-500/15 text-rose-500">
-            <Icon name="alerta" size={26} />
-          </span>
-          <p className="text-sm">{error}</p>
-          <button
-            onClick={() => setFase('inicio')}
-            className="inline-flex w-full items-center justify-center rounded-xl bg-brand py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-lg active:translate-y-0 active:scale-95"
-          >
-            Reintentar
-          </button>
-        </div>
-      )}
+      {fase === 'error' && <ExportFailed error={error} onReintentar={() => setFase('inicio')} />}
     </Modal>
   )
 }

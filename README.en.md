@@ -146,11 +146,15 @@ Every layer is moved and resized with eight handles in the preview, keeping its 
 
 ### Export
 
-- **All inside the browser:** the project plays back drawing each frame onto a canvas at the chosen resolution, the audio is mixed with Web Audio and everything is recorded together with MediaRecorder.
-- **Format depending on the browser:** MP4 with H.264 and AAC is preferred, and if the browser does not support it, it falls back to WebM with VP9 or VP8. The file downloads on its own when it finishes.
-- **24, 30 or 60 frames per second,** chosen before starting.
-- **No quality loss:** the bitrate is derived from the resolution, with a 40 Mbps ceiling, and the audio stays in sync.
-- **Progress and cancellation:** you see the percentage advance and can stop halfway. Because it happens in real time, a one-minute video takes about a minute to export.
+- **All inside the browser:** every frame is decoded with WebCodecs, composed onto a canvas at the chosen resolution and encoded with WebCodecs as well, without going through playback. No file leaves the computer.
+- **Faster than real time:** the encoder sets the pace rather than the clock, so a one-minute video exports in a few seconds.
+- **Written straight to disk:** the file is saved in browser storage as it is encoded, and the audio is mixed in ten-second blocks. Memory does not grow with the duration, so a one-hour project does not need several free gigabytes.
+- **Picture and sound aligned:** both come from the same frame clock, where frame n lands at n divided by the frames per second, so the offset stays below one frame.
+- **A single engine:** if something fails you get the reason, with no silent retry using another method. If the hardware decoder stops responding, only that video is reopened in software.
+- **Formats:** MP4, WebM and MKV are written directly, with H.264, H.265 when the machine supports it, and VP9. MOV, AVI, FLV, 3GP and WMV are built afterwards with ffmpeg.wasm, which only downloads when you pick them.
+- **24, 30 or 60 frames per second,** chosen before starting. The estimated file size is shown before exporting and adjusts to the frame rate.
+- **Optional compression:** by default the video keeps the quality of the original and nothing is squeezed. If you want a lighter file you can raise the compression, and the estimated size updates instantly.
+- **Progress and cancellation:** you see the progress, the current frame and the time left, and you can stop halfway without leaving temporary files behind.
 
 ### Saved projects
 
@@ -233,7 +237,7 @@ Vite serves the application at `http://localhost:5173`.
 | Components | [Radix UI](https://www.radix-ui.com/), [Embla](https://www.embla-carousel.com/), [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) | Dialogs, accordions, menus, carousels and adjustable panels |
 | UI details | [lucide-react](https://lucide.dev/), [react-colorful](https://omgovich.github.io/react-colorful/), [Sonner](https://sonner.emilkowal.ski/) | Vector icons, color pickers and notices |
 | Typefaces | Inter and Plus Jakarta Sans | Served from the package itself, never requested from third parties |
-| Export | Canvas, Web Audio and MediaRecorder | Video render and recording, all in the browser |
+| Export | WebCodecs, [Mediabunny](https://mediabunny.dev/), Canvas and Web Audio | Decoding, composition, encoding and packaging, all in the browser |
 | Storage | IndexedDB | Saved projects with their media |
 | Tests | [Vitest](https://vitest.dev/) | The engine logic and the state behavior |
 

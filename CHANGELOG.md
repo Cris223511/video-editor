@@ -4,6 +4,18 @@ Este documento recoge los cambios importantes de Video Editor, de la versión m�
 
 El formato sigue la convención de [Keep a Changelog](https://keepachangelog.com/es/) y el versionado es [semántico](https://semver.org/lang/es/). El primer número marca los cambios mayores, el segundo las funciones nuevas y el tercero las correcciones.
 
+## 2.53.0 (2026-12-16)
+
+- **Exportación con un solo motor.** Cada cuadro se decodifica con WebCodecs, se compone y se codifica con WebCodecs a través de Mediabunny. Se retira el motor de respaldo que grababa el lienzo en tiempo real y que entraba cuando el principal no avanzaba. Ese respaldo era el origen de los archivos dañados, con pausas y transiciones cortadas, y de que un video de una hora tardara una hora.
+- **Mucho más rápida.** Un video de 60 s pasa de tardar 70 s a unos 7 s, y uno de una hora se exporta en menos de 7 minutos. En Chrome el motor rápido fallaba al empaquetar por un dato de duración que faltaba en cada cuadro, y por eso siempre caía al respaldo lento.
+- **Audio y video alineados.** Los dos salen del mismo reloj de cuadros. El desfase medido con un video de prueba de una hora, con un destello y un pitido cada segundo, es de 9 ms como máximo al inicio, a la mitad y al final. Antes el audio se adelantaba 42 ms. La cantidad de cuadros y la duración del archivo coinciden exactamente con las del proyecto.
+- **Sin límite por memoria.** El archivo se escribe directo a disco mientras se codifica y el audio se mezcla por bloques de diez segundos. Antes todo el sonido de la hora se mantenía en memoria a la vez y el archivo completo se armaba en RAM.
+- **Menos decodificadores abiertos.** El clip vecino de una transición solo se abre mientras el cruce lo necesita. Si el decodificador de hardware deja de responder, solo ese video se reabre por software y la exportación continúa.
+- **Lectura de los archivos por partes.** Los videos se leen desde el disco sin cargarlos enteros, en vez de subir cada archivo completo a la memoria antes de empezar.
+- **La vista previa ya no salta al inicio en las transiciones.** Al terminar un clip bajo un cruce, el video se reproducía desde su último instante y el navegador lo reiniciaba desde cero, lo que mandaba el cabezal al segundo 0. Ahora se detiene unas centésimas antes del final.
+- **Progreso real.** La barra y el tiempo restante se calculan con el avance verdadero y ya no se adelantan al arrancar. Los pasos del proceso pasan a ser tres, porque el audio se codifica a la par del video.
+- **Código más claro.** La ventana de exportación se divide en una pantalla por fase, con sus controles y utilidades aparte, y el motor queda repartido en lectura de video, mezcla de audio, escritura y el bucle principal. Se retiran las bibliotecas mp4-muxer y mp4box.
+
 ## 2.52.0 (2026-12-16)
 
 Versión de orden interno. El editor se ve y se comporta igual, y lo que cambia es la base sobre la que se sigue construyendo.
