@@ -24,7 +24,7 @@ export interface Caracteristica {
 // están en src/components/sitio/demos, junto a los tiempos y ayudantes comunes.
 
 function Escena({ id, t }: { id: string; t: number }) {
-  // el reposo del final se resuelve aquí y no dentro de cada escena: pasado
+  // el reposo del final se resuelve aquí y no dentro de cada escena. pasado
   // ACCION el reloj que ven las escenas deja de avanzar, así que todas se quedan
   // congeladas en su último fotograma. lo único que sigue corriendo es el
   // desvanecido de cierre, que en los últimos instantes vacía el lienzo de la
@@ -69,7 +69,7 @@ export default function DemoCaracteristicas({ items }: { items: Caracteristica[]
   // el reloj solo corre con la pieza a la vista. antes había dos tiempos por su
   // cuenta, el de la animación y un temporizador aparte que cambiaba de pestaña,
   // así que el salto caía en cualquier punto de la escena, casi nunca al final.
-  // ahora manda uno solo: cuando la vuelta se completa, o se pasa a la siguiente
+  // ahora manda uno solo. cuando la vuelta se completa, o se pasa a la siguiente
   // característica o se repite esta misma si el pase está detenido
   useEffect(() => {
     if (!visible) return
@@ -81,7 +81,7 @@ export default function DemoCaracteristicas({ items }: { items: Caracteristica[]
 
       if (avance >= PERIODO) {
         // el reloj se pone a cero aquí mismo y no se espera al efecto del cambio
-        // de característica: si no, los fotogramas de en medio volverían a ver la
+        // de característica, porque si no los fotogramas de en medio volverían a ver la
         // vuelta cumplida y adelantarían varias pestañas de golpe
         reloj.current = 0
         setT(0)
@@ -110,7 +110,7 @@ export default function DemoCaracteristicas({ items }: { items: Caracteristica[]
     setActivo(id)
   }
 
-  // el solape desapareció: producía imagen doble en lugar de un enlace suave
+  // el solape desapareció porque producía imagen doble en lugar de un enlace suave
 
   return (
     <div ref={caja}>
@@ -125,7 +125,7 @@ export default function DemoCaracteristicas({ items }: { items: Caracteristica[]
                 key={it.id}
                 onClick={() => elegir(it.id)}
                 aria-pressed={es}
-                // las filas que no están elegidas reaccionan al pasar el cursor:
+                // las filas que no están elegidas reaccionan al pasar el cursor.
                 // el fondo se insinúa, el icono se tiñe y la fila sube un pelo, para
                 // que se note que se puede elegir. la elegida ya tiene su propio
                 // realce, así que ahí el hover no añade nada
@@ -172,7 +172,7 @@ export default function DemoCaracteristicas({ items }: { items: Caracteristica[]
                   </span>
                 </span>
 
-                {/* el texto solo se despliega en la elegida: siete párrafos a la
+                {/* el texto solo se despliega en la elegida, porque siete párrafos a la
                     vez era justo lo que hacía sosa la sección */}
                 <AnimatePresence initial={false}>
                   {es && (
@@ -231,7 +231,7 @@ export default function DemoCaracteristicas({ items }: { items: Caracteristica[]
           </p>
 
           <div className="mt-3 flex justify-end">
-            {/* el texto sobraba: el icono ya dice si se detiene o se reanuda, y
+            {/* el texto sobraba, ya que el icono dice si se detiene o se reanuda, y
                 lo que decía sigue estando para quien navega con lector o deja el
                 cursor encima */}
             <Tooltip texto={etiquetaPase}>
