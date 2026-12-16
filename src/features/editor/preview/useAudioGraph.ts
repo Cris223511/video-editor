@@ -1,6 +1,6 @@
-// grafo de audio del visor: un nodo de ganancia maestro y uno por clip, para controlar el volumen
-// general, el de cada clip y el cruce de sonido de las transiciones. se separa porque lo comparten
-// el bucle de reproducción y el cierre del contexto, y así queda una sola dueña de los nodos
+// grafo de audio del visor, con un nodo de ganancia maestro y uno por clip para controlar el volumen
+// general, el de cada clip y el cruce de sonido de las transiciones. el bucle de reproducción lo usa
+// y este hook es el único dueño de los nodos y del cierre del contexto
 
 import { useEffect, useRef } from 'react'
 import { useEditorStore } from '../../../store/useEditorStore'

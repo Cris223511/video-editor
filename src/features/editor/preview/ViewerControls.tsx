@@ -1,6 +1,6 @@
-// controles flotantes del visor cuando hay acercamiento: la capa que se queda con el arrastre para
-// pasear el encuadre, el par de botones editar/mover, la lupa que vuelve al encaje y el recuadro azul
-// de selección. salen del componente raíz para que este no cargue con todo el marcado del zoom
+// controles flotantes del visor cuando hay acercamiento. incluye la capa que se queda con el arrastre
+// para pasear el encuadre, el par de botones editar y mover, la lupa que vuelve al encaje y el recuadro
+// azul de selección. salen del componente raíz para que este no cargue con todo el marcado del zoom
 
 import { MouseEvent as ReactMouseEvent } from 'react'
 import Icon from '../../../components/ui/Icon'

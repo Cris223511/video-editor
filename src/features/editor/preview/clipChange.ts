@@ -1,7 +1,7 @@
-// todo lo que toca los elementos de video cuando la reproducción pasa de un clip a otro: recolocar el
-// activo, seguir con los fondos borrosos y dejar listo el primer fotograma del que viene después.
-// está aislado porque ahí vive la temporización delicada del corte entre clips (seeks asíncronos y
-// estancamientos), y así se puede revisar sin leer el resto del bucle
+// aquí está todo lo que toca los elementos de video cuando la reproducción pasa de un clip a otro. se
+// recoloca el activo, se siguen los fondos borrosos y se deja listo el primer fotograma del que viene
+// después. vive aparte porque el corte entre clips es la parte más delicada de la temporización (seeks
+// asíncronos y estancamientos), y así se revisa sin tener que leer el resto del bucle
 
 import { RefObject } from 'react'
 import { useEditorStore } from '../../../store/useEditorStore'

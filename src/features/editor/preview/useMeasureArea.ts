@@ -1,5 +1,5 @@
-// mide el área disponible para dibujar el marco del lienzo con su proporción. escucha tanto el
-// observador de tamaño como el resize de la ventana, porque el zoom del navegador no siempre dispara el primero
+// mide el área disponible para dibujar el marco del lienzo con su proporción. escucha el observador
+// de tamaño y también el resize de la ventana, porque el zoom del navegador no siempre dispara el primero
 
 import { RefObject, useEffect } from 'react'
 

@@ -106,13 +106,10 @@ export default function Preview() {
   // el lienzo mantiene la proporción del proyecto dentro del área disponible;
   // su fondo se ve en las bandas cuando el video no lo cubre
   const lienzoRect = rectContenido(areaTam.w, areaTam.h, resolucion.ancho / resolucion.alto)
-  const { zoomVisor, setZoomVisor, modoVisor, setModoVisor, marquee, iniciarMarquee, pellizco } = useViewerZoom(
-    visorRef,
-    lienzoRect,
-  )
+  const { zoomVisor, setZoomVisor, modoVisor, setModoVisor, marquee, iniciarMarquee, pellizco } =
+    useViewerZoom(visorRef, lienzoRect)
 
   const audio = useAudioGraph(audioRegiones, volumenGlobal, volumenPreview)
-
   useMeasureArea(areaRef, setAreaTam, clips.length, hayCapas)
 
   // los clips que consume la reproducción y el render llevan los SOLAPES de transición ya resueltos:
@@ -168,9 +165,7 @@ export default function Preview() {
   }, [playhead, reproduciendo])
 
   usePausedFrameSync({ reproduciendo, phVista, clipsOrdenados, ocultas, videosRef, fondosRef })
-
   useImportedAudioSync({ audios, audiosRef, playhead, reproduciendo, volumenGlobal, volumenPreview })
-
   usePlaybackLoop({ reproduciendo, clipsOrdenados, total, irA, pausar, phRef, videosRef, fondosRef, audio })
 
   // lienzos que se dibujan por cuadro encima del video, cada uno con su propio bucle
@@ -196,7 +191,6 @@ export default function Preview() {
   const { conLienzo } = transicion
 
   useTransitionCanvas({ conLienzo, activo, clipsOrdenados, resolucion, colorFondo, transRef, videosRef })
-
   const hayContenido = clipsOrdenados.length > 0 || hayCapas
 
   // velo y desenfoque de una transición que abre o cierra un clip aislado, ya calculado
@@ -206,11 +200,8 @@ export default function Preview() {
 
   // efecto combinado de los impactos activos en este instante: deforma el cuadro
   // entero (clip y lo que tenga delante) y puede echarle un velo
-  const { imp, impBlurX, impBlurY, impDireccional, impactoActivo, impactoTransform, impactoFiltro } = estadoImpacto(
-    impactos,
-    phVista,
-    lienzoRect,
-  )
+  const { imp, impBlurX, impBlurY, impDireccional, impactoActivo, impactoTransform, impactoFiltro } =
+    estadoImpacto(impactos, phVista, lienzoRect)
 
   return (
     // el fondo oscuro solo tiene sentido cuando hay video: rodear la imagen de
@@ -363,7 +354,6 @@ export default function Preview() {
                 videosRef={videosRef}
                 urlRehecha={urlRehecha}
               />
-
               <LayerCanvases
                 conLienzo={conLienzo}
                 transRef={transRef}
@@ -389,7 +379,6 @@ export default function Preview() {
               veloTransOpacidad={veloTransOpacidad}
               veloTransColor={veloTransColor}
             />
-
             <ImportedAudioElements audios={audios} assetPorId={assetPorId} audiosRef={audiosRef} />
             </div>
           </div>

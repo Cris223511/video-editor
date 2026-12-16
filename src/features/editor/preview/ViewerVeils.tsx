@@ -1,5 +1,5 @@
-// avisos y velos que van por encima de todo el lienzo: el aviso de video no encontrado, el velo del
-// impacto y el de una transición que abre o cierra un clip contra el fondo
+// avisos y velos que van por encima de todo el lienzo. aquí caben el aviso de video no encontrado, el
+// velo del impacto y el de una transición que abre o cierra un clip contra el fondo
 
 import Icon from '../../../components/ui/Icon'
 import { estadoImpactosEn } from '../../../lib/impactos/catalogo'

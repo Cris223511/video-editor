@@ -1,4 +1,4 @@
-// bucle de reproducción: durante el play avanza el clip activo, salta al siguiente al terminar y
+// bucle de reproducción. mientras suena avanza el clip activo, salta al siguiente al terminar y
 // deriva el cabezal del tiempo real del video, con una red de seguridad contra estancamientos
 
 import { RefObject, useEffect } from 'react'
